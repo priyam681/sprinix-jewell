@@ -225,7 +225,7 @@
       "settings": {
         "color_scheme": "",
         "image": "shopify://shop_images/pexels-photo-12194387.jpg",
-        "image_right": false,
+        "image_position": "right",
         "eyebrow": "OUR CRAFT",
         "heading": "Handcrafted With Devotion",
         "text": "<p>Every piece begins with ethically sourced materials and is finished by hand by master artisans, so it can be treasured for generations.</p>",
@@ -423,12 +423,60 @@
             "question": "What is your return policy?",
             "answer": "<p>Returns are accepted within 30 days in original condition.</p>"
           }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Are your diamonds and gemstones certified?",
+            "answer": "<p>Yes. Every diamond over 0.30ct comes with an independent grading certificate, and all gemstones are ethically sourced and authenticated.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "What metals do you use?",
+            "answer": "<p>Our pieces are crafted in 18k and 14k gold (yellow, white and rose), platinum and sterling silver. The metal and purity are listed on each product page.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I customize or engrave a piece?",
+            "answer": "<p>Absolutely. We offer engraving, custom sizing and bespoke designs. Contact us and our team will guide you from sketch to finished piece.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "How do I care for my jewellery?",
+            "answer": "<p>Store each piece separately in a soft pouch, avoid contact with perfume and chemicals, and clean gently with a soft cloth and mild soapy water.</p>"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Ready-to-ship pieces arrive within 3–5 business days. Made-to-order and custom pieces take 2–4 weeks, and you'll receive tracking once dispatched.</p>"
+          }
+        },
+        "q9": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer warranty or repairs?",
+            "answer": "<p>Every piece includes a one-year warranty against manufacturing defects, plus complimentary cleaning and inspection for life.</p>"
+          }
         }
       },
       "block_order": [
         "q1",
         "q2",
-        "q3"
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q9"
       ],
       "settings": {
         "color_scheme": "",
@@ -450,12 +498,12 @@
   "order": [
     "hero",
     "marquee",
-    "badges",
     "categories",
-    "promos",
     "featured",
+    "promos",
     "story",
     "craft",
+    "badges",
     "reviews",
     "gallery",
     "faq",

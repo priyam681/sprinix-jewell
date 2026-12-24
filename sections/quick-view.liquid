@@ -39,7 +39,11 @@
         <input type="hidden" name="id" value="{{ current.id }}">
       {%- endif -%}
       <label for="qv-qty" class="product__label">{{ 'products.product.quantity' | t }}</label>
-      <input id="qv-qty" class="product__qty" type="number" name="quantity" value="1" min="1">
+      <div class="qty-stepper" data-qty>
+        <button type="button" class="qty-stepper__btn" data-qty-minus aria-label="Decrease quantity"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></button>
+        <input id="qv-qty" class="qty-stepper__input" type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric">
+        <button type="button" class="qty-stepper__btn" data-qty-plus aria-label="Increase quantity"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10M6 1v10" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></button>
+      </div>
       <button type="submit" class="luxury-button product__add" data-add-label="{{ 'products.product.add_to_cart' | t }}" {% unless current.available %}disabled{% endunless %}>
         {%- if current.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
       </button>

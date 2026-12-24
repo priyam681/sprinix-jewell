@@ -1,3 +1,28 @@
+{%- assign cbg = section.settings.custom_bg -%}
+{%- assign ctx = section.settings.custom_text -%}
+{%- if cbg != blank or ctx != blank -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    {%- if cbg != blank %} --color-background: {{ cbg }};{% endif -%}
+    {%- if ctx != blank %} --color-text: {{ ctx }};{% endif %}
+  }
+  {%- if cbg != blank %}
+  #shopify-section-{{ section.id }},
+  #shopify-section-{{ section.id }} > section,
+  #shopify-section-{{ section.id }} > header,
+  #shopify-section-{{ section.id }} > footer,
+  #shopify-section-{{ section.id }} > div { background: {{ cbg }}; }
+  {%- endif %}
+  {%- if ctx != blank %}
+  #shopify-section-{{ section.id }},
+  #shopify-section-{{ section.id }} > section,
+  #shopify-section-{{ section.id }} > header,
+  #shopify-section-{{ section.id }} > footer,
+  #shopify-section-{{ section.id }} > div,
+  #shopify-section-{{ section.id }} :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, summary, blockquote, figcaption, td, th) { color: {{ ctx }}; }
+  {%- endif %}
+</style>
+{%- endif -%}
 <section class="contact-hero">
   <p class="section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>
   <h1 class="contact-hero__title">{{ section.settings.heading | escape }}</h1>
@@ -89,6 +114,9 @@
 {
   "name": "Contact",
   "settings": [
+    { "type": "header", "content": "Custom colors" },
+    { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
+    { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
     { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "GET IN TOUCH" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "We'd Love to Hear From You" },
     { "type": "textarea", "id": "text", "label": "Intro", "default": "Questions about a piece, a custom design or your order? Our team is here to help." },
