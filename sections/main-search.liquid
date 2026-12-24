@@ -23,8 +23,10 @@
   {%- endif %}
 </style>
 {%- endif -%}
+{{ 'catalog-filter-modern.css' | asset_url | stylesheet_tag }}
 <section class="catalog">
   <header class="catalog__header">
+    <nav class="catalog__crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span>Search</span></nav>
     <h1>Search</h1>
     <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
       <label for="search-q" class="visually-hidden">Search</label>
@@ -38,40 +40,182 @@
   </header>
   {% if search.performed %}
     {% paginate search.results by 12 %}
-      {%- if search.filters.size > 0 and search.results_count > 0 or search.filters_active_count > 0 -%}
-        <details class="search-filters"{% if search.filters_active_count > 0 %} open{% endif %}>
-          <summary>Filter results{% if search.filters_active_count > 0 %} ({{ search.filters_active_count }}){% endif %}</summary>
-          <form method="get" action="{{ routes.search_url }}" class="search-filters__form">
-            <input type="hidden" name="q" value="{{ search.terms | escape }}">
-            <input type="hidden" name="options[prefix]" value="last">
-            {%- for filter in search.filters -%}
-              <fieldset class="search-filters__group">
-                <legend>{{ filter.label | escape }}</legend>
-                {%- case filter.type -%}
-                  {%- when 'price_range' -%}
-                    <label for="Filter-{{ filter.min_value.param_name }}">From ({{ cart.currency.symbol }})</label>
-                    <input id="Filter-{{ filter.min_value.param_name }}" type="number" name="{{ filter.min_value.param_name }}" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100.0 }}{% endif %}" inputmode="decimal">
-                    <label for="Filter-{{ filter.max_value.param_name }}">To ({{ cart.currency.symbol }})</label>
-                    <input id="Filter-{{ filter.max_value.param_name }}" type="number" name="{{ filter.max_value.param_name }}" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100.0 }}{% endif %}" inputmode="decimal">
-                  {%- else -%}
-                    {%- for value in filter.values -%}
-                      <label class="search-filters__option" for="Filter-{{ filter.param_name }}-{{ forloop.index }}">
-                        <input id="Filter-{{ filter.param_name }}-{{ forloop.index }}" type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
-                        {{ value.label | escape }} ({{ value.count }})
-                      </label>
-                    {%- endfor -%}
-                {%- endcase -%}
-              </fieldset>
-            {%- endfor -%}
-            <div class="search-filters__actions">
-              <button type="submit" class="luxury-button luxury-button--small">Apply filters</button>
-              {%- if search.filters_active_count > 0 -%}
-                <a href="{{ routes.search_url }}?q={{ search.terms | url_encode }}">Clear all filters</a>
-              {%- endif -%}
-            </div>
-          </form>
-        </details>
+    {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+    {%- capture search_base -%}{{ routes.search_url }}?q={{ search.terms | url_encode }}&options%5Bprefix%5D=last{% if search.sort_by != blank %}&sort_by={{ search.sort_by }}{% endif %}{%- endcapture -%}
+    {%- assign has_filters = false -%}
+    {%- if section.settings.enable_filtering and search.filters.size > 0 -%}{%- assign has_filters = true -%}{%- endif -%}
+
+    <div class="catalog-toolbar">
+      {%- if has_filters -%}
+        <button type="button" class="catalog-toolbar__filter" data-filter-open aria-controls="catalog-filters" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+          <span>Filter</span>{% if search.filters_active_count > 0 %}<b class="catalog-toolbar__badge">{{ search.filters_active_count }}</b>{% endif %}
+        </button>
       {%- endif -%}
+      <p class="catalog-toolbar__count">{{ search.results_count }} {% if search.results_count == 1 %}piece{% else %}pieces{% endif %}</p>
+      <div class="catalog-toolbar__views" role="group" aria-label="Grid layout" data-view-toggle>
+        {%- for n in (1..4) -%}
+          {%- if n == 1 -%}{%- assign vc = 'is-mobile' -%}{%- elsif n == 3 or n == 4 -%}{%- assign vc = 'is-desktop' -%}{%- else -%}{%- assign vc = '' -%}{%- endif -%}
+          <button type="button" class="catalog-view {{ vc }}" data-cols="{{ n }}" aria-label="{{ n }} per row" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+              {%- case n -%}
+                {%- when 1 -%}<rect x="2" y="3" width="14" height="12" rx="1"/>
+                {%- when 2 -%}<rect x="2" y="3" width="6" height="12" rx="1"/><rect x="10" y="3" width="6" height="12" rx="1"/>
+                {%- when 3 -%}<rect x="1" y="3" width="4.6" height="12" rx="1"/><rect x="6.7" y="3" width="4.6" height="12" rx="1"/><rect x="12.4" y="3" width="4.6" height="12" rx="1"/>
+                {%- when 4 -%}<rect x="0.5" y="3" width="3.4" height="12" rx="0.8"/><rect x="5" y="3" width="3.4" height="12" rx="0.8"/><rect x="9.6" y="3" width="3.4" height="12" rx="0.8"/><rect x="14.1" y="3" width="3.4" height="12" rx="0.8"/>
+              {%- endcase -%}
+            </svg>
+          </button>
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.enable_sorting -%}
+        <form class="catalog-toolbar__sort" method="get" action="{{ routes.search_url }}" data-sort-form>
+          <input type="hidden" name="q" value="{{ search.terms | escape }}"><input type="hidden" name="options[prefix]" value="last">
+          {%- for filter in search.filters -%}
+            {%- for value in filter.active_values -%}<input type="hidden" name="{{ filter.param_name }}" value="{{ value.value }}">{%- endfor -%}
+            {%- if filter.type == 'price_range' and filter.min_value.value != blank %}<input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | divided_by: 100.0 }}">{% endif -%}
+            {%- if filter.type == 'price_range' and filter.max_value.value != blank %}<input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | divided_by: 100.0 }}">{% endif -%}
+          {%- endfor -%}
+          <label for="SortBy">Sort by</label>
+          <select id="SortBy" name="sort_by">
+            {%- for option in search.sort_options -%}
+              <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+            {%- endfor -%}
+          </select>
+          <noscript><button type="submit">Apply</button></noscript>
+        </form>
+      {%- endif -%}
+    </div>
+
+    {%- if has_filters -%}
+      {%- comment -%} Quick filter pills: one list filter (setting label, else first non-availability list filter) {%- endcomment -%}
+      {%- assign qf = nil -%}
+      {%- if section.settings.quick_filter_label != blank -%}
+        {%- for filter in search.filters -%}{%- if filter.label == section.settings.quick_filter_label and filter.type == 'list' -%}{%- assign qf = filter -%}{%- endif -%}{%- endfor -%}
+      {%- else -%}
+        {%- for filter in search.filters -%}
+          {%- unless filter.param_name contains 'availability' -%}
+            {%- if qf == nil and filter.type == 'list' and filter.values.size > 1 -%}{%- assign qf = filter -%}{%- endif -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endif -%}
+      <div class="catalog-pills-wrap{% unless qf and section.settings.enable_quick_filters %} no-pills{% endunless %}">
+        <div class="catalog-pills" data-catalog-pills role="group" aria-label="Quick filter">
+          <button type="button" class="catalog-pills__filter" data-pills-filter aria-controls="catalog-filters">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+            <span>Filters</span>{% if search.filters_active_count > 0 %}<b>{{ search.filters_active_count }}</b>{% endif %}
+          </button>
+          {%- if qf and section.settings.enable_quick_filters -%}
+            <span class="catalog-pills__label">{{ qf.label }}</span>
+            {%- if search.filters_active_count > 0 -%}
+              <a class="catalog-pills__clear" href="{{ search_base }}">Clear all<i aria-hidden="true">×</i></a>
+            {%- endif -%}
+            {%- assign shown_pills = 0 -%}
+            {%- for value in qf.values -%}
+              {%- if value.count > 0 or value.active -%}{%- if shown_pills < 10 -%}
+                {%- assign shown_pills = shown_pills | plus: 1 -%}
+                <a class="catalog-pill{% if value.active %} is-active{% endif %}" href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}" aria-pressed="{{ value.active }}">{{ value.label | escape }}<em>{{ value.count }}</em>{% if value.active %}<i aria-hidden="true">×</i>{% endif %}</a>
+              {%- endif -%}{%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- assign active_chips = 0 -%}
+      <div class="catalog-chips">
+        {%- for filter in search.filters -%}
+          {%- for value in filter.active_values -%}
+            {%- assign active_chips = active_chips | plus: 1 -%}
+            <a class="catalog-chip" href="{{ value.url_to_remove }}">{{ filter.label }}: {{ value.label }} <span aria-hidden="true">×</span></a>
+          {%- endfor -%}
+          {%- if filter.type == 'price_range' and filter.min_value.value != blank or filter.type == 'price_range' and filter.max_value.value != blank -%}
+            {%- assign active_chips = active_chips | plus: 1 -%}
+            <a class="catalog-chip" href="{{ filter.url_to_remove }}">Price: {{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }} <span aria-hidden="true">×</span></a>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if active_chips > 1 -%}<a class="catalog-chips__clear" href="{{ search_base }}">Clear all</a>{%- endif -%}
+      </div>
+
+      <div class="filter-drawer" id="catalog-filters" data-filter-drawer hidden>
+        <div class="filter-drawer__overlay" data-filter-close></div>
+        <form class="filter-drawer__panel" method="get" action="{{ routes.search_url }}" aria-label="Filters">
+          <div class="filter-drawer__head">
+            <h2>Filters <span>{{ search.results_count }} pieces</span></h2>
+            <button type="button" data-filter-close aria-label="Close filters">×</button>
+          </div>
+          <div class="filter-drawer__tools">
+            <button type="button" data-filter-toggle-all>Collapse all</button>
+            <span class="filter-drawer__live"><i aria-hidden="true"></i>Results update instantly</span>
+          </div>
+          <div class="filter-drawer__active" data-drawer-active{% if search.filters_active_count == 0 %} hidden{% endif %}>
+            {%- for filter in search.filters -%}
+              {%- for value in filter.active_values -%}<a class="catalog-chip" href="{{ value.url_to_remove }}">{{ value.label }} <span aria-hidden="true">×</span></a>{%- endfor -%}
+              {%- if filter.type == 'price_range' and filter.min_value.value != blank or filter.type == 'price_range' and filter.max_value.value != blank -%}
+                <a class="catalog-chip" href="{{ filter.url_to_remove }}">{{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }} <span aria-hidden="true">×</span></a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <div class="filter-drawer__body">
+            <input type="hidden" name="q" value="{{ search.terms | escape }}"><input type="hidden" name="options[prefix]" value="last">{%- if search.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ search.sort_by }}">{%- endif -%}
+            {%- for filter in search.filters -%}
+              <details class="filter-group"{% if filter.active_values.size > 0 or forloop.first %} open{% endif %}>
+                <summary><span>{{ filter.label }}{% if filter.active_values.size > 0 %} <b>{{ filter.active_values.size }}</b>{% endif %}</span></summary>
+                {%- if filter.type == 'price_range' -%}
+                  {%- assign pr_max = filter.range_max | divided_by: 100.0 | ceil -%}
+                  {%- assign pr_lo = 0 -%}{%- assign pr_hi = pr_max -%}
+                  {%- if filter.min_value.value != blank -%}{%- assign pr_lo = filter.min_value.value | divided_by: 100.0 | floor -%}{%- endif -%}
+                  {%- if filter.max_value.value != blank -%}{%- assign pr_hi = filter.max_value.value | divided_by: 100.0 | ceil -%}{%- endif -%}
+                  <div class="filter-range" data-range data-max="{{ pr_max }}">
+                    <div class="filter-range__readout"><span data-range-lo>{{ cart.currency.symbol }}{{ pr_lo }}</span><span data-range-hi>{{ cart.currency.symbol }}{{ pr_hi }}</span></div>
+                    <div class="filter-range__track"><i data-range-fill></i>
+                      <input type="range" data-range-min min="0" max="{{ pr_max }}" step="1" value="{{ pr_lo }}" aria-label="Minimum price">
+                      <input type="range" data-range-max min="0" max="{{ pr_max }}" step="1" value="{{ pr_hi }}" aria-label="Maximum price">
+                    </div>
+                  </div>
+                  <div class="filter-price">
+                    <label><span>From</span><div class="filter-price__field"><b>{{ cart.currency.symbol }}</b><input type="number" data-price-min name="{{ filter.min_value.param_name }}" min="0" max="{{ pr_max }}" placeholder="0" value="{% if filter.min_value.value != blank %}{{ filter.min_value.value | divided_by: 100.0 }}{% endif %}"></div></label>
+                    <label><span>To</span><div class="filter-price__field"><b>{{ cart.currency.symbol }}</b><input type="number" data-price-max name="{{ filter.max_value.param_name }}" min="0" max="{{ pr_max }}" placeholder="{{ pr_max }}" value="{% if filter.max_value.value != blank %}{{ filter.max_value.value | divided_by: 100.0 }}{% endif %}"></div></label>
+                  </div>
+                {%- else -%}
+                  {%- assign fl = filter.label | downcase -%}
+                  {%- assign list_kind = 'list' -%}
+                  {%- if filter.param_name contains 'availability' -%}{%- assign list_kind = 'switch' -%}
+                  {%- elsif fl contains 'colour' or fl contains 'color' or fl contains 'metal' or fl contains 'plating' or fl contains 'finish' -%}{%- assign list_kind = 'swatch' -%}
+                  {%- elsif filter.values.size <= 8 -%}{%- assign list_kind = 'pills' -%}{%- endif -%}
+                  {%- if list_kind == 'list' and filter.values.size > 6 -%}
+                    <div class="filter-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" data-filter-search placeholder="Search {{ filter.label | downcase | escape }}" aria-label="Search {{ filter.label | escape }}" autocomplete="off"></div>
+                  {%- endif -%}
+                  <ul class="filter-list filter-list--{{ list_kind }}">
+                    {%- for value in filter.values -%}
+                      <li data-label="{{ value.label | downcase | escape }}">
+                        <label class="{% if value.count == 0 and value.active == false %}is-disabled{% endif %}" title="{{ value.label | escape }}">
+                          <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                          {%- if list_kind == 'swatch' -%}
+                            {%- assign sw = value.label | downcase | strip -%}
+                            <i class="filter-check filter-swatch" data-sw="{{ sw | escape }}" style="background-color: {{ sw | replace: ' ', '' | escape }}" aria-hidden="true"></i>
+                          {%- else -%}
+                            <i class="filter-check" aria-hidden="true"></i>
+                          {%- endif -%}
+                          <span>{{ value.label }}</span><em>{{ value.count }}</em>
+                        </label>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                  {%- if list_kind == 'list' -%}<p class="filter-empty" data-filter-empty hidden>No matches</p>{%- endif -%}
+                {%- endif -%}
+              </details>
+            {%- endfor -%}
+          </div>
+          <div class="filter-drawer__foot">
+            <a class="filter-drawer__clear" href="{{ search_base }}">Clear all</a>
+            <button type="submit" class="luxury-button">Show {{ search.results_count }} results</button>
+          </div>
+        </form>
+      </div>
+    {%- endif -%}
+
+
+    <div data-catalog-results>
       {% if search.results.size == 0 %}
         <div class="catalog__empty search-empty">
           <p class="search-empty__title">No results for “{{ search.terms | escape }}”</p>
@@ -79,7 +223,7 @@
           <a href="{{ routes.all_products_collection_url }}" class="search-form__submit search-empty__btn">Browse all jewellery</a>
         </div>
       {% else %}
-        <ul class="catalog__grid">
+        <ul class="catalog__grid" data-catalog-grid>
           {% for item in search.results %}
             {%- if item.object_type == 'product' -%}
               {% render 'product-card', product: item, heading_tag: 'h2' %}
@@ -94,14 +238,31 @@
             {%- endif -%}
           {% endfor %}
         </ul>
-        {{ paginate | default_pagination }}
+        {%- if paginate.pages > 1 -%}
+          {%- assign shown = paginate.current_offset | plus: search.results.size -%}
+          <div class="catalog-more" data-load-more data-mode="button"{% if paginate.next %} data-next="{{ paginate.next.url }}"{% else %} hidden{% endif %}>
+            <p class="catalog-more__status">Showing <span data-shown>{{ shown }}</span> of {{ paginate.items }}</p>
+            <div class="catalog-more__bar"><i data-bar style="width: {{ shown | times: 100.0 | divided_by: paginate.items }}%"></i></div>
+            <button type="button" class="luxury-button catalog-more__btn" data-load-btn>Load more</button>
+            <span class="catalog-more__spinner" data-spinner hidden aria-hidden="true"></span>
+          </div>
+          <noscript>{{ paginate | default_pagination }}</noscript>
+          <script src="{{ 'catalog-load-more.js' | asset_url }}" defer></script>
+        {%- endif -%}
       {% endif %}
+    </div>
     {% endpaginate %}
   {% endif %}
+  <script src="{{ 'catalog-filters.js' | asset_url }}" defer></script>
+  <script src="{{ 'catalog-ui.js' | asset_url }}" defer></script>
 </section>
 
 {% schema %}
 { "name": "Search", "settings": [
+    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true },
+    { "type": "checkbox", "id": "enable_filtering", "label": "Enable filtering", "default": true },
+    { "type": "checkbox", "id": "enable_quick_filters", "label": "Show quick filter pills", "default": true },
+    { "type": "text", "id": "quick_filter_label", "label": "Quick filter source", "info": "Exact name of a list filter, e.g. Product type. Leave blank to use the first one." },
     { "type": "header", "content": "Custom colors" },
     { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
     { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." }
