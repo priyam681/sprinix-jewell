@@ -1,0 +1,29 @@
+<section class="catalog color-{{ section.settings.color_scheme }}">
+  <header class="catalog__header"><h1>{{ section.settings.title | escape }}</h1></header>
+  {%- paginate collections by section.settings.collections_per_page -%}
+    <ul class="catalog__grid">
+      {%- for collection in collections -%}
+        <li class="catalog-card">
+          <a href="{{ collection.url }}">
+            {%- if collection.featured_image -%}
+              {{ collection.featured_image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy', alt: collection.featured_image.alt | default: collection.title }}
+            {%- endif -%}
+            <h2>{{ collection.title | escape }}</h2>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {{ paginate | default_pagination }}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Collection list page",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Collections" },
+    { "type": "range", "id": "collections_per_page", "label": "Collections per page", "min": 4, "max": 50, "step": 2, "default": 12 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

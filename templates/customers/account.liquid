@@ -1,0 +1,38 @@
+<section class="customer-account customer-account--wide">
+  <header class="customer-account__header">
+    <p class="customer-account__eyebrow">YOUR ACCOUNT</p>
+    <h1>{{ customer.name | default: customer.email }}</h1>
+  </header>
+
+  <div class="customer-account__grid">
+    <div>
+      <h2>Order history</h2>
+      {% paginate customer.orders by 10 %}
+        {% if customer.orders.size > 0 %}
+          <div class="customer-orders">
+            {% for order in customer.orders %}
+              <a href="{{ order.customer_url }}">
+                <span>{{ order.name }}</span>
+                <span>{{ order.created_at | date: '%b %d, %Y' }}</span>
+                <span>{{ order.financial_status_label }}</span>
+                <strong>{{ order.total_net_amount | money }}</strong>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p>You haven't placed any orders yet.</p>
+        {% endif %}
+      {% endpaginate %}
+    </div>
+
+    <aside>
+      <h2>Account details</h2>
+      <p>{{ customer.name }}<br>{{ customer.email }}</p>
+      {% if customer.default_address %}
+        {{ customer.default_address | format_address }}
+      {% endif %}
+      <a class="customer-account__link" href="{{ routes.account_addresses_url }}">View addresses ({{ customer.addresses_count }})</a>
+      <a class="customer-account__link" href="{{ routes.account_logout_url }}">Sign out</a>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+{%- comment -%}
+  Product card used on collection grids.
+  Params: product, heading_tag (default h2), show_price (default true)
+{%- endcomment -%}
+{%- assign tag = heading_tag | default: 'h2' -%}
+{%- assign card_alt = product.featured_image.alt | default: product.title -%}
+<li class="catalog-card{% unless product.available %} is-soldout{% endunless %}">
+  <div class="catalog-card__media">
+    {%- if product.images.size > 1 -%}
+      <div class="catalog-card__carousel" data-card-carousel>
+        <div class="catalog-card__track" data-card-track>
+          {%- for image in product.images limit: 5 -%}
+            <a href="{{ product.url }}" class="catalog-card__slide" tabindex="-1" aria-hidden="true">
+              {{ image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy', alt: card_alt, class: 'catalog-card__img' }}
+            </a>
+          {%- endfor -%}
+        </div>
+        <button type="button" class="catalog-card__nav catalog-card__nav--prev" data-card-prev aria-label="Previous image">&#8249;</button>
+        <button type="button" class="catalog-card__nav catalog-card__nav--next" data-card-next aria-label="Next image">&#8250;</button>
+      </div>
+    {%- else -%}
+      <a href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+        {%- if product.featured_image -%}
+          {{ product.featured_image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy', alt: card_alt, class: 'catalog-card__img catalog-card__img--primary' }}
+        {%- endif -%}
+      </a>
+    {%- endif -%}
+    {%- if settings.card_show_badges == false -%}
+    {%- elsif product.available == false -%}
+      <span class="catalog-card__badge catalog-card__badge--soldout">Sold out</span>
+    {%- elsif product.compare_at_price > product.price -%}
+      {%- assign pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+      <span class="catalog-card__badge">-{{ pct }}%</span>
+    {%- endif -%}
+    <div class="catalog-card__actions">
+      {% render 'wishlist-button', product: product, class: 'wishlist-btn--card' %}
+      {% render 'compare-button', product: product, class: 'compare-btn--card' %}
+    </div>
+    <div class="catalog-card__actions catalog-card__actions--bottom">
+      {%- if settings.enable_quick_view and product.available -%}
+        <button type="button" class="catalog-card__quick" data-quick-view data-product-url="{{ product.url }}" aria-label="Quick view: {{ product.title | escape }}" title="Quick view">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      {%- endif -%}
+    {%- if settings.enable_card_add_to_cart and settings.card_add_to_cart_style != 'below' and product.available -%}
+        {%- if product.has_only_default_variant -%}
+          <form method="post" action="{{ routes.cart_add_url }}" class="catalog-card__cart-icon-form">
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="catalog-card__cart-icon" data-icon-only aria-label="{{ 'products.product.add_to_cart' | t }}" title="{{ 'products.product.add_to_cart' | t }}"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></button>
+          </form>
+        {%- else -%}
+          <button type="button" class="catalog-card__cart-icon" data-quick-view data-product-url="{{ product.url }}" aria-label="Select options" title="Select options"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></button>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+  <a href="{{ product.url }}" class="catalog-card__info">
+    {%- if product.type != blank and settings.card_show_type != false -%}<span class="catalog-card__eyebrow">{{ product.type | escape }}</span>{%- endif -%}
+    <{{ tag }}>{{ product.title | escape }}</{{ tag }}>
+    {%- if show_price != false and settings.card_show_price != false -%}<p>{%- if product.compare_at_price > product.price and settings.card_show_compare_price != false -%}<s>{{ product.compare_at_price | money }}</s> {% endif -%}<span class="{% if product.compare_at_price > product.price %}is-sale{% endif %}">{{ product.price | money }}</span></p>{%- endif -%}
+  </a>
+  {%- if settings.enable_card_add_to_cart and settings.card_add_to_cart_style == 'below' -%}
+    {% render 'card-add-to-cart', product: product, below: true %}
+  {%- endif -%}
+</li>

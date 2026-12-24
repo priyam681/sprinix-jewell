@@ -1,0 +1,12 @@
+<div {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+
+{% schema %}
+{
+  "name": "Custom Liquid",
+  "tag": null,
+  "settings": [
+    { "type": "liquid", "id": "custom_liquid", "label": "Custom Liquid", "info": "Add app snippets or other code." }
+  ],
+  "presets": [{ "name": "Custom Liquid" }]
+}
+{% endschema %}

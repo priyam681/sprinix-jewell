@@ -1,0 +1,94 @@
+<footer class="site-footer color-{{ section.settings.color_scheme }}">
+  <div class="site-footer__inner">
+    <ul class="site-footer__trust">
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span><strong>Free Shipping</strong>On all prepaid orders</span></li>
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.400 7.900-8 9-4.600-1.100-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><span><strong>Certified Jewellery</strong>Hallmarked &amp; authentic</span></li>
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.200M4 4v4h4"/></svg><span><strong>Easy Returns</strong>Hassle-free exchange</span></li>
+      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Secure Payment</strong>100% protected checkout</span></li>
+    </ul>
+
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        {% if section.settings.logo != blank %}
+          <a class="site-footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+            {{
+              section.settings.logo
+              | image_url: width: 600
+              | image_tag:
+                widths: '150, 300, 600',
+                sizes: '220px',
+                loading: 'lazy',
+                alt: shop.name
+            }}
+          </a>
+        {% else %}
+          <h2>{{ shop.name | escape }}</h2>
+        {% endif %}
+        <p>{{ section.settings.description | escape }}</p>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Footer navigation">
+        <h3>{{ section.settings.menu_title | escape }}</h3>
+        <ul>
+          {%- if section.settings.menu != blank -%}
+            {%- for link in section.settings.menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="{{ routes.root_url }}">Home</a></li>
+            <li><a href="{{ routes.collections_url }}">Collections</a></li>
+            <li><a href="{{ routes.search_url }}">Search</a></li>
+            <li><a href="{{ routes.account_url }}">My Account</a></li>
+            <li><a href="{{ routes.cart_url }}">Cart</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h3>Contact</h3>
+        <ul>
+          {%- if section.settings.address != blank -%}<li class="has-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span>{{ section.settings.address | escape | newline_to_br }}</span></li>{%- endif -%}
+          {%- if section.settings.phone != blank -%}<li class="has-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:{{ section.settings.phone | escape }}">{{ section.settings.phone | escape }}</a></li>{%- endif -%}
+          {%- if section.settings.email != blank -%}<li class="has-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a></li>{%- endif -%}
+        </ul>
+      </div>
+
+      <div class="site-footer__col site-footer__col--news">
+        <h3>Follow us</h3>
+        <p>New collections &amp; private offers.</p>
+        {% render 'social-icons' %}
+        {%- if shop.customer_accounts_enabled -%}
+          <div class="site-footer__follow">{{ shop | login_button: action: 'follow' }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      {%- render 'localization-selector' -%}
+      {%- if shop.enabled_payment_types.size > 0 -%}
+        <ul class="site-footer__payment" aria-label="Accepted payment methods">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'icon icon--payment' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" },
+    { "type": "image_picker", "id": "logo", "label": "Footer logo" },
+    { "type": "textarea", "id": "description", "label": "Brand description", "default": "Timeless jewellery, thoughtfully crafted for life's most beautiful moments." },
+    { "type": "text", "id": "menu_title", "label": "Menu heading", "default": "Explore" },
+    { "type": "link_list", "id": "menu", "label": "Footer menu", "default": "footer" },
+    { "type": "textarea", "id": "address", "label": "Address", "default": "3rd Floor, M-1/64 Sector-B\nAliganj, Lucknow, India" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "+91 8188889168" },
+    { "type": "text", "id": "email", "label": "Email", "default": "info@sprinix.com" }
+  ]
+}
+{% endschema %}

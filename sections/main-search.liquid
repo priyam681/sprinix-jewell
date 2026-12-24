@@ -1,0 +1,80 @@
+<section class="catalog">
+  <header class="catalog__header">
+    <h1>Search</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+      <label for="search-q" class="visually-hidden">Search</label>
+      <svg class="search-form__icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search our jewellery" autocomplete="off">
+      <button type="submit" class="search-form__submit">Search</button>
+    </form>
+    {% if search.performed and search.results_count > 0 %}
+      <p class="search-form__count">{{ search.results_count }} result{% if search.results_count != 1 %}s{% endif %} for “{{ search.terms | escape }}”</p>
+    {% endif %}
+  </header>
+  {% if search.performed %}
+    {% paginate search.results by 12 %}
+      {%- if search.filters.size > 0 and search.results_count > 0 or search.filters_active_count > 0 -%}
+        <details class="search-filters"{% if search.filters_active_count > 0 %} open{% endif %}>
+          <summary>Filter results{% if search.filters_active_count > 0 %} ({{ search.filters_active_count }}){% endif %}</summary>
+          <form method="get" action="{{ routes.search_url }}" class="search-filters__form">
+            <input type="hidden" name="q" value="{{ search.terms | escape }}">
+            <input type="hidden" name="options[prefix]" value="last">
+            {%- for filter in search.filters -%}
+              <fieldset class="search-filters__group">
+                <legend>{{ filter.label | escape }}</legend>
+                {%- case filter.type -%}
+                  {%- when 'price_range' -%}
+                    <label for="Filter-{{ filter.min_value.param_name }}">From ({{ cart.currency.symbol }})</label>
+                    <input id="Filter-{{ filter.min_value.param_name }}" type="number" name="{{ filter.min_value.param_name }}" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100.0 }}{% endif %}" inputmode="decimal">
+                    <label for="Filter-{{ filter.max_value.param_name }}">To ({{ cart.currency.symbol }})</label>
+                    <input id="Filter-{{ filter.max_value.param_name }}" type="number" name="{{ filter.max_value.param_name }}" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100.0 }}{% endif %}" inputmode="decimal">
+                  {%- else -%}
+                    {%- for value in filter.values -%}
+                      <label class="search-filters__option" for="Filter-{{ filter.param_name }}-{{ forloop.index }}">
+                        <input id="Filter-{{ filter.param_name }}-{{ forloop.index }}" type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                        {{ value.label | escape }} ({{ value.count }})
+                      </label>
+                    {%- endfor -%}
+                {%- endcase -%}
+              </fieldset>
+            {%- endfor -%}
+            <div class="search-filters__actions">
+              <button type="submit" class="luxury-button luxury-button--small">Apply filters</button>
+              {%- if search.filters_active_count > 0 -%}
+                <a href="{{ routes.search_url }}?q={{ search.terms | url_encode }}">Clear all filters</a>
+              {%- endif -%}
+            </div>
+          </form>
+        </details>
+      {%- endif -%}
+      {% if search.results.size == 0 %}
+        <div class="catalog__empty search-empty">
+          <p class="search-empty__title">No results for “{{ search.terms | escape }}”</p>
+          <p class="search-empty__text">Check the spelling or try a broader term like “ring”, “necklace” or “diamond”.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="search-form__submit search-empty__btn">Browse all jewellery</a>
+        </div>
+      {% else %}
+        <ul class="catalog__grid">
+          {% for item in search.results %}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item, heading_tag: 'h2' %}
+            {%- else -%}
+              <li class="catalog-card search-result">
+                <a href="{{ item.url }}">
+                  {% if item.featured_image %}{{ item.featured_image | image_url: width: 800 | image_tag: widths: '300, 500, 800', loading: 'lazy', alt: item.title }}{% endif %}
+                  <span class="search-result__type">{{ item.object_type | capitalize }}</span>
+                  <h2>{{ item.title | escape }}</h2>
+                </a>
+              </li>
+            {%- endif -%}
+          {% endfor %}
+        </ul>
+        {{ paginate | default_pagination }}
+      {% endif %}
+    {% endpaginate %}
+  {% endif %}
+</section>
+
+{% schema %}
+{ "name": "Search" }
+{% endschema %}

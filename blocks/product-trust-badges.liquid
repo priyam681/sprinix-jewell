@@ -1,0 +1,20 @@
+<ul class="product__trust" {{ block.shopify_attributes }}>
+  {%- for n in (1..4) -%}
+    {%- assign key = 'badge_' | append: n -%}
+    {%- if block.settings[key] != blank -%}<li>{{ block.settings[key] | escape }}</li>{%- endif -%}
+  {%- endfor -%}
+</ul>
+
+{% schema %}
+{
+  "name": "Trust badges",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "badge_1", "label": "Badge 1", "default": "Certified & hallmarked" },
+    { "type": "text", "id": "badge_2", "label": "Badge 2", "default": "Free insured shipping" },
+    { "type": "text", "id": "badge_3", "label": "Badge 3", "default": "30-day easy returns" },
+    { "type": "text", "id": "badge_4", "label": "Badge 4", "default": "Lifetime exchange" }
+  ],
+  "presets": [{ "name": "Trust badges" }]
+}
+{% endschema %}

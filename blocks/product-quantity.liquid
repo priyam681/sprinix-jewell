@@ -1,0 +1,17 @@
+<div {{ block.shopify_attributes }}>
+  <label for="qty-{{ block.id }}" class="product__label">{{ 'products.product.quantity' | t }}</label>
+  <div class="qty-stepper" data-qty>
+    <button type="button" class="qty-stepper__btn" data-qty-minus aria-label="Decrease quantity"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></button>
+    <input id="qty-{{ block.id }}" class="qty-stepper__input" type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric">
+    <button type="button" class="qty-stepper__btn" data-qty-plus aria-label="Increase quantity"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10M6 1v10" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Quantity",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Quantity" }]
+}
+{% endschema %}

@@ -1,0 +1,65 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'Gift card' }} &ndash; {{ shop.name | escape }}</title>
+  <meta name="robots" content="noindex">
+  {{ content_for_header }}
+  <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+  <style>
+    body { margin: 0; padding: 24px 16px; background: #F6F1E8; color: #24211E; font-family: Georgia, serif; text-align: center; }
+    .gift-card { max-width: 520px; margin: 0 auto; padding: 32px 24px; background: #fff; border: 1px solid #C6A66B; }
+    .gift-card h1 { margin: 0 0 8px; font-weight: 400; }
+    .gift-card__balance { margin: 8px 0 24px; font-size: var(--fs-xxl); }
+    .gift-card__code { display: inline-block; margin: 8px 0 24px; padding: 12px 20px; border: 1px dashed #24211E; font-family: monospace; font-size: var(--fs-xl); letter-spacing: 2px; }
+    .gift-card__qr { display: flex; justify-content: center; margin: 16px 0; }
+    .gift-card a { color: #24211E; }
+    .gift-card__actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+    .gift-card__button { display: inline-block; padding: 12px 24px; background: #24211E; color: #fff !important; text-decoration: none; }
+    .gift-card a:focus-visible, .gift-card button:focus-visible { outline: 2px solid #C6A66B; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="gift-card">
+    <p>{{ shop.name | escape }}</p>
+    <h1>Gift card</h1>
+    <p class="gift-card__balance">{{ gift_card.balance | money }}</p>
+    {%- if gift_card.enabled == false -%}
+      <p>This gift card has been disabled.</p>
+    {%- elsif gift_card.expired -%}
+      <p>This gift card expired on {{ gift_card.expires_on | date: '%B %d, %Y' }}.</p>
+    {%- endif -%}
+    {%- if gift_card.balance != gift_card.initial_value -%}
+      <p>Original value: {{ gift_card.initial_value | money }}</p>
+    {%- endif -%}
+
+    <p id="GiftCardCodeLabel">Gift card code</p>
+    <p class="gift-card__code" aria-labelledby="GiftCardCodeLabel">{{ gift_card.code | format_code }}</p>
+
+    <div class="gift-card__qr">
+      <div id="GiftCardQR" role="img" aria-label="QR code for this gift card"></div>
+    </div>
+
+    <div class="gift-card__actions">
+      <a class="gift-card__button" href="{{ shop.url }}">Start shopping</a>
+      <button type="button" class="gift-card__button" onclick="window.print()">Print this gift card</button>
+      {%- if gift_card.pass_url -%}
+        <a href="{{ gift_card.pass_url }}">
+          <img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="Add to Apple Wallet">
+        </a>
+      {%- endif -%}
+    </div>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+    new QRCode(document.getElementById('GiftCardQR'), {
+      text: {{ gift_card.qr_identifier | json }},
+      width: 120,
+      height: 120
+    });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<section class="customer-account customer-account--wide">
+  <header class="customer-account__header">
+    <p class="customer-account__eyebrow">ORDER {{ order.name }}</p>
+    <h1>Order details</h1>
+  </header>
+
+  <p>Placed on {{ order.created_at | date: '%B %d, %Y' }}</p>
+
+  <div class="customer-orders customer-orders--detail">
+    {% for line_item in order.line_items %}
+      <div>
+        <span>{{ line_item.title }}</span>
+        <span>Qty {{ line_item.quantity }}</span>
+        <strong>{{ line_item.final_line_price | money }}</strong>
+      </div>
+    {% endfor %}
+  </div>
+
+  <p><strong>Total:</strong> {{ order.total_net_amount | money }}</p>
+  <a class="customer-account__link" href="{{ routes.account_url }}">Return to account</a>
+</section>

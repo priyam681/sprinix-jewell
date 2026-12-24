@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "color_scheme": "",
+        "logo": "shopify://shop_images/sprinix-jewell-logo.png",
+        "description": "Timeless jewellery, thoughtfully crafted for life's most beautiful moments.",
+        "menu_title": "Explore",
+        "menu": "",
+        "address": "3rd Floor, M-1/64 Sector-B, Aliganj, Lucknow, India",
+        "phone": "+91 8188889168",
+        "email": "info@sprinix.com"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

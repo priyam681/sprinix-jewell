@@ -1,0 +1,87 @@
+<section class="luxury-hero">
+  <div class="luxury-hero__image">
+    {% if section.settings.image != blank %}
+      {{
+        section.settings.image
+        | image_url: width: 2400
+        | image_tag:
+          widths: '750, 1100, 1500, 2000, 2400',
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: section.settings.heading
+      }}
+    {% endif %}
+  </div>
+
+  <div class="luxury-hero__overlay"></div>
+
+  <div class="luxury-hero__content">
+    {% if section.settings.eyebrow != blank %}
+      <p class="luxury-hero__eyebrow">
+        {{ section.settings.eyebrow | escape }}
+      </p>
+    {% endif %}
+
+    <h1>{{ section.settings.heading | escape }}</h1>
+
+    <p class="luxury-hero__description">
+      {{ section.settings.description | escape }}
+    </p>
+
+    {% if section.settings.button_label != blank %}
+      <a
+        href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+        class="luxury-button"
+      >
+        {{ section.settings.button_label | escape }}
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Subheading",
+      "default": "THE ART OF FINE JEWELLERY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Jewellery That Tells Your Story"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover timeless pieces crafted to celebrate your most precious moments."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Explore Collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury hero"
+    }
+  ]
+}
+{% endschema %}

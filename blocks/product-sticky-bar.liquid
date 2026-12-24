@@ -1,0 +1,20 @@
+{%- assign product = closest.product -%}
+{%- assign current = product.selected_or_first_available_variant -%}
+<div class="sticky-atc" data-sticky-atc hidden {{ block.shopify_attributes }}>
+  <div class="sticky-atc__inner">
+    {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 120 | image_tag: alt: '', class: 'sticky-atc__img' }}{%- endif -%}
+    <div class="sticky-atc__text"><strong>{{ product.title | escape }}</strong><span>{{ current.price | money }}</span></div>
+    <button type="button" class="luxury-button" data-sticky-atc-btn {% unless current.available %}disabled{% endunless %}>{%- if current.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}</button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Sticky add-to-bag bar",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "Appears at the bottom when the main Add to bag button scrolls out of view. Needs a Buy box block in the same section." }
+  ],
+  "presets": [{ "name": "Sticky add-to-bag bar" }]
+}
+{% endschema %}

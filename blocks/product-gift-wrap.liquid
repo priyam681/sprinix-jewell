@@ -1,0 +1,23 @@
+<div {{ block.shopify_attributes }}>
+  <label class="product__check">
+    <input type="checkbox" name="properties[Gift wrap]" value="Yes">
+    <span>{{ block.settings.label | escape }}</span>
+  </label>
+  {%- if block.settings.show_message -%}
+    <label class="product__check product__check--note" hidden data-gift-note>
+      <textarea name="properties[Gift message]" rows="2" maxlength="200" class="product__qty" placeholder="Gift message (optional)"></textarea>
+    </label>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Gift wrap",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Add luxury gift wrap" },
+    { "type": "checkbox", "id": "show_message", "label": "Show gift message box", "default": true }
+  ],
+  "presets": [{ "name": "Gift wrap" }]
+}
+{% endschema %}

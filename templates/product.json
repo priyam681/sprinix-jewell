@@ -1,0 +1,158 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "product-vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "product-title",
+          "settings": {}
+        },
+        "price": {
+          "type": "product-price",
+          "settings": {}
+        },
+        "specs": {
+          "type": "product-specs",
+          "settings": {}
+        },
+        "buy": {
+          "type": "product-buy-box",
+          "settings": {},
+          "blocks": {
+            "variants": {
+              "type": "product-variant-picker",
+              "settings": {}
+            },
+            "engraving": {
+              "type": "product-engraving",
+              "disabled": true,
+              "settings": {}
+            },
+            "qty": {
+              "type": "product-quantity",
+              "settings": {}
+            },
+            "gift": {
+              "type": "product-gift-wrap",
+              "settings": {}
+            },
+            "atc": {
+              "type": "product-add-to-cart",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "variants",
+            "engraving",
+            "qty",
+            "gift",
+            "atc"
+          ]
+        },
+        "pickup": {
+          "type": "product-pickup",
+          "settings": {}
+        },
+        "stock_alert": {
+          "type": "product-stock-alert",
+          "settings": {}
+        },
+        "enquiry": {
+          "type": "product-enquiry",
+          "settings": {
+            "phone": "918188889168",
+            "email": "info@sprinix.com"
+          }
+        },
+        "trust": {
+          "type": "product-trust-badges",
+          "settings": {}
+        },
+        "breakup": {
+          "type": "product-price-breakup",
+          "settings": {}
+        },
+        "description": {
+          "type": "product-description",
+          "settings": {}
+        },
+        "shipping": {
+          "type": "accordion",
+          "settings": {}
+        },
+        "care": {
+          "type": "accordion",
+          "settings": {
+            "title": "Jewellery care",
+            "content": "<p>Store in the pouch provided. Avoid perfume, water and chemicals. Wipe gently with a soft cloth.</p>"
+          }
+        },
+        "share": {
+          "type": "product-share",
+          "settings": {}
+        },
+        "sticky": {
+          "type": "product-sticky-bar",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "specs",
+        "buy",
+        "pickup",
+        "stock_alert",
+        "enquiry",
+        "trust",
+        "breakup",
+        "description",
+        "shipping",
+        "care",
+        "share",
+        "sticky"
+      ],
+      "settings": {}
+    },
+    "complementary": {
+      "type": "product-recommendations",
+      "settings": {
+        "intent": "complementary",
+        "heading": "Complete the look",
+        "products_to_show": 4
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "intent": "related",
+        "heading": "You may also like",
+        "products_to_show": 4
+      }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "complementary",
+    "related",
+    "recent"
+  ]
+}

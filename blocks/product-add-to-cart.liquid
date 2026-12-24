@@ -1,0 +1,18 @@
+{%- assign product = closest.product -%}
+{%- assign current = product.selected_or_first_available_variant -%}
+{%- assign add_label = 'products.product.add_to_cart' | t -%}
+{%- if block.settings.label != blank -%}{%- assign add_label = block.settings.label -%}{%- endif -%}
+<button type="submit" class="luxury-button product__add" data-add-label="{{ add_label | escape }}" {% unless current.available %}disabled{% endunless %} {{ block.shopify_attributes }}>
+  {%- if current.available -%}{{ add_label | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+</button>
+
+{% schema %}
+{
+  "name": "Add to bag button",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Button label", "info": "Leave empty to use the translated default." }
+  ],
+  "presets": [{ "name": "Add to bag button" }]
+}
+{% endschema %}

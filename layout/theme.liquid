@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{% if template == 'index' %}{{ shop.name | escape }}{% else %}{{ page_title | escape }} &ndash; {{ shop.name | escape }}{% endif %}</title>
+  <link rel="icon" href="{{ 'favicon.ico' | asset_url }}" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+  <link rel="icon" type="image/png" sizes="512x512" href="{{ 'favicon.png' | asset_url }}">
+  <link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
+
+  {% render 'meta-tags' %}
+
+  {{ content_for_header }}
+
+  <style>
+    {{ settings.heading_font | font_face: font_display: 'swap' }}
+    {{ settings.body_font | font_face: font_display: 'swap' }}
+
+    :root {
+      {%- assign default_scheme = settings.default_color_scheme -%}
+      {%- if default_scheme == blank -%}{%- assign default_scheme = settings.color_schemes | first | last -%}{%- endif -%}
+      --color-background: {{ default_scheme.settings.background | default: '#F6F1E8' }};
+      --color-text: {{ default_scheme.settings.text | default: '#24211E' }};
+      --color-accent: {{ default_scheme.settings.accent | default: '#C6A66B' }};
+      --color-button: {{ default_scheme.settings.button | default: '#24211E' }};
+      --color-button-label: {{ default_scheme.settings.button_label | default: '#FFFFFF' }};
+      --color-button-hover: {{ default_scheme.settings.button_hover | default: '#C6A66B' }};
+      --color-button-hover-label: {{ default_scheme.settings.button_hover_label | default: '#24211E' }};
+
+      {%- assign custom_width = settings.page_width_custom | strip | downcase -%}
+      {%- if custom_width != blank -%}
+        {%- if custom_width contains '%' or custom_width contains 'px' -%}
+          {%- assign page_width_value = custom_width -%}
+        {%- else -%}
+          {%- assign page_width_value = custom_width | append: 'px' -%}
+        {%- endif -%}
+      {%- elsif settings.page_width == '100%' -%}
+        {%- assign page_width_value = '100%' -%}
+      {%- else -%}
+        {%- assign page_width_value = settings.page_width | default: '1440' | append: 'px' -%}
+      {%- endif %}
+      --page-width: {{ page_width_value }};
+      {%- assign pad_d = settings.page_padding_desktop_custom | strip | downcase -%}
+      {%- if pad_d == blank -%}
+        {%- assign pad_d = settings.page_padding_desktop | default: 32 | append: 'px' -%}
+      {%- elsif pad_d contains '%' -%}
+{%- elsif pad_d contains 'px' -%}
+{%- else -%}
+        {%- assign pad_d = pad_d | append: 'px' -%}
+      {%- endif %}
+      --page-padding: {{ pad_d }};
+
+      --button-border-width: {{ settings.button_border_width }}px;
+      --button-radius: {{ settings.button_radius }}px;
+      --card-radius: {{ settings.card_image_radius | default: 10 }};
+      --button-padding-y: {{ settings.button_padding_y }}px;
+      --button-padding-x: {{ settings.button_padding_x }}px;
+
+      --font-heading: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
+      --font-subheading: var(--font-body);
+      --font-body: {{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
+      --font-button: var(--font-body);
+
+      --heading-mobile-scale: {{ settings.heading_mobile_scale | divided_by: 100.0 }};
+      --heading-letter-spacing: {{ settings.heading_letter_spacing }}px;
+      --heading-transform: {% if settings.heading_uppercase %}uppercase{% else %}none{% endif %};
+
+      {%- for n in (1..6) -%}
+        {%- assign k_size = 'h' | append: n | append: '_size' -%}
+        {%- assign k_lh = 'h' | append: n | append: '_line_height' -%}
+        {%- assign k_fw = 'h' | append: n | append: '_weight' %}
+      --h{{ n }}-size: {{ settings[k_size] }}px;
+      --h{{ n }}-line-height: {{ settings[k_lh] | divided_by: 100.0 }};
+      --h{{ n }}-weight: {{ settings[k_fw] }};
+      {%- endfor %}
+
+      --subheading-size: {{ settings.subheading_size }}px;
+      --subheading-line-height: {{ settings.subheading_line_height | divided_by: 100.0 }};
+      --subheading-weight: {{ settings.subheading_weight }};
+      --subheading-letter-spacing: {{ settings.subheading_letter_spacing }}px;
+      --subheading-transform: {% if settings.subheading_uppercase %}uppercase{% else %}none{% endif %};
+
+      --body-size: {{ settings.body_size }}px;
+      --body-line-height: {{ settings.body_line_height | divided_by: 100.0 }};
+      --body-weight: {{ settings.body_weight }};
+      --body-letter-spacing: {{ settings.body_letter_spacing }}px;
+
+      --button-size: {{ settings.button_size }}px;
+      --button-weight: {{ settings.button_weight }};
+      --button-letter-spacing: {{ settings.button_letter_spacing }}px;
+      --button-transform: {% if settings.button_uppercase %}uppercase{% else %}none{% endif %};
+    }
+
+    {% for scheme in settings.color_schemes -%}
+    .color-{{ scheme[0] }} {
+      --color-background: {{ scheme[1].settings.background }};
+      --color-text: {{ scheme[1].settings.text }};
+      --color-accent: {{ scheme[1].settings.accent }};
+      --color-button: {{ scheme[1].settings.button }};
+      --color-button-label: {{ scheme[1].settings.button_label }};
+      --color-button-hover: {{ scheme[1].settings.button_hover }};
+      --color-button-hover-label: {{ scheme[1].settings.button_hover_label }};
+    }
+    {% endfor %}
+    {%- if settings.button_custom_bg != blank or settings.button_custom_label != blank or settings.button_custom_border != blank or settings.button_custom_hover_bg != blank or settings.button_custom_hover_label != blank or settings.button_custom_hover_border != blank %}
+    :root, [class*="color-"] {
+      {%- if settings.button_custom_bg != blank %}
+      --color-button: {{ settings.button_custom_bg }};{% endif %}
+      {%- if settings.button_custom_label != blank %}
+      --color-button-label: {{ settings.button_custom_label }};{% endif %}
+      {%- if settings.button_custom_hover_bg != blank %}
+      --color-button-hover: {{ settings.button_custom_hover_bg }};{% endif %}
+      {%- if settings.button_custom_hover_label != blank %}
+      --color-button-hover-label: {{ settings.button_custom_hover_label }};{% endif %}
+      {%- if settings.button_custom_border != blank %}
+      --button-border-color: {{ settings.button_custom_border }};{% endif %}
+      {%- if settings.button_custom_hover_border != blank %}
+      --button-hover-border-color: {{ settings.button_custom_hover_border }};{% endif %}
+    }
+    {%- endif %}
+    {%- assign pad_m = settings.page_padding_mobile_custom | strip | downcase -%}
+    {%- if pad_m == blank -%}
+      {%- assign pad_m = settings.page_padding_mobile | default: 16 | append: 'px' -%}
+    {%- elsif pad_m contains '%' -%}
+{%- elsif pad_m contains 'px' -%}
+{%- else -%}
+      {%- assign pad_m = pad_m | append: 'px' -%}
+    {%- endif %}
+    @media (max-width: 767px) { :root { --page-padding: {{ pad_m }}; } }
+  </style>
+
+  <script>document.documentElement.className = 'js';</script>
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  {{ 'features.css' | asset_url | stylesheet_tag }}
+  {{ 'premium.css' | asset_url | stylesheet_tag }}
+  <style>
+    {%- assign ta = settings.card_text_align | default: 'center' %}
+    .catalog-card .catalog-card__info { text-align: {{ ta }}; }
+    .catalog-card .catalog-card__info h2, .catalog-card .catalog-card__info h3 { font-size: {{ settings.card_title_size | default: 13 }}px; text-transform: {% if settings.card_title_uppercase == false %}none{% else %}uppercase{% endif %}; }
+    .catalog-card .catalog-card__info p { font-size: {{ settings.card_price_size | default: 14 }}px; font-weight: {{ settings.card_price_weight | default: '400' }}; {% if settings.card_price_color != blank %}color: {{ settings.card_price_color }}; opacity: 1;{% endif %} }
+    {%- if settings.card_sale_price_color != blank %}
+    .catalog-card .catalog-card__info p .is-sale { color: {{ settings.card_sale_price_color }}; }
+    {%- endif %}
+    body .catalog-card .catalog-card__cart.catalog-card__cart { font-size: {{ settings.card_cart_size | default: 11 }}px; text-transform: {% if settings.card_cart_uppercase == false %}none{% else %}uppercase{% endif %}; }
+    {%- if settings.card_cart_bg != blank or settings.card_cart_text != blank %}
+    .catalog-card { {% if settings.card_cart_bg != blank %}--color-button: {{ settings.card_cart_bg }}; --color-button-hover-label: {{ settings.card_cart_bg }};{% endif %} {% if settings.card_cart_text != blank %}--color-button-label: {{ settings.card_cart_text }}; --color-button-hover: {{ settings.card_cart_text }};{% endif %} }
+    {%- endif %}
+    {%- if settings.card_cart_style_type == 'solid' %}
+    body .catalog-card .catalog-card__cart.catalog-card__cart:not(:disabled) { background: var(--color-button); color: var(--color-button-label); border: 1px solid var(--color-button); }
+    body .catalog-card .catalog-card__cart.catalog-card__cart:hover:not(:disabled) { background: var(--color-button-hover); color: var(--color-button-hover-label); border-color: var(--color-button-hover); }
+    {%- elsif settings.card_cart_style_type == 'outline' %}
+    body .catalog-card .catalog-card__cart.catalog-card__cart:not(:disabled) { background: var(--color-background); color: var(--color-button); border: 1px solid var(--color-button); }
+    body .catalog-card .catalog-card__cart.catalog-card__cart:hover:not(:disabled) { background: var(--color-button); color: var(--color-button-label); border-color: var(--color-button); }
+    {%- endif %}
+    {%- assign ci = 'body .catalog-card .catalog-card__actions .catalog-card__cart-icon.catalog-card__cart-icon' %}
+    {{ ci }} { width: {{ settings.card_cart_icon_size | default: 38 }}px; height: {{ settings.card_cart_icon_size | default: 38 }}px; border-radius: {% case settings.card_cart_icon_shape %}{% when 'rounded' %}8px{% when 'square' %}0{% else %}50%{% endcase %};{% if settings.card_cart_icon_bg != blank %} background: {{ settings.card_cart_icon_bg }};{% endif %}{% if settings.card_cart_icon_color != blank %} color: {{ settings.card_cart_icon_color }};{% endif %}{% if settings.card_cart_icon_shadow == false %} box-shadow: none;{% endif %} }
+    {{ ci }} svg { width: {{ settings.card_cart_icon_glyph | default: 17 }}px; height: {{ settings.card_cart_icon_glyph | default: 17 }}px; }
+    {%- if settings.card_cart_icon_hover_bg != blank or settings.card_cart_icon_hover_color != blank %}
+    {{ ci }}:hover { {% if settings.card_cart_icon_hover_bg != blank %}background: {{ settings.card_cart_icon_hover_bg }};{% endif %}{% if settings.card_cart_icon_hover_color != blank %} color: {{ settings.card_cart_icon_hover_color }};{% endif %} }
+    {%- endif %}
+    @media (max-width: 749px) { {{ ci }} { width: {{ settings.card_cart_icon_size | default: 38 | minus: 6 }}px; height: {{ settings.card_cart_icon_size | default: 38 | minus: 6 }}px; } }
+    .catalog-card__badge { border-radius: {% case settings.card_badge_shape %}{% when 'pill' %}999px{% when 'rounded' %}6px{% else %}0{% endcase %}; }
+    {%- if settings.card_bg != blank %}
+    .catalog-card { background: {{ settings.card_bg }}; }
+    {%- endif %}
+    {%- if settings.card_show_border %}
+    .catalog-card { border: 1px solid rgba(36,33,30,.14); }
+    {%- endif %}
+    {%- if settings.card_hover_lift == 'none' %}
+    .catalog-card:hover .catalog-card__media { transform: none; box-shadow: none; }
+    {%- endif %}
+    .catalog-card .catalog-card__media { aspect-ratio: {{ settings.card_image_ratio | default: '4 / 5' }}; border-radius: {{ settings.card_image_radius | default: 10 }}px; background: {{ settings.card_image_bg | default: '#f4efe6' }}; }
+    .catalog-card .catalog-card__media img { object-fit: {{ settings.card_image_fit | default: 'cover' }}; }
+    {%- if settings.card_image_hover == 'zoom' %}
+    .catalog-card .catalog-card__media img { transition: transform .8s cubic-bezier(.22,1,.36,1); }
+    .catalog-card:hover .catalog-card__media img { transform: scale(1.06); }
+    @media (prefers-reduced-motion: reduce) { .catalog-card:hover .catalog-card__media img { transform: none; } }
+    {%- endif %}
+  </style>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  <script src="{{ 'features.js' | asset_url }}" defer></script>
+</head>
+
+<body class="color-scheme-body has-hover-{{ settings.button_hover_effect }}{% if settings.enable_ajax_cart %} has-ajax-cart{% endif %}" data-compare-url="{{ routes.all_products_collection_url }}?view=compare" data-wishlist-url="{{ routes.all_products_collection_url }}?view=wishlist" data-quick-view="{{ settings.enable_quick_view }}" data-fly-animation="{{ settings.enable_fly_animation }}" data-cart-drawer-enabled="{{ settings.enable_cart_drawer }}" data-cart-url="{{ routes.cart_url }}" data-cart-add-url="{{ routes.cart_add_url }}.js">
+  <a href="#MainContent" class="skip-link">Skip to content</a>
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {% if settings.enable_cart_drawer %}{% section 'cart-drawer' %}{% endif %}
+
+  {%- if settings.enable_compare -%}
+    <div class="compare-bar" data-compare-bar aria-hidden="true">
+      <div class="compare-bar__info">
+        <span class="compare-bar__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="compare-bar__text"><strong data-compare-count></strong><small data-compare-hint></small></span>
+      </div>
+      <a class="luxury-button compare-bar__cta" href="{{ routes.all_products_collection_url }}?view=compare" data-compare-go>Compare</a>
+      <button type="button" class="compare-bar__clear" data-compare-clear>Clear</button>
+    </div>
+  {%- endif -%}
+
+  {%- if settings.enable_back_to_top -%}
+    <button type="button" class="back-to-top" data-back-to-top aria-label="Back to top" hidden>
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+    </button>
+  {%- endif -%}
+</body>
+</html>

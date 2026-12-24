@@ -1,0 +1,18 @@
+<section class="page-section">
+  <div class="page-section__inner">
+    <header class="page-section__header">
+      <p class="section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1 class="section-header__heading">{{ page.title | escape }}</h1>
+    </header>
+    <div class="rte">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "SPRINIX JEWELL" }
+  ]
+}
+{% endschema %}

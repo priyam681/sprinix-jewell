@@ -1,0 +1,31 @@
+{%- assign product = closest.product -%}
+{%- assign current = product.selected_or_first_available_variant -%}
+<div {{ block.shopify_attributes }}>
+  <p class="product__price" data-product-price>
+    {{ current.price | money }}
+    {%- if current.compare_at_price > current.price -%}
+      <s>{{ current.compare_at_price | money }}</s>
+      {%- if block.settings.show_save_badge -%}
+        {%- assign saved = current.compare_at_price | minus: current.price | times: 100 | divided_by: current.compare_at_price -%}
+        <span class="product__save">Save {{ saved }}%</span>
+      {%- endif -%}
+    {%- endif -%}
+  </p>
+  {%- if block.settings.show_tax_note and block.settings.tax_note != blank -%}<p class="product__tax-note">{{ block.settings.tax_note | escape }}</p>{%- endif -%}
+  {%- if current.unit_price_measurement -%}
+    <p class="product__unit-price">{{ current.unit_price | unit_price_with_measurement: current.unit_price_measurement }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Product price",
+  "tag": null,
+  "settings": [
+    { "type": "checkbox", "id": "show_save_badge", "label": "Show “Save %” badge", "default": true },
+    { "type": "checkbox", "id": "show_tax_note", "label": "Show price note", "default": true },
+    { "type": "text", "id": "tax_note", "label": "Price note", "default": "Inclusive of all taxes. Making charges included." }
+  ],
+  "presets": [{ "name": "Product price" }]
+}
+{% endschema %}

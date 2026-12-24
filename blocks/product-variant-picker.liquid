@@ -1,0 +1,61 @@
+{%- assign product = closest.product -%}
+{%- unless product.has_only_default_variant -%}
+  <div {{ block.shopify_attributes }}>
+    {%- if block.settings.show_size_guide -%}<div class="product__label-row"><span></span><button type="button" class="product__link-btn" data-modal-open="size-guide-{{ block.id }}">Size guide</button></div>{%- endif -%}
+    {%- for option in product.options_with_values -%}
+      {%- assign oname = option.name | downcase -%}
+      {%- assign is_swatch = false -%}
+      {%- if oname contains 'metal' or oname contains 'colo' or oname contains 'plating' or oname contains 'finish' -%}{%- assign is_swatch = true -%}{%- endif -%}
+      {%- assign opos = forloop.index0 -%}
+      <fieldset class="options" data-option-index="{{ opos }}">
+        <legend class="product__label">{{ option.name | escape }}: <span data-option-label>{{ option.selected_value | escape }}</span></legend>
+        <div class="options__list">
+          {%- for value in option.values -%}
+            <label class="option{% if is_swatch %} option--swatch swatch--{{ value | handleize }}{% endif %}" title="{{ value | escape }}">
+              <input type="radio" name="option-{{ opos }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+              <span>{% unless is_swatch %}{{ value | escape }}{% else %}<i class="visually-hidden">{{ value | escape }}</i>{% endunless %}</span>
+            </label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- endfor -%}
+  </div>
+  {%- if block.settings.show_size_guide -%}
+    <div class="modal" id="size-guide-{{ block.id }}" data-modal hidden>
+      <div class="modal__overlay" data-modal-close></div>
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-label="Ring size guide" tabindex="-1">
+        <button type="button" class="modal__close" data-modal-close aria-label="Close">&times;</button>
+        <h2>Ring size guide</h2>
+        <p>Measure the inside diameter of a ring that fits you, then match it below.</p>
+        <div class="modal__scroll">
+          <table class="size-table">
+            <thead><tr><th>India</th><th>US</th><th>UK</th><th>Inner diameter (mm)</th></tr></thead>
+            <tbody>
+              <tr><td>8</td><td>4</td><td>H</td><td>14.9</td></tr>
+              <tr><td>10</td><td>5</td><td>J½</td><td>15.7</td></tr>
+              <tr><td>12</td><td>6</td><td>L½</td><td>16.5</td></tr>
+              <tr><td>14</td><td>7</td><td>N½</td><td>17.3</td></tr>
+              <tr><td>16</td><td>8</td><td>P½</td><td>18.2</td></tr>
+              <tr><td>18</td><td>9</td><td>R½</td><td>19.0</td></tr>
+              <tr><td>20</td><td>10</td><td>T½</td><td>19.8</td></tr>
+              <tr><td>22</td><td>11</td><td>V½</td><td>20.6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        {%- if block.settings.size_guide_page != blank -%}<div class="rte">{{ block.settings.size_guide_page.content }}</div>{%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Variant picker",
+  "tag": null,
+  "settings": [
+    { "type": "checkbox", "id": "show_size_guide", "label": "Ring size guide", "default": true },
+    { "type": "page", "id": "size_guide_page", "label": "Extra size guide content (page)" }
+  ],
+  "presets": [{ "name": "Variant picker" }]
+}
+{% endschema %}

@@ -1,0 +1,40 @@
+{%- comment -%}
+  Container block: renders the product form. Put variant picker, engraving, quantity,
+  gift wrap and add-to-bag blocks inside it.
+{%- endcomment -%}
+{%- assign product = closest.product -%}
+{%- assign current = product.selected_or_first_available_variant -%}
+<div class="product__buy-box" {{ block.shopify_attributes }}>
+  {%- form 'product', product, class: 'product__form', id: block.id, data-product-form: '' -%}
+    <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+    {%- unless product.has_only_default_variant -%}
+      <script type="application/json" data-variants-json>{{ product.variants | json }}</script>
+    {%- endunless -%}
+    {% content_for 'blocks' %}
+    {%- if block.settings.show_dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
+    {%- if block.settings.show_installments -%}{{ form | payment_terms }}{%- endif -%}
+    <p class="quick-view__error" data-cart-error hidden></p>
+  {%- endform -%}
+</div>
+
+{% schema %}
+{
+  "name": "Buy box (form)",
+  "tag": null,
+  "blocks": [{ "type": "@theme" }],
+  "settings": [
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "info": "Customers see their preferred payment method (Apple Pay, PayPal, etc.).", "default": true },
+    { "type": "checkbox", "id": "show_installments", "label": "Show Shop Pay Installments banner", "default": true }
+  ],
+  "presets": [
+    {
+      "name": "Buy box (form)",
+      "blocks": [
+        { "type": "product-variant-picker" },
+        { "type": "product-quantity" },
+        { "type": "product-add-to-cart" }
+      ]
+    }
+  ]
+}
+{% endschema %}

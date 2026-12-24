@@ -1,0 +1,633 @@
+{%- liquid
+  assign product = section.settings.product
+  assign current = product.selected_or_first_available_variant
+  assign form_id = 'FeaturedProductForm-' | append: section.id
+  assign eager_first = false
+  if section.index == 1
+    assign eager_first = true
+  endif
+-%}
+
+<section
+  class="featured-product color-{{ section.settings.color_scheme }}{% if section.settings.media_position == 'right' %} featured-product--reverse{% endif %}"
+  style="--fp-padding-top: {{ section.settings.padding_top }}px; --fp-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  data-featured-product
+  data-section-id="{{ section.id }}"
+>
+  <div class="featured-product__inner">
+    {%- comment -%} Media {%- endcomment -%}
+    <div class="featured-product__media">
+      {%- if product != blank and product.media.size > 0 -%}
+        {%- assign visible_media = product.media -%}
+        {%- if section.settings.show_thumbnails == false -%}
+          {%- assign visible_media = product.media | slice: 0, 1 -%}
+        {%- endif -%}
+        <ul class="featured-product__stage">
+          {%- for media in visible_media -%}
+            <li
+              class="featured-product__slide"
+              data-media-id="{{ media.id }}"
+              {% unless forloop.first %}hidden{% endunless %}
+            >
+              {%- if media.media_type == 'image' -%}
+                {%- if eager_first and forloop.first -%}
+                  {{
+                    media.preview_image
+                    | image_url: width: 1200
+                    | image_tag:
+                      widths: '400, 600, 800, 1000, 1200',
+                      sizes: '(min-width: 990px) 50vw, 100vw',
+                      loading: 'eager',
+                      fetchpriority: 'high',
+                      alt: media.alt | default: product.title
+                  }}
+                {%- else -%}
+                  {{
+                    media.preview_image
+                    | image_url: width: 1200
+                    | image_tag:
+                      widths: '400, 600, 800, 1000, 1200',
+                      sizes: '(min-width: 990px) 50vw, 100vw',
+                      loading: 'lazy',
+                      alt: media.alt | default: product.title
+                  }}
+                {%- endif -%}
+              {%- else -%}
+                {{ media | media_tag: image_size: '1200x', loading: 'lazy', controls: true }}
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        {%- if visible_media.size > 1 -%}
+          <ul class="featured-product__thumbs">
+            {%- for media in visible_media -%}
+              <li>
+                <button
+                  type="button"
+                  class="featured-product__thumb"
+                  data-thumb-id="{{ media.id }}"
+                  aria-label="{{ 'sections.featured_product.media_nav' | t: index: forloop.index }}"
+                  aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                >
+                  {{
+                    media.preview_image
+                    | image_url: width: 160
+                    | image_tag: widths: '80, 160', sizes: '80px', loading: 'lazy', alt: ''
+                  }}
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      {%- else -%}
+        <div class="featured-product__stage featured-product__stage--empty">
+          {{ 'product-1' | placeholder_svg_tag: 'featured-product__placeholder' }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Details {%- endcomment -%}
+    <div class="featured-product__info">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            <div class="featured-product__block" {{ block.shopify_attributes }}>
+              {% render block %}
+            </div>
+
+          {%- when 'text' -%}
+            {%- if block.settings.text != blank -%}
+              <p class="featured-product__block featured-product__text featured-product__text--{{ block.settings.style }}" {{ block.shopify_attributes }}>
+                {{- block.settings.text | escape -}}
+              </p>
+            {%- endif -%}
+
+          {%- when 'title' -%}
+            <h2 class="featured-product__block featured-product__title" {{ block.shopify_attributes }}>
+              {%- if product != blank -%}
+                <a href="{{ product.url }}">{{ product.title | escape }}</a>
+              {%- else -%}
+                {{ 'sections.featured_product.placeholder_title' | t }}
+              {%- endif -%}
+            </h2>
+
+          {%- when 'price' -%}
+            <div class="featured-product__block featured-product__price" {{ block.shopify_attributes }}>
+              {%- if product != blank -%}
+                <p class="featured-product__price-line" data-price-line>
+                  <span data-price-current>{{ current.price | money }}</span>
+                  <s data-price-compare {% unless current.compare_at_price > current.price %}hidden{% endunless %}>{{ current.compare_at_price | money }}</s>
+                </p>
+                {%- if current.unit_price_measurement -%}
+                  <p class="featured-product__unit" data-price-unit>
+                    <span class="visually-hidden">{{ 'sections.featured_product.unit_price' | t }}:</span>
+                    {{ current.unit_price | unit_price_with_measurement: current.unit_price_measurement }}
+                  </p>
+                {%- endif -%}
+                {%- if cart.taxes_included -%}
+                  <p class="featured-product__tax">{{ 'sections.featured_product.tax_included' | t }}</p>
+                {%- endif -%}
+              {%- else -%}
+                <p class="featured-product__price-line">{{ 0 | money }}</p>
+              {%- endif -%}
+            </div>
+
+          {%- when 'description' -%}
+            {%- if product != blank and product.description != blank -%}
+              <div class="featured-product__block featured-product__description rte" {{ block.shopify_attributes }}>
+                {%- if block.settings.truncate > 0 -%}
+                  {{ product.description | strip_html | truncatewords: block.settings.truncate }}
+                {%- else -%}
+                  {{ product.description }}
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+          {%- when 'variant_picker' -%}
+            {%- if product != blank and product.has_only_default_variant == false -%}
+              <div class="featured-product__block featured-product__variants" {{ block.shopify_attributes }}>
+                <label for="FeaturedVariant-{{ section.id }}" class="featured-product__label">{{ 'sections.featured_product.variant' | t }}</label>
+                <select id="FeaturedVariant-{{ section.id }}" class="featured-product__select" data-variant-select>
+                  {%- for variant in product.variants -%}
+                    <option
+                      value="{{ variant.id }}"
+                      data-price="{{ variant.price | money }}"
+                      data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}"
+                      data-unit="{% if variant.unit_price_measurement %}{{ variant.unit_price | unit_price_with_measurement: variant.unit_price_measurement }}{% endif %}"
+                      data-available="{{ variant.available }}"
+                      {% if variant.featured_media %}data-media-id="{{ variant.featured_media.id }}"{% endif %}
+                      {% if variant == current %}selected{% endif %}
+                      {% unless variant.available %}data-sold-out="true"{% endunless %}
+                    >
+                      {{- variant.title | escape }}{% unless variant.available %} - {{ 'products.product.sold_out' | t }}{% endunless -%}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+
+          {%- when 'buy_buttons' -%}
+            {%- if product != blank -%}
+              <div class="featured-product__block featured-product__buy" {{ block.shopify_attributes }}>
+                {%- form 'product', product, id: form_id, class: 'featured-product__form' -%}
+                  <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+                  {%- if block.settings.show_quantity -%}
+                    <div class="featured-product__quantity">
+                      <label for="FeaturedQuantity-{{ section.id }}" class="featured-product__label">{{ 'products.product.quantity' | t }}</label>
+                      <input id="FeaturedQuantity-{{ section.id }}" class="featured-product__qty-input" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+                    </div>
+                  {%- endif -%}
+                  <button
+                    type="submit"
+                    class="luxury-button featured-product__add"
+                    data-add-button
+                    data-add-label="{{ 'products.product.add_to_cart' | t }}"
+                    data-sold-out-label="{{ 'products.product.sold_out' | t }}"
+                    {% unless current.available %}disabled{% endunless %}
+                  >
+                    {%- if current.available -%}
+                      {{ 'products.product.add_to_cart' | t }}
+                    {%- else -%}
+                      {{ 'products.product.sold_out' | t }}
+                    {%- endif -%}
+                  </button>
+                  {%- if block.settings.show_dynamic_checkout -%}
+                    {{ form | payment_button }}
+                  {%- endif -%}
+                {%- endform -%}
+              </div>
+            {%- endif -%}
+
+          {%- when 'details_link' -%}
+            {%- if product != blank -%}
+              <p class="featured-product__block featured-product__link-wrap" {{ block.shopify_attributes }}>
+                <a class="featured-product__link" href="{{ product.url }}">{{ 'sections.featured_product.view_details' | t }}</a>
+              </p>
+            {%- endif -%}
+
+          {%- when 'custom_liquid' -%}
+            <div class="featured-product__block" {{ block.shopify_attributes }}>
+              {{ block.settings.custom_liquid }}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+
+      {%- if product == blank and request.design_mode -%}
+        <p class="featured-product__notice">{{ 'sections.featured_product.no_product' | t }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .featured-product {
+    padding: var(--fp-padding-top, 40px) var(--page-padding) var(--fp-padding-bottom, 40px);
+  }
+  .featured-product__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    align-items: start;
+  }
+  .featured-product__stage {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: rgba(198, 166, 107, 0.12);
+  }
+  .featured-product__slide img,
+  .featured-product__slide video,
+  .featured-product__slide iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .featured-product__stage--empty {
+    aspect-ratio: 4 / 5;
+  }
+  .featured-product__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+    opacity: 0.15;
+  }
+  .featured-product__thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .featured-product__thumb {
+    display: block;
+    width: 72px;
+    padding: 0;
+    border: 1px solid transparent;
+    background: none;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+  .featured-product__thumb img {
+    display: block;
+    width: 100%;
+    height: 72px;
+    object-fit: cover;
+  }
+  .featured-product__thumb:hover,
+  .featured-product__thumb[aria-current='true'] {
+    opacity: 1;
+    border-color: var(--color-accent);
+  }
+  .featured-product__thumb:focus-visible,
+  .featured-product__select:focus-visible,
+  .featured-product__qty-input:focus-visible,
+  .featured-product__add:focus-visible,
+  .featured-product__title a:focus-visible,
+  .featured-product__link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .featured-product__info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .featured-product__block {
+    margin: 0;
+  }
+  .featured-product__text--subheading {
+    color: var(--color-accent);
+    font-size: var(--fs-xs);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .featured-product__title {
+    margin: 0;
+  }
+  .featured-product__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .featured-product__price-line {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+    font-size: var(--fs-xl);
+  }
+  .featured-product__price-line s {
+    opacity: 0.6;
+    font-size: 0.8em;
+  }
+  .featured-product__unit,
+  .featured-product__tax {
+    margin: 6px 0 0;
+    font-size: var(--fs-sm);
+    opacity: 0.75;
+  }
+  .featured-product__description {
+    line-height: 1.85;
+    opacity: 0.9;
+  }
+  .featured-product__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: var(--fs-xs);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .featured-product__select,
+  .featured-product__qty-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  .featured-product__qty-input {
+    max-width: 120px;
+  }
+  .featured-product__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .featured-product__add {
+    width: 100%;
+    cursor: pointer;
+  }
+  .featured-product__link {
+    color: var(--color-text);
+    text-underline-offset: 4px;
+  }
+  .featured-product__notice {
+    margin: 0;
+    opacity: 0.7;
+  }
+  @media (min-width: 990px) {
+    .featured-product__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .featured-product--reverse .featured-product__media {
+      order: 2;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function initFeaturedProduct(root) {
+      root.querySelectorAll('[data-featured-product]').forEach(function (section) {
+        if (section.dataset.fpReady) return;
+        section.dataset.fpReady = 'true';
+
+        var slides = section.querySelectorAll('[data-media-id]');
+        var thumbs = section.querySelectorAll('[data-thumb-id]');
+        var select = section.querySelector('[data-variant-select]');
+        var idInput = section.querySelector('[data-variant-id]');
+        var addButton = section.querySelector('[data-add-button]');
+        var priceCurrent = section.querySelector('[data-price-current]');
+        var priceCompare = section.querySelector('[data-price-compare]');
+        var priceUnit = section.querySelector('[data-price-unit]');
+
+        function showMedia(id) {
+          var found = false;
+          slides.forEach(function (slide) {
+            if (slide.tagName === 'OPTION') return;
+            var match = slide.dataset.mediaId === String(id);
+            if (match) found = true;
+            slide.hidden = !match;
+          });
+          if (!found) return;
+          thumbs.forEach(function (thumb) {
+            thumb.setAttribute('aria-current', thumb.dataset.thumbId === String(id) ? 'true' : 'false');
+          });
+        }
+
+        thumbs.forEach(function (thumb) {
+          thumb.addEventListener('click', function () {
+            showMedia(thumb.dataset.thumbId);
+          });
+        });
+
+        if (!select) return;
+
+        select.addEventListener('change', function () {
+          var option = select.options[select.selectedIndex];
+          if (idInput) idInput.value = option.value;
+
+          if (priceCurrent) priceCurrent.textContent = option.dataset.price;
+          if (priceCompare) {
+            priceCompare.textContent = option.dataset.compare;
+            priceCompare.hidden = !option.dataset.compare;
+          }
+          if (priceUnit) {
+            var unitText = priceUnit.querySelector('.visually-hidden');
+            priceUnit.hidden = !option.dataset.unit;
+            priceUnit.textContent = '';
+            if (unitText) priceUnit.appendChild(unitText);
+            priceUnit.appendChild(document.createTextNode(' ' + option.dataset.unit));
+          }
+          if (addButton) {
+            var available = option.dataset.available === 'true';
+            addButton.disabled = !available;
+            addButton.textContent = available ? addButton.dataset.addLabel : addButton.dataset.soldOutLabel;
+          }
+          if (option.dataset.mediaId) showMedia(option.dataset.mediaId);
+        });
+      });
+    }
+
+    initFeaturedProduct(document);
+    document.addEventListener('shopify:section:load', function (event) {
+      initFeaturedProduct(event.target);
+    });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Featured product",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Media position on desktop",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails",
+      "label": "Show all product media",
+      "info": "Shows thumbnails for every image and video. Turn off to show only the first.",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Featured piece"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Text style",
+          "options": [
+            { "value": "body", "label": "Body" },
+            { "value": "subheading", "label": "Subheading" }
+          ],
+          "default": "subheading"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "truncate",
+          "label": "Maximum words",
+          "info": "Set to 0 to show the full description.",
+          "min": 0,
+          "max": 120,
+          "step": 5,
+          "default": 40
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_quantity",
+          "label": "Show quantity selector",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "Show dynamic checkout buttons",
+          "info": "Each customer sees their preferred payment method from those available on your store, such as PayPal or Apple Pay.",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "details_link",
+      "name": "Link to product page",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "custom_liquid",
+      "name": "Custom Liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "Custom Liquid",
+          "info": "Add app snippets or other code to create advanced customizations."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured product",
+      "blocks": [
+        { "type": "text" },
+        { "type": "title" },
+        { "type": "price" },
+        { "type": "variant_picker" },
+        { "type": "buy_buttons" },
+        { "type": "description" },
+        { "type": "details_link" }
+      ]
+    }
+  ]
+}
+{% endschema %}

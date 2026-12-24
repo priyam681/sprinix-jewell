@@ -1,0 +1,18 @@
+{%- if block.settings.content != blank -%}
+  <div class="product__accordions" {{ block.shopify_attributes }}>
+    <details class="accordion"{% if block.settings.open %} open{% endif %}><summary>{{ block.settings.title | escape }}</summary><div class="rte">{{ block.settings.content }}</div></details>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Accordion",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Shipping & returns" },
+    { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Free insured shipping on all orders. Dispatched within 2 business days. Easy 30-day returns on unworn pieces.</p>" },
+    { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+  ],
+  "presets": [{ "name": "Accordion" }]
+}
+{% endschema %}

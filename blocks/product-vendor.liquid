@@ -1,0 +1,11 @@
+{%- assign product = closest.product -%}
+<p class="section-header__eyebrow" {{ block.shopify_attributes }}>{{ product.vendor | escape }}</p>
+
+{% schema %}
+{
+  "name": "Product vendor",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Product vendor" }]
+}
+{% endschema %}

@@ -1,0 +1,40 @@
+<section class="faq color-{{ section.settings.color_scheme }}">
+  <div class="faq__inner">
+    <div class="section-header">
+      {% if section.settings.eyebrow != blank %}<p class="section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h2 class="section-header__heading">{{ section.settings.heading | escape }}</h2>
+    </div>
+    <div class="faq__list">
+      {%- for block in section.blocks -%}
+        <details class="faq__item" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question | escape }}</summary>
+          <div class="faq__answer rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "GOOD TO KNOW" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently Asked Questions" }
+  ],
+  "blocks": [
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "How do I find my ring size?" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Use our size guide or visit any local jeweler.</p>" }
+    ] }
+  ],
+  "presets": [
+    { "name": "FAQ", "blocks": [
+      { "type": "question", "settings": { "question": "How do I find my ring size?", "answer": "<p>Use our size guide on any product page, or visit a local jeweler for a free measurement.</p>" } },
+      { "type": "question", "settings": { "question": "Do you offer free shipping?", "answer": "<p>Yes, all orders ship free with full insurance.</p>" } },
+      { "type": "question", "settings": { "question": "What is your return policy?", "answer": "<p>Returns are accepted within 30 days in original condition.</p>" } }
+    ] }
+  ]
+}
+{% endschema %}

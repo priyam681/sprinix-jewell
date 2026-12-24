@@ -1,0 +1,29 @@
+{%- assign product = closest.product -%}
+{%- assign phone = block.settings.phone | replace: '+', '' | replace: ' ', '' | replace: '-', '' -%}
+<div class="product__enquiry" {{ block.shopify_attributes }}>
+  <p class="product__label">{{ block.settings.heading | escape }}</p>
+  <div class="product__enquiry-actions">
+    {%- if phone != blank -%}
+      <a class="product__enquiry-btn" data-enquiry data-phone="{{ phone | escape }}" data-title="{{ product.title | escape }}" data-message="{{ block.settings.message | escape }}" target="_blank" rel="noopener" href="https://wa.me/{{ phone }}">
+        Chat on WhatsApp
+      </a>
+    {%- endif -%}
+    {%- if block.settings.email != blank -%}
+      <a class="product__enquiry-btn" href="mailto:{{ block.settings.email }}?subject={{ 'Enquiry: ' | append: product.title | url_encode }}&body={{ product.title | append: ' - ' | append: shop.url | append: product.url | url_encode }}">Email us</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ask an expert",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Need help choosing?" },
+    { "type": "text", "id": "phone", "label": "WhatsApp number", "info": "With country code, e.g. 919876543210. Leave empty to hide the button." },
+    { "type": "text", "id": "email", "label": "Email address", "info": "Leave empty to hide the email button." },
+    { "type": "text", "id": "message", "label": "WhatsApp message", "default": "Hi, I'd like to know more about" }
+  ],
+  "presets": [{ "name": "Ask an expert" }]
+}
+{% endschema %}

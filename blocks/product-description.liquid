@@ -1,0 +1,11 @@
+{%- assign product = closest.product -%}
+<div class="rte product__description" {{ block.shopify_attributes }}>{{ product.description }}</div>
+
+{% schema %}
+{
+  "name": "Product description",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Product description" }]
+}
+{% endschema %}

@@ -1,0 +1,17 @@
+<div {{ block.shopify_attributes }}>
+  <label for="engraving-{{ block.id }}" class="product__label">{{ block.settings.label | escape }} <span class="product__optional">(optional{% if block.settings.fee != blank %}, +{{ block.settings.fee | escape }}{% endif %})</span></label>
+  <input id="engraving-{{ block.id }}" class="product__qty product__engraving" type="text" name="properties[Engraving]" maxlength="{{ block.settings.max_chars }}" placeholder="Up to {{ block.settings.max_chars }} characters" autocomplete="off">
+</div>
+
+{% schema %}
+{
+  "name": "Engraving field",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Engraving text" },
+    { "type": "range", "id": "max_chars", "label": "Max characters", "min": 5, "max": 40, "step": 1, "default": 15 },
+    { "type": "text", "id": "fee", "label": "Fee note", "info": "Display only, e.g. ₹500" }
+  ],
+  "presets": [{ "name": "Engraving field" }]
+}
+{% endschema %}

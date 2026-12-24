@@ -1,0 +1,35 @@
+{%- assign product = closest.product -%}
+{%- assign weight = product.metafields.custom.weight -%}
+{%- assign purity = product.metafields.custom.purity -%}
+{%- if settings.gold_rate_24k > 0 -%}
+  {%- assign wt = weight | plus: 0.0 -%}
+  {%- assign pu = purity | plus: 0.0 -%}
+  {%- if pu > 24 -%}{%- assign pu = pu | divided_by: 1000.0 | times: 24 -%}{%- endif -%}
+  {%- if wt > 0 and pu > 0 -%}
+    {%- assign metal_val = wt | times: settings.gold_rate_24k | times: pu | divided_by: 24.0 | times: 100 -%}
+    {%- assign making = metal_val | times: settings.making_charge_pct | divided_by: 100.0 -%}
+    {%- assign gst = metal_val | plus: making | times: settings.gst_pct | divided_by: 100.0 -%}
+    <details class="accordion product__breakup" {{ block.shopify_attributes }}>
+      <summary>{{ block.settings.title | escape }}</summary>
+      <table class="breakup">
+        <tr><td>Gold value ({{ wt }}g · {{ pu | round }}K @ {{ settings.gold_rate_24k | times: 100 | money_without_trailing_zeros }}/g 24K)</td><td>{{ metal_val | round | money }}</td></tr>
+        <tr><td>Making charges ({{ settings.making_charge_pct }}%)</td><td>{{ making | round | money }}</td></tr>
+        <tr><td>GST ({{ settings.gst_pct }}%)</td><td>{{ gst | round | money }}</td></tr>
+        <tr class="breakup__total"><td>Estimated total</td><td>{{ metal_val | plus: making | plus: gst | round | money }}</td></tr>
+      </table>
+      <p class="breakup__note">Indicative breakup based on today's gold rate{% if settings.gold_rate_updated != blank %} ({{ settings.gold_rate_updated | escape }}){% endif %}. Final price is the one shown above.</p>
+    </details>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Gold price breakup",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "Needs weight + purity metafields and a gold rate in Theme settings → Gold rate. Display only." },
+    { "type": "text", "id": "title", "label": "Title", "default": "Price breakup" }
+  ],
+  "presets": [{ "name": "Gold price breakup" }]
+}
+{% endschema %}

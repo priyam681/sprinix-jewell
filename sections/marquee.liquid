@@ -1,0 +1,32 @@
+<section class="marquee color-{{ section.settings.color_scheme }}" style="--marquee-speed: {{ section.settings.speed }}s">
+  <div class="marquee__track">
+    {%- for i in (1..2) -%}
+      <ul class="marquee__group"{% if i == 2 %} aria-hidden="true"{% endif %}>
+        {%- for block in section.blocks -%}
+          <li class="marquee__item" {% if i == 1 %}{{ block.shopify_attributes }}{% endif %}>{{ block.settings.text | escape }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Scrolling marquee",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "speed", "label": "Scroll duration (seconds)", "min": 10, "max": 80, "step": 5, "default": 30 }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Text", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Handcrafted Jewellery" } ] }
+  ],
+  "presets": [
+    { "name": "Scrolling marquee", "blocks": [
+      { "type": "item", "settings": { "text": "Handcrafted Jewellery" } },
+      { "type": "item", "settings": { "text": "Certified Diamonds" } },
+      { "type": "item", "settings": { "text": "Free Insured Shipping" } },
+      { "type": "item", "settings": { "text": "Lifetime Warranty" } }
+    ] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+<section class="page-section color-{{ section.settings.color_scheme }}">
+  <div class="page-section__inner page-section__inner--wide">
+    <header class="page-section__header">
+      <p class="section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1 class="section-header__heading">{{ section.settings.heading | default: page.title | default: 'Compare' | escape }}</h1>
+    </header>
+    <div class="compare-table-wrap" data-compare-table></div>
+    <p class="wishlist-empty" data-compare-empty hidden>{{ section.settings.empty_text | escape }}</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Compare",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Compare" },
+    { "type": "text", "id": "empty_text", "label": "Empty-state message", "default": "Nothing to compare yet. Tap the compare icon on up to 3 pieces." },
+    { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "SIDE BY SIDE" }
+  ],
+  "presets": [{ "name": "Compare" }]
+}
+{% endschema %}

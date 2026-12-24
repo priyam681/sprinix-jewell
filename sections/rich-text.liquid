@@ -1,0 +1,240 @@
+<section
+  class="rich-text color-{{ section.settings.color_scheme }}"
+  style="--rt-padding-top: {{ section.settings.padding_top }}px; --rt-padding-bottom: {{ section.settings.padding_bottom }}px; --rt-width: {{ section.settings.content_width }}px;"
+>
+  <div class="rich-text__inner rich-text__inner--{{ section.settings.alignment }}">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'subheading' -%}
+          {%- if block.settings.text != blank -%}
+            <p class="section-header__eyebrow rich-text__subheading" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+
+        {%- when 'heading' -%}
+          {%- if block.settings.heading != blank -%}
+            <h2 class="section-header__heading rich-text__heading" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h2>
+          {%- endif -%}
+
+        {%- when 'text' -%}
+          {%- if block.settings.text != blank -%}
+            <div class="rich-text__text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- endif -%}
+
+        {%- when 'buttons' -%}
+          {%- if block.settings.button_label_1 != blank or block.settings.button_label_2 != blank -%}
+            <div class="rich-text__buttons" {{ block.shopify_attributes }}>
+              {%- if block.settings.button_label_1 != blank -%}
+                <a class="luxury-button rich-text__button" {% if block.settings.button_link_1 != blank %}href="{{ block.settings.button_link_1 }}"{% else %}role="link" aria-disabled="true"{% endif %}>{{ block.settings.button_label_1 | escape }}</a>
+              {%- endif -%}
+              {%- if block.settings.button_label_2 != blank -%}
+                <a class="luxury-button luxury-button--outline rich-text__button" {% if block.settings.button_link_2 != blank %}href="{{ block.settings.button_link_2 }}"{% else %}role="link" aria-disabled="true"{% endif %}>{{ block.settings.button_label_2 | escape }}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .rich-text {
+    padding: var(--rt-padding-top, 40px) var(--page-padding) var(--rt-padding-bottom, 40px);
+  }
+  .rich-text__inner {
+    display: flex;
+    flex-direction: column;
+    max-width: var(--rt-width, 800px);
+    margin: 0 auto;
+  }
+  .rich-text__inner--left {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .rich-text__inner--center {
+    align-items: center;
+    text-align: center;
+  }
+  .rich-text__inner--right {
+    align-items: flex-end;
+    text-align: right;
+  }
+  .rich-text__subheading {
+    margin: 0 0 12px;
+  }
+  .rich-text__heading {
+    margin: 0;
+  }
+  .rich-text__text {
+    margin-top: 20px;
+    line-height: 1.9;
+    opacity: 0.9;
+  }
+  .rich-text__text > :first-child {
+    margin-top: 0;
+  }
+  .rich-text__text > :last-child {
+    margin-bottom: 0;
+  }
+  .rich-text__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .rich-text__inner--center .rich-text__buttons {
+    justify-content: center;
+  }
+  .rich-text__inner--right .rich-text__buttons {
+    justify-content: flex-end;
+  }
+  .rich-text__button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  @media (max-width: 749px) {
+    .rich-text__buttons {
+      flex-direction: column;
+      align-self: stretch;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rich text",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Content alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "min": 400,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 800
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "subheading",
+      "name": "Subheading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Our approach"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Talk about your brand"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Share information about your brand with your customers. Describe a product, make announcements or welcome customers to your store.</p>"
+        }
+      ]
+    },
+    {
+      "type": "buttons",
+      "name": "Buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label_1",
+          "label": "First button label",
+          "default": "Shop the collection"
+        },
+        {
+          "type": "url",
+          "id": "button_link_1",
+          "label": "First button link"
+        },
+        {
+          "type": "text",
+          "id": "button_label_2",
+          "label": "Second button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link_2",
+          "label": "Second button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich text",
+      "blocks": [
+        { "type": "subheading" },
+        { "type": "heading" },
+        { "type": "text" },
+        { "type": "buttons" }
+      ]
+    }
+  ]
+}
+{% endschema %}

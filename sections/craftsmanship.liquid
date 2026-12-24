@@ -1,0 +1,43 @@
+<section class="craft color-{{ section.settings.color_scheme }}">
+  <div class="craft__inner">
+    <div class="section-header">
+      {% if section.settings.eyebrow != blank %}<p class="section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h2 class="section-header__heading">{{ section.settings.heading | escape }}</h2>
+    </div>
+    <ol class="craft__steps">
+      {%- for block in section.blocks -%}
+        <li class="craft__step" {{ block.shopify_attributes }}>
+          <span class="craft__num">{{ forloop.index | prepend: '0' }}</span>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Craftsmanship steps",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "THE PROCESS" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From Vision to Heirloom" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Design" },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "Every piece begins as a hand-drawn sketch." }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    { "name": "Craftsmanship steps", "blocks": [
+      { "type": "step", "settings": { "title": "Design", "text": "Every piece begins as a hand-drawn sketch by our designers." } },
+      { "type": "step", "settings": { "title": "Source", "text": "Ethically sourced gems and recycled precious metals." } },
+      { "type": "step", "settings": { "title": "Craft", "text": "Master artisans set and finish each piece by hand." } },
+      { "type": "step", "settings": { "title": "Certify", "text": "Quality-checked and delivered with authenticity papers." } }
+    ] }
+  ]
+}
+{% endschema %}

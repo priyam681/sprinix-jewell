@@ -1,0 +1,16 @@
+{%- comment -%} Params: product, below (optional) {%- endcomment -%}
+{%- assign cls = 'catalog-card__cart' -%}
+{%- if settings.card_cart_label != blank -%}{%- assign add_label = settings.card_cart_label -%}{%- else -%}{%- assign add_label = 'products.product.add_to_cart' | t -%}{%- endif -%}
+{%- if below -%}{%- assign cls = 'catalog-card__cart catalog-card__cart--below' -%}{%- endif -%}
+{%- if product.available == false -%}
+  <button type="button" class="{{ cls }}" disabled>{{ 'products.product.sold_out' | t }}</button>
+{%- elsif product.has_only_default_variant -%}
+  <form method="post" action="{{ routes.cart_add_url }}" class="catalog-card__cart-form">
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    <input type="hidden" name="quantity" value="1">
+    <button type="submit" class="{{ cls }}" data-add-label="{{ add_label | escape }}">{{ add_label | escape }}</button>
+    <p class="quick-view__error" data-cart-error hidden></p>
+  </form>
+{%- else -%}
+  <button type="button" class="{{ cls }}" data-quick-view data-product-url="{{ product.url }}">Select options</button>
+{%- endif -%}

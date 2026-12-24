@@ -1,0 +1,21 @@
+{%- assign product = closest.product -%}
+{%- assign heading_tag = block.settings.heading_tag -%}
+<{{ heading_tag }} class="product__title" {{ block.shopify_attributes }}>
+  {%- if block.settings.link_to_product -%}<a href="{{ product.url }}">{{ product.title | escape }}</a>{%- else -%}{{ product.title | escape }}{%- endif -%}
+</{{ heading_tag }}>
+
+{% schema %}
+{
+  "name": "Product title",
+  "tag": null,
+  "settings": [
+    { "type": "select", "id": "heading_tag", "label": "Heading tag", "options": [
+      { "value": "h1", "label": "H1 (main product page)" },
+      { "value": "h2", "label": "H2" },
+      { "value": "h3", "label": "H3" }
+    ], "default": "h1" },
+    { "type": "checkbox", "id": "link_to_product", "label": "Link to product page", "default": false }
+  ],
+  "presets": [{ "name": "Product title" }]
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+{%- assign product = closest.product -%}
+{%- assign current = product.selected_or_first_available_variant -%}
+{%- if current.store_availabilities.size > 0 -%}
+  <ul class="product__pickup" {{ block.shopify_attributes }}>
+    {%- for availability in current.store_availabilities -%}
+      {%- if availability.available -%}
+        <li>Pickup available at <strong>{{ availability.location.name | escape }}</strong>, usually ready in {{ availability.pick_up_time | downcase }}.</li>
+      {%- else -%}
+        <li>Pickup is not available at {{ availability.location.name | escape }}.</li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Pickup availability",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Pickup availability" }]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{%- assign product = closest.product -%}
+{%- for group in product.selling_plan_groups -%}
+  <fieldset class="options product__selling-plans" {{ block.shopify_attributes }}>
+    <legend class="product__label">{{ group.name | escape }}</legend>
+    <label class="product__check"><input type="radio" name="selling_plan" value="" checked><span>One-time purchase</span></label>
+    {%- for plan in group.selling_plans -%}
+      <label class="product__check"><input type="radio" name="selling_plan" value="{{ plan.id }}"><span>{{ plan.name | escape }}</span></label>
+    {%- endfor -%}
+  </fieldset>
+{%- endfor -%}
+
+{% schema %}
+{
+  "name": "Subscription plans",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Subscription plans" }]
+}
+{% endschema %}

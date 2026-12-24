@@ -1,0 +1,27 @@
+<style>
+  @media (min-width: 990px) {
+    #shopify-section-{{ section.id }} .product[data-product-section] { grid-template-columns: minmax(0, {{ section.settings.gallery_width }}fr) minmax(0, {{ 100 | minus: section.settings.gallery_width }}fr); }
+  }
+</style>
+<section class="product color-{{ section.settings.color_scheme }}" data-product-section {{ section.shopify_attributes }}>
+  {%- if section.settings.media_position == 'right' -%}
+    <style>@media (min-width: 990px) { #shopify-section-{{ section.id }} .product__media { order: 2; } }</style>
+  {%- endif -%}
+  {% content_for 'block', type: 'product-gallery', id: 'gallery' %}
+  <div class="product__info">
+    {% content_for 'blocks' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "gallery_width", "label": "Gallery width", "info": "Share of the page used by the gallery on desktop.", "unit": "%", "min": 40, "max": 70, "step": 2, "default": 52 },
+    { "type": "select", "id": "media_position", "label": "Gallery position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" }
+  ],
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "presets": [{ "name": "Product" }]
+}
+{% endschema %}

@@ -1,0 +1,14 @@
+<section class="customer-account">
+  <div class="customer-account__panel">
+    <p class="customer-account__eyebrow">WELCOME TO SPRINIX JEWELL</p>
+    <h1>Activate account</h1>
+    {% form 'activate_customer_password' %}
+      {{ form.errors | default_errors }}
+      <label for="ActivatePassword">Password</label>
+      <input id="ActivatePassword" type="password" name="customer[password]" autocomplete="new-password" required>
+      <label for="ActivatePasswordConfirmation">Confirm password</label>
+      <input id="ActivatePasswordConfirmation" type="password" name="customer[password_confirmation]" autocomplete="new-password" required>
+      <button class="luxury-button" type="submit">Activate account</button>
+    {% endform %}
+  </div>
+</section>

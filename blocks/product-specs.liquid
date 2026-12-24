@@ -1,0 +1,30 @@
+{%- assign product = closest.product -%}
+{%- assign current = product.selected_or_first_available_variant -%}
+{%- assign metal = product.metafields.custom.metal -%}
+{%- assign purity = product.metafields.custom.purity -%}
+{%- assign weight = product.metafields.custom.weight -%}
+{%- assign stone = product.metafields.custom.stone -%}
+{%- assign certification = product.metafields.custom.certification -%}
+{%- assign sku_value = current.sku -%}
+{%- if metal != blank or purity != blank or weight != blank or stone != blank or certification != blank -%}
+  <dl class="product__specs" {{ block.shopify_attributes }}>
+    {%- if metal != blank -%}<div><dt>Metal</dt><dd>{{ metal }}</dd></div>{%- endif -%}
+    {%- if purity != blank -%}<div><dt>Purity</dt><dd>{{ purity }}</dd></div>{%- endif -%}
+    {%- if weight != blank -%}<div><dt>Net weight</dt><dd>{{ weight }}</dd></div>{%- endif -%}
+    {%- if stone != blank -%}<div><dt>Stone</dt><dd>{{ stone }}</dd></div>{%- endif -%}
+    {%- if certification != blank -%}<div><dt>Certification</dt><dd>{{ certification }}</dd></div>{%- endif -%}
+    {%- if block.settings.show_sku and sku_value != blank -%}<div><dt>SKU</dt><dd>{{ sku_value }}</dd></div>{%- endif -%}
+  </dl>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product specifications",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "Reads product metafields: custom.metal, custom.purity, custom.weight, custom.stone, custom.certification. Create them in Settings → Custom data → Products." },
+    { "type": "checkbox", "id": "show_sku", "label": "Show SKU", "default": true }
+  ],
+  "presets": [{ "name": "Product specifications" }]
+}
+{% endschema %}

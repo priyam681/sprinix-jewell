@@ -1,0 +1,53 @@
+{%- liquid
+  assign collection = section.settings.collection
+  if collection == blank or collection.products.size == 0
+    assign collection = collections.all
+  endif
+  assign columns = section.settings.columns
+-%}
+
+<section class="featured-collection color-{{ section.settings.color_scheme }}" style="--fc-columns: {{ columns }};">
+  <header class="featured-collection__header">
+    {% if section.settings.eyebrow != blank %}
+      <p class="featured-collection__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {% endif %}
+    {% if section.settings.heading != blank %}
+      <h2 class="featured-collection__heading">{{ section.settings.heading | escape }}</h2>
+    {% endif %}
+  </header>
+
+  {% if collection != blank and collection.products.size > 0 %}
+    <ul class="featured-collection__grid">
+      {% for product in collection.products limit: section.settings.products_to_show %}
+        {% render 'product-card', product: product, heading_tag: 'h3', show_price: section.settings.show_price %}
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="featured-collection__empty">Select a collection with products to display here.</p>
+  {% endif %}
+
+  {% if section.settings.button_label != blank and collection != blank %}
+    <div class="featured-collection__footer">
+      <a href="{{ collection.url }}" class="luxury-button">{{ section.settings.button_label | escape }}</a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "CURATED FOR YOU" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Featured Collection" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "show_price", "label": "Show price", "default": true },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View all" }
+  ],
+  "presets": [
+    { "name": "Featured collection" }
+  ]
+}
+{% endschema %}

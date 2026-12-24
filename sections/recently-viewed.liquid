@@ -1,0 +1,17 @@
+<section class="recent color-{{ section.settings.color_scheme }}" data-recent data-current="{{ product.handle }}" data-max="{{ section.settings.count }}" hidden>
+  <div class="recent__inner">
+    <h2 class="section-header__heading">{{ section.settings.heading | escape }}</h2>
+    <ul class="catalog__grid" data-recent-grid></ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Recently viewed",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Recently viewed" },
+    { "type": "range", "id": "count", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Recently viewed" }]
+}
+{% endschema %}

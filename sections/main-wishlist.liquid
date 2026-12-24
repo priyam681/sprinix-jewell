@@ -1,0 +1,22 @@
+<section class="page-section color-{{ section.settings.color_scheme }}">
+  <div class="page-section__inner page-section__inner--wide">
+    <header class="page-section__header">
+      <p class="section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1 class="section-header__heading">{{ section.settings.heading | default: page.title | default: 'Wishlist' | escape }}</h1>
+    </header>
+    <ul class="catalog__grid" data-wishlist-grid></ul>
+    <p class="wishlist-empty" data-wishlist-empty hidden>{{ section.settings.empty_text | escape }}</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Wishlist",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wishlist" },
+    { "type": "text", "id": "empty_text", "label": "Empty-state message", "default": "Your wishlist is empty. Tap the heart on any piece to save it here." },
+    { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "SAVED FOR LATER" }
+  ],
+  "presets": [{ "name": "Wishlist" }]
+}
+{% endschema %}

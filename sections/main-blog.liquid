@@ -1,0 +1,21 @@
+<section class="catalog">
+  <header class="catalog__header"><h1>{{ blog.title | escape }}</h1></header>
+  {% paginate blog.articles by 9 %}
+    <ul class="catalog__grid blog__grid">
+      {% for article in blog.articles %}
+        <li class="catalog-card">
+          <a href="{{ article.url }}">
+            {% if article.image %}{{ article.image | image_url: width: 800 | image_tag: widths: '300, 500, 800', loading: 'lazy', alt: article.title }}{% endif %}
+            <h2>{{ article.title | escape }}</h2>
+            <p>{{ article.published_at | date: '%B %d, %Y' }}</p>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    {{ paginate | default_pagination }}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{ "name": "Blog" }
+{% endschema %}

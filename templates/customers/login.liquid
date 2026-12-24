@@ -1,0 +1,23 @@
+<section class="customer-account">
+  <div class="customer-account__panel">
+    <p class="customer-account__eyebrow">WELCOME BACK</p>
+    <h1>Sign in</h1>
+
+    {% form 'customer_login' %}
+      {{ form.errors | default_errors }}
+      <label for="CustomerEmail">Email</label>
+      <input id="CustomerEmail" type="email" name="customer[email]" autocomplete="email" required>
+
+      <label for="CustomerPassword">Password</label>
+      <input id="CustomerPassword" type="password" name="customer[password]" autocomplete="current-password" required>
+
+      <a class="customer-account__link" href="{{ routes.account_recover_url }}">Forgot your password?</a>
+      <button class="luxury-button" type="submit">Sign in</button>
+    {% endform %}
+
+    <p class="customer-account__footer">
+      New customer?
+      <a class="customer-account__link" href="{{ routes.account_register_url }}">Create an account</a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,219 @@
+{%- assign header_behavior = section.settings.header_behavior | default: 'static' -%}
+{%- if header_behavior != 'static' -%}
+  {% style %}
+    #shopify-section-{{ section.id }} {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      transition: transform .35s ease;
+    }
+    #shopify-section-{{ section.id }}.is-header-hidden { transform: translateY(-100%); }
+  {% endstyle %}
+{%- endif -%}
+
+<header
+  class="site-header color-{{ section.settings.color_scheme }} site-header--logo-{{ section.settings.logo_position | default: 'left' }}"
+  data-header-behavior="{{ header_behavior }}"
+  {% if section.settings.mega_dim %}data-mega-dim{% endif %}
+>
+  <div class="site-header__inner">
+
+    <button
+      class="header-menu-button"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="MobileNavigation"
+      data-menu-toggle
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="desktop-navigation" aria-label="Main navigation">
+      {% if section.settings.menu != blank %}
+        {% for link in section.settings.menu.links %}
+          {%- if link.links.size > 0 and section.settings.enable_mega_menu -%}
+            {%- assign promos = section.blocks | where: 'type', 'promo' -%}
+            {%- assign link_title_lc = link.title | downcase -%}
+            <div class="mega{% if link.active or link.child_active %} is-active{% endif %}" data-mega>
+              <a href="{{ link.url }}" class="mega__trigger{% if link.active or link.child_active %} is-active{% endif %}"{% if link.active or link.child_active %} aria-current="page"{% endif %} aria-haspopup="true" aria-expanded="false">{{ link.title | escape }}</a>
+              <div class="mega__panel">
+                <div class="mega__cols">
+                  <div class="mega__lists">
+                    {%- for child in link.links -%}
+                      <div class="mega__col">
+                        <a href="{{ child.url }}" class="mega__heading">{{ child.title | escape }}</a>
+                        {%- for grand in child.links -%}<a href="{{ grand.url }}" class="mega__link">{{ grand.title | escape }}</a>{%- endfor -%}
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                  {%- for promo in promos -%}
+                    {%- assign target = promo.settings.menu_item | strip | downcase -%}
+                    {%- if target == blank or target == link_title_lc -%}
+                      <a class="mega__promo" href="{{ promo.settings.link | default: link.url }}" {{ promo.shopify_attributes }}>
+                        {%- if promo.settings.image != blank -%}
+                          {{ promo.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: promo.settings.caption }}
+                        {%- endif -%}
+                        {%- if promo.settings.caption != blank -%}<span>{{ promo.settings.caption | escape }}</span>{%- endif -%}
+                      </a>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+                {%- if section.settings.mega_footer_label != blank -%}
+                  <div class="mega__footer"><a href="{{ link.url }}">{{ section.settings.mega_footer_label | escape }} {{ link.title | escape }} &rarr;</a></div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- else -%}
+            <a href="{{ link.url }}"{% if link.active or link.child_active %} class="is-active" aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {%- endif -%}
+        {% endfor %}
+      {% endif %}
+    </nav>
+
+    <a href="{{ routes.root_url }}" class="site-logo" aria-label="{{ shop.name }}">
+      {% if section.settings.logo != blank %}
+        {{
+          section.settings.logo
+          | image_url: width: 400
+          | image_tag:
+            widths: '120, 180, 240, 320, 400',
+            alt: shop.name,
+            loading: 'eager'
+        }}
+      {% else %}
+        <span class="site-logo__lockup">
+          <svg class="site-logo__gem" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6h30l10 14-25 32L2 20z"/><path d="M2 20h50M20 6l-6 14 13 32M42 6l-6 14-9 32M36 20 27 52"/><path d="M54 2v10M49 7h10" stroke-linecap="round"/></svg>
+          <span class="site-logo__text"><strong>Sprinix</strong><em>Jewell</em></span>
+        </span>
+      {% endif %}
+    </a>
+
+    <div class="header-actions">
+      <a href="{{ routes.search_url }}" class="header-icon" aria-label="Search" data-search-open aria-controls="SearchOverlay">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </a>
+      {% if shop.customer_accounts_enabled %}
+        <div class="header-account">
+          <shopify-account></shopify-account>
+          <noscript><a href="{{ routes.account_url }}" class="header-icon" aria-label="Account">Account</a></noscript>
+        </div>
+      {% endif %}
+      {%- if settings.enable_wishlist -%}
+        <a href="{{ routes.all_products_collection_url }}?view=wishlist" class="header-icon" aria-label="Wishlist">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5C12 20.5 3 15 3 9C3 7.95059 3.33019 6.92778 3.94379 6.07645C4.55739 5.22512 5.4233 4.58844 6.41886 4.25658C7.41442 3.92473 8.48916 3.91453 9.49084 4.22743C10.4925 4.54033 11.3704 5.16047 12 6C12.6296 5.16047 13.5075 4.54033 14.5092 4.22743C15.5108 3.91453 16.5856 3.92473 17.5811 4.25658C18.5767 4.58844 19.4426 5.22512 20.0562 6.07645C20.6698 6.92778 21 7.95059 21 9C21 15 12 20.5 12 20.5Z"/></svg>
+          <span class="header-icon__count" data-wishlist-count hidden>0</span>
+        </a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="header-icon header-icon--bag" data-cart-icon aria-label="Shopping bag ({{ cart.item_count }})">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="header-icon__count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<div id="SearchOverlay" class="search-overlay" role="dialog" aria-label="Search" hidden data-search-overlay>
+  <div class="search-overlay__backdrop" data-search-close></div>
+  <div class="search-overlay__panel">
+    <button type="button" class="search-overlay__close" aria-label="Close search" data-search-close>&times;</button>
+    <div class="search-overlay__inner">
+      <p class="search-overlay__eyebrow subheading">Discover</p>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-overlay__form">
+        <svg class="search-overlay__icon" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" name="q" placeholder="Search our jewellery" autocomplete="off" aria-label="Search" data-search-input>
+        <input type="hidden" name="type" value="product">
+        <button type="submit" class="search-overlay__submit">Search</button>
+      </form>
+      <p class="search-overlay__hint" data-search-hint>Try “ring”, “necklace” or “diamond”</p>
+      <div class="search-overlay__results" data-search-results></div>
+    </div>
+  </div>
+</div>
+
+<nav
+  id="MobileNavigation"
+  class="mobile-navigation"
+  aria-label="Mobile navigation"
+  data-mobile-navigation
+>
+  <button type="button" class="mobile-navigation__close" aria-label="Close navigation" data-menu-close>&times;</button>
+  {% if section.settings.menu != blank %}
+    {% for link in section.settings.menu.links %}
+      {%- if link.links.size > 0 -%}
+        <details class="mobile-navigation__group"{% if link.active or link.child_active %} open{% endif %}>
+          <summary{% if link.active or link.child_active %} class="is-active"{% endif %}>{{ link.title | escape }}</summary>
+          <a href="{{ link.url }}" class="mobile-navigation__child">All {{ link.title | escape }}</a>
+          {%- for child in link.links -%}
+            <a href="{{ child.url }}" class="mobile-navigation__child mobile-navigation__child--head">{{ child.title | escape }}</a>
+            {%- for grand in child.links -%}<a href="{{ grand.url }}" class="mobile-navigation__child mobile-navigation__child--sub">{{ grand.title | escape }}</a>{%- endfor -%}
+          {%- endfor -%}
+        </details>
+      {%- else -%}
+        <a href="{{ link.url }}"{% if link.active %} class="is-active" aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endif -%}
+    {% endfor %}
+  {% endif %}
+</nav>
+<div class="mobile-overlay" data-menu-overlay></div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Mega menu" },
+    { "type": "checkbox", "id": "enable_mega_menu", "label": "Mega menu for links with sub-menus", "info": "Uses nested menu items: level 2 = column headings, level 3 = links.", "default": true },
+    { "type": "text", "id": "mega_footer_label", "label": "Panel footer link text", "info": "Shows e.g. \"Shop all Rings →\" at the bottom of each panel. Leave empty to hide.", "default": "Shop all" },
+    { "type": "checkbox", "id": "mega_dim", "label": "Dim page behind open panel", "default": true },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "select",
+      "id": "logo_position",
+      "label": "Logo position (desktop)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "header_behavior",
+      "label": "Header behavior",
+      "options": [
+        { "value": "static", "label": "Scrolls with page" },
+        { "value": "sticky", "label": "Sticky (always visible)" },
+        { "value": "sticky_scroll_up", "label": "Sticky (show only when scrolling up)" }
+      ],
+      "default": "static"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "Mega menu promo",
+      "limit": 3,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "menu_item", "label": "Show only under this menu item", "info": "Exact top-level menu title, e.g. Rings. Leave empty to show under every mega menu." }
+      ]
+    }
+  ]
+}
+{% endschema %}

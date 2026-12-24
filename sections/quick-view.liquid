@@ -1,0 +1,58 @@
+{%- comment -%} Rendered on demand by the Section Rendering API (?section_id=quick-view) for the quick view modal. {%- endcomment -%}
+{%- assign current = product.selected_or_first_available_variant -%}
+{%- assign qv_alt = product.featured_image.alt | default: product.title -%}
+{%- assign has_options = false -%}
+{%- if product.variants.size > 1 or product.has_only_default_variant == false -%}{%- assign has_options = true -%}{%- endif -%}
+<div class="quick-view__content" data-quick-view-content>
+  <div class="quick-view__media">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 900 | image_tag: widths: '400, 600, 900', sizes: '(min-width: 750px) 480px, 100vw', alt: qv_alt, id: 'QuickViewImage', data-quick-view-image: 'true' }}
+      {%- if product.images.size > 1 -%}
+        <ul class="quick-view__thumbs">
+          {%- for image in product.images limit: 6 -%}
+            <li><button type="button" class="quick-view__thumb{% if forloop.first %} is-active{% endif %}" data-quick-thumb="{{ image | image_url: width: 900 }}" aria-label="Show image {{ forloop.index }}">{{ image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}</button></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  <div class="quick-view__info">
+    {%- if product.vendor != blank -%}<p class="section-header__eyebrow">{{ product.vendor | escape }}</p>{%- endif -%}
+    <h2 class="product__title" id="QuickViewTitle">{{ product.title | escape }}</h2>
+    <p class="product__price" data-quick-price>
+      {{ current.price | money }}
+      {%- if current.compare_at_price > current.price -%}<s>{{ current.compare_at_price | money }}</s>{%- endif -%}
+    </p>
+
+    {%- form 'product', product, class: 'product__form', data-quick-form: 'true' -%}
+      {%- if has_options -%}
+        <label for="qv-variant" class="product__label">Select option</label>
+        <select id="qv-variant" name="id" class="product__select" data-quick-variant>
+          {%- for variant in product.variants -%}
+            <option value="{{ variant.id }}" data-price="{{ variant.price | money | escape }}" data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}" data-available="{{ variant.available }}" data-image="{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 900 }}{% endif %}" {% if variant == current %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+              {{ variant.title | escape }}
+            </option>
+          {%- endfor -%}
+        </select>
+      {%- else -%}
+        <input type="hidden" name="id" value="{{ current.id }}">
+      {%- endif -%}
+      <label for="qv-qty" class="product__label">{{ 'products.product.quantity' | t }}</label>
+      <input id="qv-qty" class="product__qty" type="number" name="quantity" value="1" min="1">
+      <button type="submit" class="luxury-button product__add" data-add-label="{{ 'products.product.add_to_cart' | t }}" {% unless current.available %}disabled{% endunless %}>
+        {%- if current.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+      </button>
+      <p class="quick-view__error" data-cart-error hidden></p>
+    {%- endform -%}
+
+    {%- if product.description != blank -%}
+      <p class="quick-view__desc">{{ product.description | strip_html | truncatewords: 30 }}</p>
+    {%- endif -%}
+    <a href="{{ product.url }}" class="quick-view__link">View full details</a>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Quick view" }
+{% endschema %}

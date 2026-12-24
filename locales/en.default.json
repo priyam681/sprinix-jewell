@@ -1,0 +1,48 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to bag",
+      "sold_out": "Sold out",
+      "quantity": "Quantity"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your shopping bag",
+      "checkout": "Proceed to checkout"
+    }
+  },
+  "sections": {
+    "featured_product": {
+      "no_product": "Select a product to feature in this section.",
+      "variant": "Variant",
+      "quantity": "Quantity",
+      "view_details": "View full details",
+      "media_nav": "Show media {{ index }}",
+      "placeholder_title": "Product name",
+      "unit_price": "Unit price",
+      "tax_included": "Tax included.",
+      "shipping_calculated": "Shipping calculated at checkout."
+    },
+    "blog_posts": {
+      "read_more": "Read more",
+      "by_author": "By {{ author }}",
+      "no_posts": "Select a blog with articles to display here.",
+      "placeholder_title": "Blog post title",
+      "placeholder_excerpt": "Share news, guides or stories to help customers get to know your brand."
+    },
+    "video": {
+      "play": "Play video",
+      "video_fallback": "Watch the video",
+      "no_video": "Add a video link or upload a video in this section's settings."
+    },
+    "custom_liquid": {
+      "empty": "Add custom Liquid in this section's settings."
+    }
+  }
+}

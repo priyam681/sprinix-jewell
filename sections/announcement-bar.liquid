@@ -1,0 +1,32 @@
+<div
+  class="announcement-bar"
+  style="background: {{ section.settings.background }}; color: {{ section.settings.text_color }};"
+>
+  <p>{{ section.settings.message | escape }}</p>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Announcement",
+      "default": "Complimentary shipping on all orders"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#24211E"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    }
+  ]
+}
+{% endschema %}
