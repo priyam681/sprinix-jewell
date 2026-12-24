@@ -1,3 +1,28 @@
+{%- assign cbg = section.settings.custom_bg -%}
+{%- assign ctx = section.settings.custom_text -%}
+{%- if cbg != blank or ctx != blank -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    {%- if cbg != blank %} --color-background: {{ cbg }};{% endif -%}
+    {%- if ctx != blank %} --color-text: {{ ctx }};{% endif %}
+  }
+  {%- if cbg != blank %}
+  #shopify-section-{{ section.id }},
+  #shopify-section-{{ section.id }} > section,
+  #shopify-section-{{ section.id }} > header,
+  #shopify-section-{{ section.id }} > footer,
+  #shopify-section-{{ section.id }} > div { background: {{ cbg }}; }
+  {%- endif %}
+  {%- if ctx != blank %}
+  #shopify-section-{{ section.id }},
+  #shopify-section-{{ section.id }} > section,
+  #shopify-section-{{ section.id }} > header,
+  #shopify-section-{{ section.id }} > footer,
+  #shopify-section-{{ section.id }} > div,
+  #shopify-section-{{ section.id }} :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, summary, blockquote, figcaption, td, th) { color: {{ ctx }}; }
+  {%- endif %}
+</style>
+{%- endif -%}
 <section class="cart" data-cart-page-section="{{ section.id }}">
   <header class="section-header">
     <h1 class="section-header__heading">{{ 'cart.general.title' | t }}</h1>
@@ -83,6 +108,9 @@
 {
   "name": "Cart",
   "settings": [
+    { "type": "header", "content": "Custom colors" },
+    { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
+    { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
     { "type": "checkbox", "id": "show_cart_note", "label": "Show order note", "default": true }
   ]
 }
