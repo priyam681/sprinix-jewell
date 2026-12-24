@@ -138,6 +138,7 @@
   <style>
     {%- assign ta = settings.card_text_align | default: 'center' %}
     .catalog-card .catalog-card__info { text-align: {{ ta }}; }
+    .catalog-card .catalog-card__info p { justify-content: {% if ta == 'left' %}flex-start{% elsif ta == 'right' %}flex-end{% else %}center{% endif %}; }
     .catalog-card .catalog-card__info h2, .catalog-card .catalog-card__info h3 { font-size: {{ settings.card_title_size | default: 13 }}px; text-transform: {% if settings.card_title_uppercase == false %}none{% else %}uppercase{% endif %}; }
     .catalog-card .catalog-card__info p { font-size: {{ settings.card_price_size | default: 14 }}px; font-weight: {{ settings.card_price_weight | default: '400' }}; {% if settings.card_price_color != blank %}color: {{ settings.card_price_color }}; opacity: 1;{% endif %} }
     {%- if settings.card_sale_price_color != blank %}

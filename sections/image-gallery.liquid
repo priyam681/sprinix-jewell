@@ -40,7 +40,49 @@
         {%- if block.settings.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
       {%- endfor -%}
     </div>
+    <div class="gallery__dots" role="tablist" aria-label="Gallery slides" hidden></div>
+    {%- if section.settings.follow_link != blank and section.settings.follow_label != blank -%}
+      <div class="gallery__cta"><a href="{{ section.settings.follow_link }}" class="gallery__follow" target="_blank" rel="noopener">
+        <span>{{ section.settings.follow_label | escape }}</span>
+      </a></div>
+    {%- endif -%}
   </div>
+  <script>
+    (function () {
+      var root = document.currentScript.parentElement;
+      var grid = root.querySelector('.gallery__grid');
+      var dots = root.querySelector('.gallery__dots');
+      if (!grid || !dots) return;
+      var items = grid.querySelectorAll('.gallery__item');
+      if (items.length < 2) return;
+      dots.hidden = false;
+      items.forEach(function (it, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        b.addEventListener('click', function () {
+          grid.scrollTo({ left: it.offsetLeft - grid.offsetLeft, behavior: 'smooth' });
+        });
+        dots.appendChild(b);
+      });
+      var btns = dots.children;
+      function update() {
+        var max = grid.scrollWidth - grid.clientWidth;
+        var idx = 0, best = Infinity;
+        if (max > 0 && grid.scrollLeft >= max - 2) { idx = items.length - 1; }
+        else {
+          items.forEach(function (it, i) {
+            var d = Math.abs(it.offsetLeft - grid.offsetLeft - grid.scrollLeft);
+            if (d < best) { best = d; idx = i; }
+          });
+        }
+        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-active', i === idx);
+      }
+      grid.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
 </section>
 
 {% schema %}
@@ -53,7 +95,9 @@
     { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
     { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
     { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "@SPRINIX" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Worn & Loved" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Worn & Loved" },
+    { "type": "text", "id": "follow_label", "label": "Follow button label", "default": "Follow @sprinix" },
+    { "type": "url", "id": "follow_link", "label": "Follow button link", "info": "Leave empty to hide the button." }
   ],
   "blocks": [
     { "type": "image", "name": "Image", "settings": [
