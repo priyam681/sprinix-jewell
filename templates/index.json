@@ -40,6 +40,9 @@
         "slide_2"
       ],
       "settings": {
+        "custom_height": false,
+        "height_desktop": 680,
+        "height_mobile": 560,
         "text_color": "#ffffff",
         "overlay_color": "#000000",
         "overlay_opacity": 65,
@@ -85,7 +88,194 @@
       ],
       "settings": {
         "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
         "speed": 30
+      }
+    },
+    "categories": {
+      "type": "collection-showcase",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "collection": ""
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "collection": ""
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "collection": ""
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
+        "eyebrow": "EXPLORE",
+        "heading": "Shop by Category"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
+        "eyebrow": "CURATED FOR YOU",
+        "heading": "Featured Collection",
+        "collection": "",
+        "products_to_show": 4,
+        "columns": 4,
+        "show_price": true,
+        "button_label": "View all"
+      }
+    },
+    "promos": {
+      "type": "promo-banners",
+      "blocks": {
+        "p1": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/pexels-photo-5676230.jpg",
+            "eyebrow": "NEW SEASON",
+            "heading": "The Bridal Edit",
+            "button_label": "Shop now",
+            "link": ""
+          }
+        },
+        "p2": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/pexels-photo-7134458.jpg",
+            "eyebrow": "BESTSELLERS",
+            "heading": "Everyday Gold",
+            "button_label": "Shop now",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop the Collections",
+        "subheading": "",
+        "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
+        "overlay": 30
+      }
+    },
+    "story": {
+      "type": "brand-story",
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "title": "Ethically sourced",
+            "text": "Traceable gold & gemstones"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "title": "Hand finished",
+            "text": "By master artisans"
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "title": "Lifetime care",
+            "text": "Free cleaning & resizing"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
+        "image": "shopify://shop_images/pexels-photo-12194387.jpg",
+        "image_position": "right",
+        "eyebrow": "OUR CRAFT",
+        "heading": "Handcrafted With Devotion",
+        "text": "<p>Every piece begins with ethically sourced materials and is finished by hand by master artisans, so it can be treasured for generations.</p>",
+        "button_label": "Discover Our Story",
+        "button_link": "/pages/about",
+        "badge": ""
+      }
+    },
+    "craft": {
+      "type": "craftsmanship",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Design",
+            "text": "Every piece begins as a hand-drawn sketch by our designers."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Source",
+            "text": "Ethically sourced gems and recycled precious metals."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Craft",
+            "text": "Master artisans set and finish each piece by hand."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Certify",
+            "text": "Quality-checked and delivered with authenticity papers."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
+        "eyebrow": "THE PROCESS",
+        "heading": "From Vision to Heirloom"
       }
     },
     "badges": {
@@ -131,157 +321,9 @@
         "b4"
       ],
       "settings": {
-        "color_scheme": ""
-      }
-    },
-    "categories": {
-      "type": "collection-showcase",
-      "blocks": {
-        "c1": {
-          "type": "category",
-          "settings": {
-            "collection": ""
-          }
-        },
-        "c2": {
-          "type": "category",
-          "settings": {
-            "collection": ""
-          }
-        },
-        "c3": {
-          "type": "category",
-          "settings": {
-            "collection": ""
-          }
-        },
-        "c4": {
-          "type": "category",
-          "settings": {
-            "collection": ""
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4"
-      ],
-      "settings": {
         "color_scheme": "",
-        "eyebrow": "EXPLORE",
-        "heading": "Shop by Category"
-      }
-    },
-    "promos": {
-      "type": "promo-banners",
-      "blocks": {
-        "p1": {
-          "type": "banner",
-          "settings": {
-            "image": "shopify://shop_images/pexels-photo-5676230.jpg",
-            "eyebrow": "NEW SEASON",
-            "heading": "The Bridal Edit",
-            "button_label": "Shop now",
-            "link": ""
-          }
-        },
-        "p2": {
-          "type": "banner",
-          "settings": {
-            "image": "shopify://shop_images/pexels-photo-7134458.jpg",
-            "eyebrow": "BESTSELLERS",
-            "heading": "Everyday Gold",
-            "button_label": "Shop now",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "overlay": 30
-      }
-    },
-    "featured": {
-      "type": "featured-collection",
-      "settings": {
-        "color_scheme": "",
-        "eyebrow": "CURATED FOR YOU",
-        "heading": "Featured Collection",
-        "collection": "",
-        "products_to_show": 4,
-        "columns": 4,
-        "show_price": true,
-        "button_label": "View all"
-      }
-    },
-    "story": {
-      "type": "brand-story",
-      "settings": {
-        "color_scheme": "",
-        "image": "shopify://shop_images/pexels-photo-12194387.jpg",
-        "image_position": "right",
-        "eyebrow": "OUR CRAFT",
-        "heading": "Handcrafted With Devotion",
-        "text": "<p>Every piece begins with ethically sourced materials and is finished by hand by master artisans, so it can be treasured for generations.</p>",
-        "button_label": "Discover Our Story",
-        "button_link": "/pages/about",
-        "badge": ""
-      },
-      "blocks": {
-        "p1": { "type": "point", "settings": { "title": "Ethically sourced", "text": "Traceable gold & gemstones" } },
-        "p2": { "type": "point", "settings": { "title": "Hand finished", "text": "By master artisans" } },
-        "p3": { "type": "point", "settings": { "title": "Lifetime care", "text": "Free cleaning & resizing" } }
-      },
-      "block_order": ["p1", "p2", "p3"]
-    },
-    "craft": {
-      "type": "craftsmanship",
-      "blocks": {
-        "s1": {
-          "type": "step",
-          "settings": {
-            "title": "Design",
-            "text": "Every piece begins as a hand-drawn sketch by our designers."
-          }
-        },
-        "s2": {
-          "type": "step",
-          "settings": {
-            "title": "Source",
-            "text": "Ethically sourced gems and recycled precious metals."
-          }
-        },
-        "s3": {
-          "type": "step",
-          "settings": {
-            "title": "Craft",
-            "text": "Master artisans set and finish each piece by hand."
-          }
-        },
-        "s4": {
-          "type": "step",
-          "settings": {
-            "title": "Certify",
-            "text": "Quality-checked and delivered with authenticity papers."
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "eyebrow": "THE PROCESS",
-        "heading": "From Vision to Heirloom"
+        "custom_bg": "",
+        "custom_text": ""
       }
     },
     "reviews": {
@@ -348,8 +390,15 @@
       ],
       "settings": {
         "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
         "eyebrow": "KIND WORDS",
-        "heading": "Loved by Our Customers"
+        "heading": "Loved by Our Customers",
+        "loop": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "autoplay": true,
+        "autoplay_speed": 5
       }
     },
     "gallery": {
@@ -396,8 +445,12 @@
       ],
       "settings": {
         "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
         "eyebrow": "@SPRINIX",
-        "heading": "Worn & Loved"
+        "heading": "Worn & Loved",
+        "follow_label": "Follow @sprinix",
+        "follow_link": ""
       }
     },
     "faq": {
@@ -480,14 +533,21 @@
       ],
       "settings": {
         "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
         "eyebrow": "GOOD TO KNOW",
-        "heading": "Frequently Asked Questions"
+        "heading": "Frequently Asked Questions",
+        "subtext": "Everything you need to know about sizing, shipping and returns. Can't find your answer? We're happy to help.",
+        "button_label": "Contact us",
+        "button_link": ""
       }
     },
     "newsletter": {
       "type": "newsletter",
       "settings": {
         "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
         "eyebrow": "STAY IN TOUCH",
         "heading": "Join Our Circle",
         "text": "Be first to see new collections and receive private offers.",
