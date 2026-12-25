@@ -34,7 +34,7 @@
 -%}
 
 <section
-  class="featured-product color-{{ section.settings.color_scheme }}{% if section.settings.media_position == 'right' %} featured-product--reverse{% endif %}"
+  class="featured-product color-{{ section.settings.color_scheme }}{% if section.settings.media_position == 'right' %} featured-product--reverse{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"
   style="--fp-padding-top: {{ section.settings.padding_top }}px; --fp-padding-bottom: {{ section.settings.padding_bottom }}px;"
   data-featured-product
   data-section-id="{{ section.id }}"
@@ -541,7 +541,8 @@
       "step": 4,
       "unit": "px",
       "default": 40
-    }
+    },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "blocks": [
     {

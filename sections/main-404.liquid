@@ -23,7 +23,7 @@
   {%- endif %}
 </style>
 {%- endif -%}
-<section class="not-found">
+<section class="not-found{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}">
   <p class="not-found__code">404</p>
   <h1 class="section-header__heading">Page not found</h1>
   <p>The page you are looking for has moved or no longer exists.</p>
@@ -34,6 +34,7 @@
 { "name": "404", "settings": [
     { "type": "header", "content": "Custom colors" },
     { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
-    { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." }
+    { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ] }
 {% endschema %}

@@ -24,7 +24,7 @@
 </style>
 {%- endif -%}
 <section
-  class="rich-text color-{{ section.settings.color_scheme }}"
+  class="rich-text color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"
   style="--rt-padding-top: {{ section.settings.padding_top }}px; --rt-padding-bottom: {{ section.settings.padding_bottom }}px; --rt-width: {{ section.settings.content_width }}px;"
 >
   <div class="rich-text__inner rich-text__inner--{{ section.settings.alignment }}">
@@ -184,7 +184,8 @@
       "step": 4,
       "unit": "px",
       "default": 40
-    }
+    },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "blocks": [
     {

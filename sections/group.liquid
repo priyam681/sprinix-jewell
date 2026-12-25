@@ -15,7 +15,7 @@
 {%- endif -%}
 <section
   id="Group-{{ section.id }}"
-  class="group-section color-{{ section.settings.color_scheme }}"
+  class="group-section color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"
   style="--group-pt: {{ section.settings.padding_top }}px; --group-pb: {{ section.settings.padding_bottom }}px;"
   {{ section.shopify_attributes }}
 >
@@ -69,7 +69,8 @@
     { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
     { "type": "header", "content": "Spacing" },
     { "type": "range", "id": "padding_top", "label": "Top padding", "unit": "px", "min": 0, "max": 120, "step": 4, "default": 40 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "unit": "px", "min": 0, "max": 120, "step": 4, "default": 40 }
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "unit": "px", "min": 0, "max": 120, "step": 4, "default": 40 },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],
   "presets": [

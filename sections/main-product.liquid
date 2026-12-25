@@ -28,7 +28,7 @@
     #shopify-section-{{ section.id }} .product[data-product-section] { grid-template-columns: minmax(0, {{ section.settings.gallery_width }}fr) minmax(0, {{ 100 | minus: section.settings.gallery_width }}fr); }
   }
 </style>
-<section class="product color-{{ section.settings.color_scheme }}" data-product-section {{ section.shopify_attributes }}>
+<section class="product color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}" data-product-section {{ section.shopify_attributes }}>
   {%- if section.settings.media_position == 'right' -%}
     <style>@media (min-width: 990px) { #shopify-section-{{ section.id }} .product__media { order: 2; } }</style>
   {%- endif -%}
@@ -47,7 +47,8 @@
     { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
     { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
     { "type": "range", "id": "gallery_width", "label": "Gallery width", "info": "Share of the page used by the gallery on desktop.", "unit": "%", "min": 40, "max": 70, "step": 2, "default": 52 },
-    { "type": "select", "id": "media_position", "label": "Gallery position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" }
+    { "type": "select", "id": "media_position", "label": "Gallery position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],
   "presets": [{ "name": "Product" }]

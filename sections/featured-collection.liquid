@@ -35,7 +35,7 @@
   endif
 -%}
 
-<section class="featured-collection{% if fc_count > columns %} featured-collection--slider{% endif %} color-{{ section.settings.color_scheme }}" style="--fc-columns: {{ columns }};">
+<section class="featured-collection{% if fc_count > columns %} featured-collection--slider{% endif %} color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}" style="--fc-columns: {{ columns }};">
   <header class="featured-collection__header">
     {% if section.settings.eyebrow != blank %}
       <p class="featured-collection__eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -114,7 +114,8 @@
     { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
     { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
     { "type": "checkbox", "id": "show_price", "label": "Show price", "default": true },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "View all" }
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View all" },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "presets": [
     { "name": "Featured collection" }

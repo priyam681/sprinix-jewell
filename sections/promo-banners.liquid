@@ -23,7 +23,7 @@
   {%- endif %}
 </style>
 {%- endif -%}
-<section class="promo-banners color-{{ section.settings.color_scheme }}">
+<section class="promo-banners color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}">
   {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.subheading != blank -%}
     <header class="section-header promo-banners__header">
       {% if section.settings.eyebrow != blank %}<p class="section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
@@ -63,7 +63,8 @@
     { "type": "header", "content": "Custom colors" },
     { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
     { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
-    { "type": "range", "id": "overlay", "label": "Image overlay", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 30 }
+    { "type": "range", "id": "overlay", "label": "Image overlay", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 30 },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "blocks": [
     {

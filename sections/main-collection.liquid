@@ -24,7 +24,7 @@
 </style>
 {%- endif -%}
 {{ 'catalog-filter-modern.css' | asset_url | stylesheet_tag }}
-<section class="catalog color-{{ section.settings.color_scheme }}">
+<section class="catalog color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}">
   <header class="catalog__header">
     <nav class="catalog__crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span>{{ collection.title | escape }}</span></nav>
     <h1>{{ collection.title | escape }}</h1>
@@ -257,7 +257,8 @@
       ]
     },
     { "type": "text", "id": "load_more_label", "label": "Load more button label", "default": "Load more" },
-    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 4, "max": 48, "step": 4, "default": 12 }
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 4, "max": 48, "step": 4, "default": 12 },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ]
 }
 {% endschema %}

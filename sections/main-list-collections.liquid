@@ -23,7 +23,7 @@
   {%- endif %}
 </style>
 {%- endif -%}
-<section class="catalog color-{{ section.settings.color_scheme }}">
+<section class="catalog color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}">
   <header class="catalog__header"><h1>{{ section.settings.title | escape }}</h1></header>
   {%- paginate collections by section.settings.collections_per_page -%}
     <ul class="catalog__grid catalog__grid--collections">
@@ -53,7 +53,8 @@
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Custom colors" },
     { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
-    { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." }
+    { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ]
 }
 {% endschema %}

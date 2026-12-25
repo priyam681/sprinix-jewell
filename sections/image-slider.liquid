@@ -9,7 +9,7 @@
 </style>
 {%- endif -%}
 <section
-  class="image-slider"
+  class="image-slider{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"
   data-image-slider
   style="--slider-overlay: {{ section.settings.overlay_color }}; --slider-overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --slider-text: {{ section.settings.text_color }};"
   data-autoplay="{{ section.settings.autoplay }}"
@@ -138,7 +138,8 @@
       "step": 1,
       "unit": "sec",
       "default": 6
-    }
+    },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "blocks": [
     {

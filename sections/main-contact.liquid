@@ -23,7 +23,7 @@
   {%- endif %}
 </style>
 {%- endif -%}
-<section class="contact-hero">
+<section class="contact-hero{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}">
   <p class="section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>
   <h1 class="contact-hero__title">{{ section.settings.heading | escape }}</h1>
   {% if section.settings.text != blank %}<p class="contact-hero__text">{{ section.settings.text | escape }}</p>{% endif %}
@@ -127,7 +127,8 @@
     { "type": "header", "content": "Form" },
     { "type": "text", "id": "form_eyebrow", "label": "Form subheading", "default": "SEND A MESSAGE" },
     { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Let's create something beautiful" },
-    { "type": "textarea", "id": "form_text", "label": "Form text", "default": "Share a few details and we'll reply within one business day." }
+    { "type": "textarea", "id": "form_text", "label": "Form text", "default": "Share a few details and we'll reply within one business day." },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ]
 }
 {% endschema %}

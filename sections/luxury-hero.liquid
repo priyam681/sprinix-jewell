@@ -23,7 +23,7 @@
   {%- endif %}
 </style>
 {%- endif -%}
-<section class="luxury-hero">
+<section class="luxury-hero{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}">
   <div class="luxury-hero__image">
     {% if section.settings.image != blank %}
       {{
@@ -104,7 +104,8 @@
       "type": "url",
       "id": "button_link",
       "label": "Button link"
-    }
+    },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "presets": [
     {

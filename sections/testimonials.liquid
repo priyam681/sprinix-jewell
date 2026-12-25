@@ -23,7 +23,7 @@
   {%- endif %}
 </style>
 {%- endif -%}
-<section class="testimonials color-{{ section.settings.color_scheme }}">
+<section class="testimonials color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}">
   <header class="section-header">
     {% if section.settings.eyebrow != blank %}<p class="section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
     {% if section.settings.heading != blank %}<h2 class="section-header__heading">{{ section.settings.heading | escape }}</h2>{% endif %}
@@ -58,7 +58,8 @@
     { "type": "checkbox", "id": "show_arrows", "label": "Show arrows", "default": true },
     { "type": "checkbox", "id": "show_dots", "label": "Show dots", "default": true },
     { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate reviews", "default": true },
-    { "type": "range", "id": "autoplay_speed", "label": "Change reviews every", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5 }
+    { "type": "range", "id": "autoplay_speed", "label": "Change reviews every", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5 },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "blocks": [
     {
