@@ -31,7 +31,7 @@
             <div class="cart-drawer__details">
               <a href="{{ item.url }}" class="cart-drawer__name">{{ item.product.title | escape }}</a>
               {%- unless item.product.has_only_default_variant -%}<p class="cart-drawer__variant">{{ item.variant.title | escape }}</p>{%- endunless -%}
-              <p class="cart-drawer__price">{{ item.final_price | money }}</p>
+              {%- if item.quantity > 1 -%}<p class="cart-drawer__price">{{ item.final_price | money }} each</p>{%- endif -%}
               <div class="cart-drawer__qty" data-line="{{ forloop.index }}">
                 <button type="button" data-qty-change="{{ item.quantity | minus: 1 }}" aria-label="Decrease quantity">&minus;</button>
                 <span>{{ item.quantity }}</span>
@@ -39,8 +39,8 @@
               </div>
             </div>
             <div class="cart-drawer__side">
-              <p>{{ item.final_line_price | money }}</p>
-              <button type="button" class="cart-drawer__remove" data-line="{{ forloop.index }}" data-qty-change="0" aria-label="Remove {{ item.title | escape }}">Remove</button>
+              <p class="cart-drawer__line-price">{{ item.final_line_price | money }}</p>
+              <button type="button" class="cart-drawer__remove" data-line="{{ forloop.index }}" data-qty-change="0" aria-label="Remove {{ item.title | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Remove</span></button>
             </div>
           </li>
         {%- endfor -%}
@@ -49,10 +49,19 @@
       <footer class="cart-drawer__footer">
         <p class="cart-drawer__total"><span>Subtotal</span> <strong>{{ cart.total_price | money }}</strong></p>
         <p class="cart-drawer__note">Taxes and shipping calculated at checkout.</p>
-        <a href="{{ routes.cart_url }}" class="luxury-button cart-drawer__view-cart">View cart</a>
-        <form action="{{ routes.cart_url }}" method="post">
-          <button type="submit" name="checkout" class="luxury-button cart-drawer__checkout">{{ 'cart.general.checkout' | t }}</button>
-        </form>
+        <div class="cart-drawer__actions">
+          <a href="{{ routes.cart_url }}" class="luxury-button cart-drawer__view-cart">View cart</a>
+          <form action="{{ routes.cart_url }}" method="post">
+            <button type="submit" name="checkout" class="luxury-button cart-drawer__checkout">Check out</button>
+          </form>
+        </div>
+        {%- if shop.enabled_payment_types.size > 0 -%}
+          <ul class="cart-drawer__payments" role="list">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>{{ type | payment_type_svg_tag: class: 'cart-drawer__payment-icon' }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
       </footer>
     {%- endif -%}
   </aside>

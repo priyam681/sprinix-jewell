@@ -184,7 +184,7 @@
   <script src="{{ 'features.js' | asset_url }}" defer></script>
 </head>
 
-<body class="color-scheme-body has-hover-{{ settings.button_hover_effect }}{% if settings.enable_ajax_cart %} has-ajax-cart{% endif %}" data-compare-url="{{ routes.all_products_collection_url }}?view=compare" data-wishlist-url="{{ routes.all_products_collection_url }}?view=wishlist" data-quick-view="{{ settings.enable_quick_view }}" data-fly-animation="{{ settings.enable_fly_animation }}" data-cart-drawer-enabled="{{ settings.enable_cart_drawer }}" data-cart-url="{{ routes.cart_url }}" data-cart-add-url="{{ routes.cart_add_url }}.js">
+<body class="color-scheme-body card-nav-{{ settings.card_mobile_nav | default: 'dots' }} has-hover-{{ settings.button_hover_effect }}{% if settings.enable_ajax_cart %} has-ajax-cart{% endif %}" data-compare-url="{{ routes.all_products_collection_url }}?view=compare" data-wishlist-url="{{ routes.all_products_collection_url }}?view=wishlist" data-quick-view="{{ settings.enable_quick_view }}" data-fly-animation="{{ settings.enable_fly_animation }}" data-cart-drawer-enabled="{{ settings.enable_cart_drawer }}" data-cart-url="{{ routes.cart_url }}" data-cart-add-url="{{ routes.cart_add_url }}.js">
   <a href="#MainContent" class="skip-link">Skip to content</a>
 
   {% sections 'header-group' %}

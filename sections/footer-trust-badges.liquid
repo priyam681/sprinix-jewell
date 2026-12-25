@@ -24,12 +24,12 @@
   {%- endif %}
 </style>
 {%- endif -%}
-<footer class="site-footer site-footer--trust color-{{ section.settings.color_scheme }}" style="--ftb-cols: {{ section.settings.columns }};">
+<footer class="site-footer site-footer--trust color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}" style="--ftb-cols: {{ section.settings.columns }};">
   <div class="site-footer__inner">
     <ul class="site-footer__trust">
       {%- for block in section.blocks -%}
         {%- if block.settings.title != blank or block.settings.text != blank -%}
-        <li {{ block.shopify_attributes }}>
+        <li class="{{ block.settings.custom_class | escape }}" {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}
             {{ block.settings.image | image_url: width: 120 | image_tag: loading: 'lazy', alt: block.settings.title, width: 26, height: 26, class: 'site-footer__trust-img' }}
           {%- else -%}
@@ -62,8 +62,10 @@
 {% schema %}
 {
   "name": "Footer trust badges",
+  "enabled_on": { "groups": ["footer"] },
   "max_blocks": 16,
   "settings": [
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Add one or more class names (space separated) to this section's wrapper." },
     { "type": "range", "id": "columns", "label": "Badges per row (desktop)", "min": 2, "max": 6, "step": 1, "default": 4 },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" },
     { "type": "header", "content": "Custom colors" },
@@ -74,6 +76,7 @@
     {
       "type": "badge", "name": "Badge",
       "settings": [
+        { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this block." },
         { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "truck", "label": "Truck" }, { "value": "shield", "label": "Shield" }, { "value": "return", "label": "Return" }, { "value": "lock", "label": "Lock" }, { "value": "gem", "label": "Gem" }, { "value": "gift", "label": "Gift" }, { "value": "heart", "label": "Heart" }, { "value": "support", "label": "Support" }, { "value": "star", "label": "Star" }, { "value": "package", "label": "Package" }, { "value": "award", "label": "Award" }, { "value": "clock", "label": "Clock" }, { "value": "leaf", "label": "Leaf" }], "default": "truck" },
         { "type": "image_picker", "id": "image", "label": "Custom icon image", "info": "Optional. Replaces the icon above." },
         { "type": "text", "id": "title", "label": "Title", "default": "Free Shipping" },

@@ -73,6 +73,19 @@
         next.addEventListener('click', function () { list.scrollBy({ left: step(), behavior: 'smooth' }); });
         list.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);
+        var nav = root.querySelector('.showcase__nav');
+        function place() {
+          var m = list.querySelector('li');
+          if (!m || !nav) return;
+          var w = nav.offsetParent.getBoundingClientRect(), r = m.getBoundingClientRect(), l = list.getBoundingClientRect(), cs = getComputedStyle(list);
+          nav.style.top = (r.top - w.top + r.height / 2) + 'px';
+          nav.style.left = (l.left - w.left + parseFloat(cs.paddingLeft)) + 'px';
+          nav.style.right = (w.right - l.right + parseFloat(cs.paddingRight)) + 'px';
+        }
+        window.addEventListener('resize', place);
+        window.addEventListener('load', place);
+        list.querySelectorAll('img').forEach(function (i) { i.addEventListener('load', place); });
+        place();
         update();
       })();
     </script>

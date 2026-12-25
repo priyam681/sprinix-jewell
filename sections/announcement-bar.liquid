@@ -1,5 +1,5 @@
 <div
-  class="announcement-bar"
+  class="announcement-bar{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"
   style="background: {{ section.settings.background }}; color: {{ section.settings.text_color }};"
 >
   <p>{{ section.settings.message | escape }}</p>
@@ -9,6 +9,7 @@
 {
   "name": "Announcement bar",
   "settings": [
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Add one or more class names (space separated) to this section's wrapper." },
     {
       "type": "text",
       "id": "message",

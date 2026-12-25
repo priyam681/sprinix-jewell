@@ -313,15 +313,28 @@ document.addEventListener('click', (e) => {
     if (!drawer) return;
     drawer.hidden = false;
     body.classList.add('cart-drawer-open');
+    document.documentElement.classList.add('cart-drawer-open');
     requestAnimationFrame(() => drawer.classList.add('is-open'));
     drawer.querySelector('.cart-drawer__panel')?.focus();
   };
+
+  // Block background scroll (touch + wheel) unless it happens inside the drawer panel.
+  const blockBgScroll = (e) => {
+    if (!body.classList.contains('cart-drawer-open')) return;
+    if (e.target.closest('.cart-drawer__panel') || e.target.closest('.remove-confirm')) {
+      if (!e.target.closest('.remove-confirm')) return;
+    }
+    e.preventDefault();
+  };
+  document.addEventListener('touchmove', blockBgScroll, { passive: false });
+  document.addEventListener('wheel', blockBgScroll, { passive: false });
 
   const closeDrawer = () => {
     const drawer = getDrawer();
     if (!drawer || drawer.hidden) return;
     drawer.classList.remove('is-open');
     body.classList.remove('cart-drawer-open');
+    document.documentElement.classList.remove('cart-drawer-open');
     window.setTimeout(() => { drawer.hidden = true; }, 400);
   };
 
@@ -347,6 +360,44 @@ document.addEventListener('click', (e) => {
     if (wasOpen) { drawer.hidden = false; drawer.classList.add('is-open'); }
   };
 
+  const confirmRemove = (name) => new Promise((resolve) => {
+    const modal = document.createElement('div');
+    modal.className = 'remove-confirm';
+    modal.innerHTML = `
+      <div class="remove-confirm__overlay"></div>
+      <div class="remove-confirm__box" role="alertdialog" aria-modal="true" aria-labelledby="remove-confirm-title" tabindex="-1">
+        <h3 class="remove-confirm__title" id="remove-confirm-title">Remove this item?</h3>
+        <p class="remove-confirm__text"></p>
+        <div class="remove-confirm__actions">
+          <button type="button" class="remove-confirm__btn remove-confirm__btn--ghost" data-answer="no">Keep it</button>
+          <button type="button" class="remove-confirm__btn" data-answer="yes">Yes, remove</button>
+        </div>
+      </div>`;
+    modal.querySelector('.remove-confirm__text').textContent = `Do you want to remove ${name} from your bag?`;
+    document.body.appendChild(modal);
+    document.documentElement.classList.add('remove-confirm-open');
+    document.body.classList.add('remove-confirm-open');
+    modal.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+    modal.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+    requestAnimationFrame(() => modal.classList.add('is-open'));
+    modal.querySelector('.remove-confirm__box').focus();
+    const done = (val) => {
+      document.removeEventListener('keydown', onKey, true);
+      modal.classList.remove('is-open');
+      document.documentElement.classList.remove('remove-confirm-open');
+      document.body.classList.remove('remove-confirm-open');
+      window.setTimeout(() => modal.remove(), 200);
+      resolve(val);
+    };
+    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(false); } };
+    document.addEventListener('keydown', onKey, true);
+    modal.addEventListener('click', (e) => {
+      const ans = e.target.closest('[data-answer]')?.dataset.answer;
+      if (ans) done(ans === 'yes');
+      else if (e.target.classList.contains('remove-confirm__overlay')) done(false);
+    });
+  });
+
   document.addEventListener('click', async (event) => {
     const drawer = getDrawer();
     if (event.target.closest('[data-drawer-close]')) { closeDrawer(); return; }
@@ -361,6 +412,10 @@ document.addEventListener('click', (e) => {
     const qtyBtn = event.target.closest('[data-qty-change]');
     if (qtyBtn && drawer?.contains(qtyBtn)) {
       const line = qtyBtn.closest('[data-line]')?.dataset.line || qtyBtn.dataset.line;
+      if (Number(qtyBtn.dataset.qtyChange) <= 0) {
+        const name = qtyBtn.closest('li')?.querySelector('.cart-drawer__name')?.textContent.trim() || 'this item';
+        if (!(await confirmRemove(name))) return;
+      }
       drawer.classList.add('is-busy');
       try {
         const res = await fetch('/cart/change.js', {

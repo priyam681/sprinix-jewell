@@ -28,6 +28,10 @@
   assign external_url = section.settings.video_url
   assign cover = section.settings.cover_image
   assign has_video = false
+  assign yt_thumb = ''
+  if hosted_video == blank and external_url.type == 'youtube'
+    assign yt_thumb = 'https://i.ytimg.com/vi/' | append: external_url.id | append: '/maxresdefault.jpg'
+  endif
   if hosted_video != blank or external_url != blank
     assign has_video = true
   endif
@@ -42,7 +46,7 @@
   class="video-section color-{{ section.settings.color_scheme }}"
   style="--vs-ratio: {{ section.settings.aspect_ratio | replace: ':', ' / ' }}; --vs-padding-top: {{ section.settings.padding_top }}px; --vs-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
-  <div class="video-section__inner{% if section.settings.full_width %} video-section__inner--full{% endif %}">
+  <div class="video-section__inner">
     {%- if section.settings.subheading != blank or section.settings.heading != blank -%}
       <header class="section-header video-section__header">
         {%- if section.settings.subheading != blank -%}
@@ -56,9 +60,11 @@
 
     {%- if has_video -%}
       <div class="video-section__frame" data-video-section>
-        {%- if cover != blank -%}
+        {%- if cover != blank or yt_thumb != blank -%}
           <div class="video-section__cover" data-video-cover>
-            {%- if eager_cover -%}
+            {%- if cover == blank -%}
+              <img src="{{ yt_thumb }}" alt="{{ section.settings.cover_alt | default: video_label | escape }}" loading="{% if eager_cover %}eager{% else %}lazy{% endif %}" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
+            {%- elsif eager_cover -%}
               {{
                 cover
                 | image_url: width: 1800
@@ -88,7 +94,7 @@
             {%- if hosted_video != blank -%}
               {{ hosted_video | video_tag: image_size: '1100x', autoplay: true, loop: section.settings.loop, controls: true, muted: false, title: video_label }}
             {%- else -%}
-              {{ external_url | external_video_tag: autoplay: true, loop: section.settings.loop, title: video_label }}
+              <iframe src="{% if external_url.type == 'youtube' %}https://www.youtube.com/embed/{{ external_url.id }}{% else %}https://player.vimeo.com/video/{{ external_url.id }}{% endif %}?autoplay=1&{% if section.settings.loop %}loop=1{% if external_url.type == 'youtube' %}&playlist={{ external_url.id }}{% endif %}{% else %}loop=0{% endif %}&{% if external_url.type == 'youtube' %}rel=0{% endif %}" title="{{ video_label | escape }}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
             {%- endif -%}
           </template>
           {%- comment -%} Without JavaScript, the cover links to the video instead. {%- endcomment -%}
@@ -101,7 +107,7 @@
           {%- if hosted_video != blank -%}
             {{ hosted_video | video_tag: image_size: '1100x', loop: section.settings.loop, controls: true, preload: 'none', title: video_label }}
           {%- else -%}
-            {{ external_url | external_video_tag: loop: section.settings.loop, title: video_label, loading: 'lazy' }}
+            <iframe src="{% if external_url.type == 'youtube' %}https://www.youtube.com/embed/{{ external_url.id }}{% else %}https://player.vimeo.com/video/{{ external_url.id }}{% endif %}?{% if section.settings.loop %}loop=1{% if external_url.type == 'youtube' %}&playlist={{ external_url.id }}{% endif %}{% else %}loop=0{% endif %}" title="{{ video_label | escape }}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
           {%- endif -%}
         {%- endif -%}
       </div>
@@ -118,14 +124,12 @@
 
 {% stylesheet %}
   .video-section {
-    padding: var(--vs-padding-top, 40px) var(--page-padding) var(--vs-padding-bottom, 40px);
+    padding: var(--vs-padding-top, 40px) var(--section-inset, var(--page-padding)) var(--vs-padding-bottom, 40px);
   }
   .video-section__inner {
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-  .video-section__inner--full {
-    max-width: var(--page-width);
+    max-width: none;
+    width: 100%;
+    margin: 0;
   }
   .video-section__header {
     margin-bottom: 28px;
@@ -200,7 +204,79 @@
     padding: 0 20px;
     text-align: center;
   }
+  /* Premium look */
+  .video-section__header {
+    margin-bottom: 36px;
+  }
+  .video-section__header .section-header__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .video-section__header .section-header__eyebrow::before,
+  .video-section__header .section-header__eyebrow::after {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .video-section__header .section-header__heading {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+  }
+  .video-section__frame {
+    border-radius: 24px;
+    box-shadow: 0 30px 60px -25px rgba(36, 33, 30, 0.35);
+    isolation: isolate;
+  }
+  .video-section__cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 30%, rgba(0, 0, 0, 0.45) 100%);
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .video-section__cover img {
+    transition: transform 0.8s ease;
+  }
+  .video-section__frame:hover .video-section__cover img {
+    transform: scale(1.04);
+  }
+  .video-section__play {
+    z-index: 2;
+    width: 88px;
+    height: 88px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .video-section__play::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    animation: video-play-pulse 2.4s ease-out infinite;
+  }
+  .video-section__play svg {
+    margin-left: 4px;
+  }
+  .video-section__play:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--color-text);
+  }
+  @keyframes video-play-pulse {
+    0% { transform: scale(0.9); opacity: 0.9; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
   @media (max-width: 749px) {
+    .video-section__frame { border-radius: 16px; }
     .video-section__play {
       width: 60px;
       height: 60px;
@@ -209,6 +285,9 @@
   @media (prefers-reduced-motion: reduce) {
     .video-section__play {
       transition: none;
+    }
+    .video-section__play::before {
+      animation: none;
     }
   }
 {% endstylesheet %}
@@ -267,7 +346,7 @@
       "id": "video_url",
       "label": "Video link",
       "accept": ["youtube", "vimeo"],
-      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+      "default": "https://www.youtube.com/watch?v=8UKiLq9gVs4",
       "info": "Used when no uploaded video is selected."
     },
     {
@@ -311,12 +390,6 @@
       "type": "checkbox",
       "id": "loop",
       "label": "Loop video",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "full_width",
-      "label": "Use full page width",
       "default": false
     },
     {

@@ -1,0 +1,34 @@
+<div
+  class="group group--{{ block.settings.direction }} group--align-{{ block.settings.alignment }} group--justify-{{ block.settings.justify }}"
+  style="--group-cols: {{ block.settings.columns }}; --group-gap: {{ block.settings.gap }}px;{% if block.settings.custom_bg != blank %} background: {{ block.settings.custom_bg }};{% endif %}{% if block.settings.padding > 0 %} padding: {{ block.settings.padding }}px;{% endif %}{% if block.settings.radius > 0 %} border-radius: {{ block.settings.radius }}px;{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Group",
+  "tag": null,
+  "settings": [
+    { "type": "select", "id": "direction", "label": "Direction", "options": [{ "value": "row", "label": "Horizontal (side by side)" }, { "value": "column", "label": "Vertical (stacked)" }], "default": "column" },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 6, "step": 1, "default": 2 },
+    { "type": "range", "id": "gap", "label": "Gap between blocks", "unit": "px", "min": 0, "max": 80, "step": 4, "default": 16 },
+    { "type": "select", "id": "alignment", "label": "Vertical / cross alignment", "options": [{ "value": "start", "label": "Start" }, { "value": "center", "label": "Center" }, { "value": "end", "label": "End" }, { "value": "stretch", "label": "Stretch" }], "default": "start" },
+    { "type": "select", "id": "justify", "label": "Horizontal alignment", "options": [{ "value": "start", "label": "Start" }, { "value": "center", "label": "Center" }, { "value": "end", "label": "End" }], "default": "start" },
+    { "type": "color", "id": "custom_bg", "label": "Background color" },
+    { "type": "range", "id": "padding", "label": "Inner padding", "unit": "px", "min": 0, "max": 80, "step": 4, "default": 0 },
+    { "type": "range", "id": "radius", "label": "Corner radius", "unit": "px", "min": 0, "max": 40, "step": 2, "default": 0 }
+  ],
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "presets": [
+    {
+      "name": "Group",
+      "blocks": [
+        { "type": "text" },
+        { "type": "text" }
+      ]
+    }
+  ]
+}
+{% endschema %}

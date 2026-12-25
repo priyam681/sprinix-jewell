@@ -1,1 +1,45 @@
-{ "sections": { "main": { "type": "main-cart", "settings": {} } }, "order": ["main"] }
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "blocks": {
+        "p1": {
+          "type": "perk",
+          "settings": {
+            "icon": "card",
+            "heading": "Secure payment",
+            "text": "Credit Card, PayPal, ApplePay, GooglePay"
+          }
+        },
+        "p2": {
+          "type": "perk",
+          "settings": {
+            "icon": "truck",
+            "heading": "Delivery",
+            "text": "Tracked delivery and expected delivery in 1-2 business days"
+          }
+        },
+        "p3": {
+          "type": "perk",
+          "settings": {
+            "icon": "return",
+            "heading": "Returns & exchanges",
+            "text": "Free returns within 14 days"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "tax_note": "Tax included. Shipping calculated at checkout.",
+        "checkout_label": "Check out"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,20 @@
+{%- if block.settings.label != blank -%}
+  <div class="group-button" {{ block.shopify_attributes }}>
+    <a class="luxury-button{% if block.settings.style == 'secondary' %} luxury-button--outline{% endif %}"{% if block.settings.link != blank %} href="{{ block.settings.link }}"{% endif %}>{{ block.settings.label | escape }}</a>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="group-button" {{ block.shopify_attributes }}></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Button",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Shop now" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "primary", "label": "Primary" }, { "value": "secondary", "label": "Secondary" }], "default": "primary" }
+  ],
+  "presets": [{ "name": "Button" }]
+}
+{% endschema %}
