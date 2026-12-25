@@ -99,25 +99,25 @@
         "c1": {
           "type": "category",
           "settings": {
-            "collection": ""
+            "collection": "bracelet"
           }
         },
         "c2": {
           "type": "category",
           "settings": {
-            "collection": ""
+            "collection": "earrings"
           }
         },
         "c3": {
           "type": "category",
           "settings": {
-            "collection": ""
+            "collection": "ring"
           }
         },
         "c4": {
           "type": "category",
           "settings": {
-            "collection": ""
+            "collection": "necklace"
           }
         }
       },
