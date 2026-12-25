@@ -1,0 +1,29 @@
+<div class="group-text group-text--{{ block.settings.align }}" {{ block.shopify_attributes }}>
+  {%- if block.settings.heading != blank -%}
+    <h2 class="group-text__heading">{{ block.settings.heading | escape }}</h2>
+  {%- endif -%}
+  {%- if block.settings.text != blank -%}
+    <div class="group-text__body rte">{{ block.settings.text }}</div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .group-text--center { text-align: center; }
+  .group-text--right { text-align: right; }
+  .group-text__heading { margin: 0 0 12px; }
+  .group-text__body > :first-child { margin-top: 0; }
+  .group-text__body > :last-child { margin-bottom: 0; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Text",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share details about your brand or products.</p>" },
+    { "type": "select", "id": "align", "label": "Text alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "left" }
+  ],
+  "presets": [{ "name": "Text" }]
+}
+{% endschema %}

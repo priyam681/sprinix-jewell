@@ -26,13 +26,15 @@
 <section class="catalog color-{{ section.settings.color_scheme }}">
   <header class="catalog__header"><h1>{{ section.settings.title | escape }}</h1></header>
   {%- paginate collections by section.settings.collections_per_page -%}
-    <ul class="catalog__grid">
+    <ul class="catalog__grid catalog__grid--collections">
       {%- for collection in collections -%}
         <li class="catalog-card">
-          <a href="{{ collection.url }}">
+          <a href="{{ collection.url }}" class="collection-tile">
+            <div class="catalog-card__media">
             {%- if collection.featured_image -%}
               {{ collection.featured_image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy', alt: collection.featured_image.alt | default: collection.title }}
             {%- endif -%}
+            </div>
             <h2>{{ collection.title | escape }}</h2>
           </a>
         </li>

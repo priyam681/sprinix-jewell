@@ -94,7 +94,7 @@
     var prev = root.querySelector('[data-showcase-prev]');
     var next = root.querySelector('[data-showcase-next]');
     if (!list || !prev || !next) return;
-    function step() { var li = list.querySelector('li'); return li ? li.getBoundingClientRect().width + 26 : list.clientWidth * .8; }
+    function step() { var li = list.querySelector('li'); return li ? li.getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 16) : list.clientWidth * .8; }
     function update() {
       prev.disabled = list.scrollLeft <= 2;
       next.disabled = list.scrollLeft >= list.scrollWidth - list.clientWidth - 2;

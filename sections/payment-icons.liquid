@@ -17,7 +17,7 @@
 
 {%- assign pay_height = section.settings.icon_width | times: 30 | divided_by: 48 -%}
 <section
-  class="pay-section color-{{ section.settings.color_scheme }}"
+  class="pay-section color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"
   style="--pay-pt: {{ section.settings.padding_top }}px; --pay-pb: {{ section.settings.padding_bottom }}px; --pay-w: {{ section.settings.icon_width }}px; --pay-h: {{ pay_height }}px; --pay-gap: {{ section.settings.gap }}px; --pay-radius: {{ section.settings.radius }}px;"
 >
   <div class="pay-section__inner pay-section__inner--{{ section.settings.alignment }}">
@@ -83,6 +83,7 @@
   "class": "pay-section-wrap",
   "max_blocks": 24,
   "settings": [
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Add one or more class names (space separated) to this section's wrapper." },
     { "type": "header", "content": "Content" },
     { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to hide." },
     { "type": "text", "id": "text", "label": "Text", "info": "Leave empty to hide." },

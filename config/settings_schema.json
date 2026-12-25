@@ -1008,6 +1008,16 @@
           { "value": "none", "label": "None" }
         ],
         "default": "none"
+      },
+      {
+        "type": "select",
+        "id": "card_mobile_nav",
+        "label": "Image slider navigation on mobile",
+        "options": [
+          { "value": "dots", "label": "Dots" },
+          { "value": "arrows", "label": "Arrows" }
+        ],
+        "default": "dots"
       }
     ]
   },

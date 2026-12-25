@@ -1,0 +1,85 @@
+{%- liquid
+  assign cbg = section.settings.custom_bg
+  assign ctx = section.settings.custom_text
+-%}
+{%- if cbg != blank or ctx != blank -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    {%- if cbg != blank %} background: {{ cbg }};{% endif -%}
+    {%- if ctx != blank %} color: {{ ctx }};{% endif %}
+  }
+  {%- if ctx != blank %}
+  #shopify-section-{{ section.id }} :is(h1, h2, h3, h4, h5, h6, p, li, label, blockquote) { color: {{ ctx }}; }
+  {%- endif %}
+</style>
+{%- endif -%}
+<section
+  id="Group-{{ section.id }}"
+  class="group-section color-{{ section.settings.color_scheme }}"
+  style="--group-pt: {{ section.settings.padding_top }}px; --group-pb: {{ section.settings.padding_bottom }}px;"
+  {{ section.shopify_attributes }}
+>
+  <div class="group-section__inner{% if section.settings.full_width %} group-section__inner--full{% endif %}">
+    <div
+      class="group group--{{ section.settings.direction }} group--align-{{ section.settings.alignment }} group--justify-{{ section.settings.justify }}"
+      style="--group-cols: {{ section.settings.columns }}; --group-gap: {{ section.settings.gap }}px;"
+    >
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .group-section { padding: var(--group-pt, 40px) var(--page-padding, 20px) var(--group-pb, 40px); }
+  .group-section__inner { max-width: var(--page-width, 1440px); margin: 0 auto; }
+  .group-section__inner--full { max-width: none; }
+  .group { display: flex; flex-direction: column; gap: var(--group-gap, 20px); min-width: 0; }
+  .group--column.group--align-start { align-items: flex-start; }
+  .group--column.group--align-center { align-items: center; text-align: center; }
+  .group--column.group--align-end { align-items: flex-end; text-align: right; }
+  .group--column.group--justify-center { justify-content: center; }
+  .group--column.group--justify-end { justify-content: flex-end; }
+  .group > * { min-width: 0; }
+  @media (min-width: 750px) {
+    .group--row { display: grid; grid-template-columns: repeat(var(--group-cols, 2), minmax(0, 1fr)); }
+    .group--row.group--align-start { align-items: start; }
+    .group--row.group--align-center { align-items: center; }
+    .group--row.group--align-end { align-items: end; }
+    .group--row.group--align-stretch { align-items: stretch; }
+    .group--row.group--justify-center { justify-items: center; }
+    .group--row.group--justify-end { justify-items: end; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Group",
+  "class": "section-group",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "select", "id": "direction", "label": "Direction", "options": [{ "value": "row", "label": "Horizontal (side by side)" }, { "value": "column", "label": "Vertical (stacked)" }], "default": "row" },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "info": "Used for horizontal direction. Blocks stack on mobile.", "min": 2, "max": 6, "step": 1, "default": 2 },
+    { "type": "range", "id": "gap", "label": "Gap between blocks", "unit": "px", "min": 0, "max": 80, "step": 4, "default": 24 },
+    { "type": "select", "id": "alignment", "label": "Vertical / cross alignment", "options": [{ "value": "start", "label": "Start" }, { "value": "center", "label": "Center" }, { "value": "end", "label": "End" }, { "value": "stretch", "label": "Stretch" }], "default": "start" },
+    { "type": "select", "id": "justify", "label": "Horizontal alignment", "options": [{ "value": "start", "label": "Start" }, { "value": "center", "label": "Center" }, { "value": "end", "label": "End" }], "default": "start" },
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": false },
+    { "type": "header", "content": "Colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
+    { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "unit": "px", "min": 0, "max": 120, "step": 4, "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "unit": "px", "min": 0, "max": 120, "step": 4, "default": 40 }
+  ],
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "presets": [
+    {
+      "name": "Group",
+      "blocks": [
+        { "type": "text" },
+        { "type": "text" }
+      ]
+    }
+  ]
+}
+{% endschema %}

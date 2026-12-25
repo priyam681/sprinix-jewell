@@ -37,7 +37,7 @@
 {%- endif -%}
 
 <header
-  class="site-header color-{{ section.settings.color_scheme }} site-header--logo-{{ section.settings.logo_position | default: 'left' }}"
+  class="site-header color-{{ section.settings.color_scheme }} site-header--logo-{{ section.settings.logo_position | default: 'left' }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"
   data-header-behavior="{{ header_behavior }}"
   {% if section.settings.mega_dim %}data-mega-dim{% endif %}
 >
@@ -122,8 +122,9 @@
       </a>
       {% if shop.customer_accounts_enabled %}
         <div class="header-account">
-          <shopify-account></shopify-account>
-          <noscript><a href="{{ routes.account_url }}" class="header-icon" aria-label="Account">Account</a></noscript>
+          <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header-icon" aria-label="Account">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </a>
         </div>
       {% endif %}
       {%- if settings.enable_wishlist -%}
@@ -189,6 +190,7 @@
 {
   "name": "Header",
   "settings": [
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Add one or more class names (space separated) to this section's wrapper." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Custom colors" },
     { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
@@ -234,7 +236,6 @@
     {
       "type": "promo",
       "name": "Mega menu promo",
-      "limit": 3,
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
         { "type": "text", "id": "caption", "label": "Caption" },

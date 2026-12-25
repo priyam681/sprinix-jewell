@@ -1,0 +1,12 @@
+<div style="height: {{ block.settings.height }}px;" aria-hidden="true" {{ block.shopify_attributes }}></div>
+
+{% schema %}
+{
+  "name": "Spacer",
+  "tag": null,
+  "settings": [
+    { "type": "range", "id": "height", "label": "Height", "unit": "px", "min": 4, "max": 200, "step": 4, "default": 32 }
+  ],
+  "presets": [{ "name": "Spacer" }]
+}
+{% endschema %}

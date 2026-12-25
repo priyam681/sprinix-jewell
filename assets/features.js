@@ -395,6 +395,7 @@
     var i = Math.round(t.scrollLeft / w);
     var n = t.children.length;
     var p = c.querySelector('[data-card-prev]'), x = c.querySelector('[data-card-next]');
+    c.querySelectorAll('.catalog-card__dot').forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
     if (p) p.disabled = i <= 0;
     if (x) x.disabled = i >= n - 1;
   }
@@ -415,11 +416,7 @@
   function flipTo(c, left) {
     var t = c.querySelector('[data-card-track]');
     if (t.children.length < 2) return;
-    t.style.scrollSnapType = 'none';
-    t.scrollLeft = left;
-    t.style.scrollSnapType = '';
-    c.classList.remove('is-flipping'); void c.offsetWidth; c.classList.add('is-flipping');
-    update(c);
+    t.scrollTo({ left: left, behavior: 'smooth' });
   }
   if (window.matchMedia('(hover: hover)').matches) {
     document.addEventListener('mouseover', function (e) {
