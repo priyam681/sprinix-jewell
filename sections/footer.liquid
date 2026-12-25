@@ -25,79 +25,102 @@
 {%- endif -%}
 <footer class="site-footer color-{{ section.settings.color_scheme }}">
   <div class="site-footer__inner">
-    <ul class="site-footer__trust">
-      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span><strong>Free Shipping</strong>On all prepaid orders</span></li>
-      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.400 7.900-8 9-4.600-1.100-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><span><strong>Certified Jewellery</strong>Hallmarked &amp; authentic</span></li>
-      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.200M4 4v4h4"/></svg><span><strong>Easy Returns</strong>Hassle-free exchange</span></li>
-      <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Secure Payment</strong>100% protected checkout</span></li>
-    </ul>
+    {%- assign col_count = 0 -%}
+    {%- for block in section.blocks -%}{%- unless block.type == 'payment' -%}{%- assign col_count = col_count | plus: 1 -%}{%- endunless -%}{%- endfor -%}
+    {%- if col_count > 0 -%}
+    <div class="site-footer__top" style="--footer-cols: {{ col_count | at_most: 6 }};">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'brand' -%}
+            <div class="site-footer__brand" {{ block.shopify_attributes }}>
+              {%- if block.settings.logo != blank -%}
+                <a class="site-footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+                  {{ block.settings.logo | image_url: width: 600 | image_tag: widths: '150, 300, 600', sizes: '220px', loading: 'lazy', alt: shop.name }}
+                </a>
+              {%- else -%}
+                <h2>{{ shop.name | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.description != blank -%}<p>{{ block.settings.description | escape }}</p>{%- endif -%}
+            </div>
 
-    <div class="site-footer__top">
-      <div class="site-footer__brand">
-        {% if section.settings.logo != blank %}
-          <a class="site-footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
-            {{
-              section.settings.logo
-              | image_url: width: 600
-              | image_tag:
-                widths: '150, 300, 600',
-                sizes: '220px',
-                loading: 'lazy',
-                alt: shop.name
-            }}
-          </a>
-        {% else %}
-          <h2>{{ shop.name | escape }}</h2>
-        {% endif %}
-        <p>{{ section.settings.description | escape }}</p>
-      </div>
+          {%- when 'menu' -%}
+            <nav class="site-footer__col" aria-label="{{ block.settings.title | escape }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}<h3>{{ block.settings.title | escape }}</h3>{%- endif -%}
+              <ul>
+                {%- if block.settings.menu != blank -%}
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                {%- else -%}
+                  <li><a href="{{ routes.root_url }}">Home</a></li>
+                  <li><a href="{{ routes.collections_url }}">Collections</a></li>
+                  <li><a href="{{ routes.search_url }}">Search</a></li>
+                  <li><a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">My Account</a></li>
+                  <li><a href="{{ routes.cart_url }}">Cart</a></li>
+                {%- endif -%}
+              </ul>
+            </nav>
 
-      <nav class="site-footer__col" aria-label="Footer navigation">
-        <h3>{{ section.settings.menu_title | escape }}</h3>
-        <ul>
-          {%- if section.settings.menu != blank -%}
-            {%- for link in section.settings.menu.links -%}
-              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
-            {%- endfor -%}
-          {%- else -%}
-            <li><a href="{{ routes.root_url }}">Home</a></li>
-            <li><a href="{{ routes.collections_url }}">Collections</a></li>
-            <li><a href="{{ routes.search_url }}">Search</a></li>
-            <li><a href="{{ routes.account_url }}">My Account</a></li>
-            <li><a href="{{ routes.cart_url }}">Cart</a></li>
-          {%- endif -%}
-        </ul>
-      </nav>
+          {%- when 'contact' -%}
+            <div class="site-footer__col" {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}<h3>{{ block.settings.title | escape }}</h3>{%- endif -%}
+              <ul>
+                {%- if block.settings.address != blank -%}<li class="has-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span>{{ block.settings.address | escape | newline_to_br }}</span></li>{%- endif -%}
+                {%- if block.settings.phone != blank -%}<li class="has-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:{{ block.settings.phone | escape }}">{{ block.settings.phone | escape }}</a></li>{%- endif -%}
+                {%- if block.settings.email != blank -%}<li class="has-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:{{ block.settings.email | escape }}">{{ block.settings.email | escape }}</a></li>{%- endif -%}
+              </ul>
+            </div>
 
-      <div class="site-footer__col">
-        <h3>Contact</h3>
-        <ul>
-          {%- if section.settings.address != blank -%}<li class="has-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span>{{ section.settings.address | escape | newline_to_br }}</span></li>{%- endif -%}
-          {%- if section.settings.phone != blank -%}<li class="has-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:{{ section.settings.phone | escape }}">{{ section.settings.phone | escape }}</a></li>{%- endif -%}
-          {%- if section.settings.email != blank -%}<li class="has-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a></li>{%- endif -%}
-        </ul>
-      </div>
+          {%- when 'follow' -%}
+            <div class="site-footer__col site-footer__col--news" {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}<h3>{{ block.settings.title | escape }}</h3>{%- endif -%}
+              {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+              {%- render 'social-icons' -%}
+              {%- if block.settings.show_follow_button and shop.customer_accounts_enabled -%}
+                <div class="site-footer__follow">{{ shop | login_button: action: 'follow' }}</div>
+              {%- endif -%}
+            </div>
 
-      <div class="site-footer__col site-footer__col--news">
-        <h3>Follow us</h3>
-        <p>New collections &amp; private offers.</p>
-        {% render 'social-icons' %}
-        {%- if shop.customer_accounts_enabled -%}
-          <div class="site-footer__follow">{{ shop | login_button: action: 'follow' }}</div>
-        {%- endif -%}
-      </div>
+          {%- when 'text' -%}
+            <div class="site-footer__col" {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}<h3>{{ block.settings.title | escape }}</h3>{%- endif -%}
+              <div class="rte">{{ block.settings.content }}</div>
+            </div>
+
+          {%- when 'image' -%}
+            <div class="site-footer__col" {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}<h3>{{ block.settings.title | escape }}</h3>{%- endif -%}
+              {%- if block.settings.image != blank -%}
+                {%- capture img -%}{{ block.settings.image | image_url: width: 800 | image_tag: widths: '200, 400, 800', sizes: '300px', loading: 'lazy', style: 'max-width:100%;height:auto;border-radius:8px;' }}{%- endcapture -%}
+                {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ img }}</a>{%- else -%}{{ img }}{%- endif -%}
+              {%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
     </div>
+    {%- endif -%}
 
     <div class="site-footer__bottom">
-      {%- render 'localization-selector' -%}
-      {%- if shop.enabled_payment_types.size > 0 -%}
-        <ul class="site-footer__payment" aria-label="Accepted payment methods">
-          {%- for type in shop.enabled_payment_types -%}
-            <li>{{ type | payment_type_svg_tag: class: 'icon icon--payment' }}</li>
-          {%- endfor -%}
+      {%- if section.settings.show_localization -%}{%- render 'localization-selector' -%}{%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'payment' -%}
+        <ul class="pay-icons pay-icons--{{ block.settings.style }}{% if block.settings.hover_color %} pay-icons--hover-color{% endif %}" style="--pay-w: {{ block.settings.icon_width }}px; --pay-h: {{ block.settings.icon_width | times: 30 | divided_by: 48 }}px; --pay-gap: {{ block.settings.gap }}px; --pay-radius: {{ block.settings.radius }}px; justify-content: {{ block.settings.alignment }};" aria-label="Accepted payment methods" {{ block.shopify_attributes }}>
+          {%- if block.settings.pay_amex -%}<li class="pay-icons__item"><img src="{{ 'pay-amex.svg' | asset_url }}" alt="American Express" title="American Express" width="48" height="30" loading="lazy"></li>{%- endif -%}
+          {%- if block.settings.pay_apple_pay -%}<li class="pay-icons__item"><img src="{{ 'pay-apple-pay.png' | asset_url }}" alt="Apple Pay" title="Apple Pay" width="48" height="30" loading="lazy"></li>{%- endif -%}
+          {%- if block.settings.pay_diners -%}<li class="pay-icons__item"><img src="{{ 'pay-diners.png' | asset_url }}" alt="Diners Club" title="Diners Club" width="48" height="30" loading="lazy"></li>{%- endif -%}
+          {%- if block.settings.pay_discover -%}<li class="pay-icons__item"><img src="{{ 'pay-discover.png' | asset_url }}" alt="Discover" title="Discover" width="48" height="30" loading="lazy"></li>{%- endif -%}
+          {%- if block.settings.pay_google_pay -%}<li class="pay-icons__item"><img src="{{ 'pay-google-pay.png' | asset_url }}" alt="Google Pay" title="Google Pay" width="48" height="30" loading="lazy"></li>{%- endif -%}
+          {%- if block.settings.pay_maestro -%}<li class="pay-icons__item"><img src="{{ 'pay-maestro.png' | asset_url }}" alt="Maestro" title="Maestro" width="48" height="30" loading="lazy"></li>{%- endif -%}
+          {%- if block.settings.pay_mastercard -%}<li class="pay-icons__item"><img src="{{ 'pay-mastercard.png' | asset_url }}" alt="Mastercard" title="Mastercard" width="48" height="30" loading="lazy"></li>{%- endif -%}
+          {%- if block.settings.pay_shop_pay -%}<li class="pay-icons__item"><img src="{{ 'pay-shop-pay.png' | asset_url }}" alt="Shop Pay" title="Shop Pay" width="48" height="30" loading="lazy"></li>{%- endif -%}
+          {%- if block.settings.pay_unionpay -%}<li class="pay-icons__item"><img src="{{ 'pay-unionpay.png' | asset_url }}" alt="UnionPay" title="UnionPay" width="48" height="30" loading="lazy"></li>{%- endif -%}
+          {%- if block.settings.pay_visa -%}<li class="pay-icons__item"><img src="{{ 'pay-visa.png' | asset_url }}" alt="Visa" title="Visa" width="48" height="30" loading="lazy"></li>{%- endif -%}
         </ul>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if section.settings.show_copyright -%}
+        <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}{% if section.settings.copyright_text != blank %}. {{ section.settings.copyright_text | escape }}{% endif %}</p>
       {%- endif -%}
-      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. All rights reserved.</p>
     </div>
   </div>
 </footer>
@@ -105,18 +128,87 @@
 {% schema %}
 {
   "name": "Footer",
+  "max_blocks": 16,
   "settings": [
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" },
     { "type": "header", "content": "Custom colors" },
     { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
     { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
-    { "type": "image_picker", "id": "logo", "label": "Footer logo" },
-    { "type": "textarea", "id": "description", "label": "Brand description", "default": "Timeless jewellery, thoughtfully crafted for life's most beautiful moments." },
-    { "type": "text", "id": "menu_title", "label": "Menu heading", "default": "Explore" },
-    { "type": "link_list", "id": "menu", "label": "Footer menu", "default": "footer" },
-    { "type": "textarea", "id": "address", "label": "Address", "default": "3rd Floor, M-1/64 Sector-B\nAliganj, Lucknow, India" },
-    { "type": "text", "id": "phone", "label": "Phone", "default": "+91 8188889168" },
-    { "type": "text", "id": "email", "label": "Email", "default": "info@sprinix.com" }
+    { "type": "header", "content": "Bottom bar" },
+    { "type": "checkbox", "id": "show_copyright", "label": "Show copyright", "default": true },
+    { "type": "text", "id": "copyright_text", "label": "Copyright text", "default": "All rights reserved." },
+    { "type": "checkbox", "id": "show_localization", "label": "Show country/language selector", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "brand", "name": "Brand",
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "Logo" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Timeless jewellery, thoughtfully crafted for life's most beautiful moments." }
+      ]
+    },
+    {
+      "type": "menu", "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Explore" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "contact", "name": "Contact",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Contact" },
+        { "type": "textarea", "id": "address", "label": "Address", "default": "3rd Floor, M-1/64 Sector-B\nAliganj, Lucknow, India" },
+        { "type": "text", "id": "phone", "label": "Phone", "default": "+91 8188889168" },
+        { "type": "text", "id": "email", "label": "Email", "default": "info@sprinix.com" }
+      ]
+    },
+    {
+      "type": "follow", "name": "Follow us",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Follow us" },
+        { "type": "text", "id": "text", "label": "Text", "default": "New collections & private offers." },
+        { "type": "checkbox", "id": "show_follow_button", "label": "Show Shop follow button", "default": true }
+      ]
+    },
+    {
+      "type": "payment", "name": "Payment icons",
+      "settings": [
+        { "type": "header", "content": "Icons to show" },
+        { "type": "checkbox", "id": "pay_amex", "label": "American Express", "default": true },
+        { "type": "checkbox", "id": "pay_apple_pay", "label": "Apple Pay", "default": true },
+        { "type": "checkbox", "id": "pay_diners", "label": "Diners Club", "default": true },
+        { "type": "checkbox", "id": "pay_discover", "label": "Discover", "default": true },
+        { "type": "checkbox", "id": "pay_google_pay", "label": "Google Pay", "default": true },
+        { "type": "checkbox", "id": "pay_maestro", "label": "Maestro", "default": true },
+        { "type": "checkbox", "id": "pay_mastercard", "label": "Mastercard", "default": true },
+        { "type": "checkbox", "id": "pay_shop_pay", "label": "Shop Pay", "default": true },
+        { "type": "checkbox", "id": "pay_unionpay", "label": "UnionPay", "default": true },
+        { "type": "checkbox", "id": "pay_visa", "label": "Visa", "default": true },
+        { "type": "header", "content": "Appearance" },
+        { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "flex-start", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "flex-end", "label": "Right" }], "default": "flex-start" },
+        { "type": "range", "id": "icon_width", "label": "Icon size", "min": 32, "max": 72, "step": 4, "unit": "px", "default": 48 },
+        { "type": "range", "id": "gap", "label": "Gap between icons", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 8 },
+        { "type": "range", "id": "radius", "label": "Icon corner radius", "min": 0, "max": 16, "step": 1, "unit": "px", "default": 5 },
+        { "type": "select", "id": "style", "label": "Icon style", "options": [{ "value": "default", "label": "Default" }, { "value": "outline", "label": "Outlined" }, { "value": "shadow", "label": "Soft shadow" }, { "value": "grayscale", "label": "Grayscale" }, { "value": "faded", "label": "Faded" }], "default": "default" },
+        { "type": "checkbox", "id": "hover_color", "label": "Color on hover (grayscale / faded)", "default": true }
+      ]
+    },
+    {
+      "type": "text", "name": "Text",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "About" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Share store details or a short message here.</p>" }
+      ]
+    },
+    {
+      "type": "image", "name": "Image",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
   ]
 }
 {% endschema %}

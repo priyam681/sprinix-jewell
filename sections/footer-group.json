@@ -11,21 +11,115 @@
   "type": "footer",
   "name": "Footer group",
   "sections": {
+    "trust_badges": {
+      "type": "footer-trust-badges",
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "text": "On all prepaid orders"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "Certified Jewellery",
+            "text": "Hallmarked & authentic"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "return",
+            "title": "Easy Returns",
+            "text": "Hassle-free exchange"
+          }
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure Payment",
+            "text": "100% protected checkout"
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4"
+      ],
+      "settings": {
+        "columns": 4,
+        "color_scheme": ""
+      }
+    },
     "footer": {
       "type": "footer",
+      "blocks": {
+        "brand": {
+          "type": "brand",
+          "settings": {
+            "logo": "shopify://shop_images/sprinix-jewell-logo.png",
+            "description": "Timeless jewellery, thoughtfully crafted for life's most beautiful moments."
+          }
+        },
+        "menu": {
+          "type": "menu",
+          "settings": {
+            "title": "Explore",
+            "menu": ""
+          }
+        },
+        "contact": {
+          "type": "contact",
+          "settings": {
+            "title": "Contact",
+            "address": "3rd Floor, M-1/64 Sector-B, Aliganj, Lucknow, India",
+            "phone": "+91 8188889168",
+            "email": "info@sprinix.com"
+          }
+        },
+        "follow": {
+          "type": "follow",
+          "settings": {
+            "title": "Follow us",
+            "text": "New collections & private offers.",
+            "show_follow_button": true
+          }
+        },
+        "payment": {
+          "type": "payment",
+          "settings": {
+            "alignment": "flex-start",
+            "icon_width": 48,
+            "gap": 8,
+            "radius": 5,
+            "style": "default"
+          }
+        }
+      },
+      "block_order": [
+        "brand",
+        "menu",
+        "contact",
+        "follow",
+        "payment"
+      ],
       "settings": {
         "color_scheme": "",
-        "logo": "shopify://shop_images/sprinix-jewell-logo.png",
-        "description": "Timeless jewellery, thoughtfully crafted for life's most beautiful moments.",
-        "menu_title": "Explore",
-        "menu": "",
-        "address": "3rd Floor, M-1/64 Sector-B, Aliganj, Lucknow, India",
-        "phone": "+91 8188889168",
-        "email": "info@sprinix.com"
+        "show_copyright": true,
+        "copyright_text": "All rights reserved.",
+        "show_localization": true
       }
     }
   },
   "order": [
+    "trust_badges",
     "footer"
   ]
 }
