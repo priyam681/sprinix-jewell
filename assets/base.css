@@ -2206,3 +2206,35 @@ body .search-form .search-form__submit { border-radius: 999px; }
   .quick-view__media > img { flex: 1 1 0; height: 0; min-height: 420px; max-height: none; aspect-ratio: auto; object-fit: cover; }
   .quick-view__thumbs { flex: none; }
 }
+
+
+/* Payment icons section (reusable) */
+.pay-section { padding: var(--pay-pt, 24px) 0 var(--pay-pb, 24px); }
+.pay-section__inner { width: min(100% - 40px, 1200px); margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.pay-section__inner--left { align-items: flex-start; text-align: left; }
+.pay-section__inner--center { align-items: center; text-align: center; }
+.pay-section__inner--right { align-items: flex-end; text-align: right; }
+.pay-section__heading { margin: 0; font-size: var(--fs-lg, 1.25rem); }
+.pay-section__text { margin: 0; opacity: .75; }
+.pay-icons { display: flex; flex-wrap: wrap; gap: var(--pay-gap, 8px); margin: 0; padding: 0; list-style: none; justify-content: inherit; }
+.pay-section__inner--left .pay-icons { justify-content: flex-start; }
+.pay-section__inner--center .pay-icons { justify-content: center; }
+.pay-section__inner--right .pay-icons { justify-content: flex-end; }
+.pay-icons__item { display: block; line-height: 0; }
+.pay-icons__item a { display: block; line-height: 0; }
+.pay-icons__item img { display: block; width: var(--pay-w, 48px); height: var(--pay-h, 30px); object-fit: cover; border-radius: var(--pay-radius, 5px); transition: filter .25s, opacity .25s, transform .25s; }
+.pay-icons--outline .pay-icons__item img { outline: 1px solid rgba(128,128,128,.35); outline-offset: -1px; }
+.pay-icons--shadow .pay-icons__item img { box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.pay-icons--grayscale .pay-icons__item img { filter: grayscale(1); }
+.pay-icons--faded .pay-icons__item img { filter: grayscale(1); opacity: .55; }
+.pay-icons--hover-color.pay-icons--grayscale .pay-icons__item:hover img,
+.pay-icons--hover-color.pay-icons--faded .pay-icons__item:hover img { filter: none; opacity: 1; }
+
+/* Footer blocks: columns follow block count */
+@media (min-width: 1100px) { .site-footer__top[style*="--footer-cols"] { grid-template-columns: repeat(var(--footer-cols, 4), minmax(0, 1fr)); } }
+
+/* Footer trust badges section (sits above the footer) */
+.site-footer--trust { padding-bottom: 0; }
+.site-footer--trust::after { display: none; }
+.site-footer__trust-img { flex: none; width: 26px; height: 26px; padding: 12px; box-sizing: content-box; object-fit: contain; border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent); border-radius: 50%; }
+@media (min-width: 768px) { .site-footer--trust .site-footer__trust { grid-template-columns: repeat(var(--ftb-cols, 4), minmax(0, 1fr)); } }
