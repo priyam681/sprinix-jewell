@@ -23,7 +23,7 @@
   {%- endif %}
 </style>
 {%- endif -%}
-<section class="gallery color-{{ section.settings.color_scheme }}">
+<section class="gallery color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}">
   <div class="gallery__inner">
     <div class="section-header">
       {% if section.settings.eyebrow != blank %}<p class="section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
@@ -97,7 +97,8 @@
     { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "@SPRINIX" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Worn & Loved" },
     { "type": "text", "id": "follow_label", "label": "Follow button label", "default": "Follow @sprinix" },
-    { "type": "url", "id": "follow_link", "label": "Follow button link", "info": "Leave empty to hide the button." }
+    { "type": "url", "id": "follow_link", "label": "Follow button link", "info": "Leave empty to hide the button." },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "blocks": [
     { "type": "image", "name": "Image", "settings": [

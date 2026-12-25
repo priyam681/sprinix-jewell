@@ -34,7 +34,7 @@
 -%}
 
 <section
-  class="blog-posts color-{{ section.settings.color_scheme }}"
+  class="blog-posts color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"
   style="--bp-columns: {{ section.settings.columns }}; --bp-padding-top: {{ section.settings.padding_top }}px; --bp-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
   <div class="blog-posts__inner">
@@ -329,7 +329,8 @@
       "step": 4,
       "unit": "px",
       "default": 40
-    }
+    },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "presets": [
     {

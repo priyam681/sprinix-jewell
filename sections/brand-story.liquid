@@ -23,7 +23,7 @@
   {%- endif %}
 </style>
 {%- endif -%}
-<section class="color-{{ section.settings.color_scheme }} brand-story{% if section.settings.image_position == 'right' %} brand-story--reverse{% endif %}">
+<section class="color-{{ section.settings.color_scheme }} brand-story{% if section.settings.image_position == 'right' %} brand-story--reverse{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}">
   <div class="brand-story__media">
     <div class="brand-story__frame">
     {%- if section.settings.image != blank -%}
@@ -69,7 +69,8 @@
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every piece begins with ethically sourced materials and is finished by hand by master artisans, so it can be treasured for generations.</p>" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Our story" },
     { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "text", "id": "badge", "label": "Image badge", "default": "Since 1998" }
+    { "type": "text", "id": "badge", "label": "Image badge", "default": "Since 1998" },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "blocks": [
     {

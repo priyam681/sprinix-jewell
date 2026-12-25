@@ -23,7 +23,7 @@
   {%- endif %}
 </style>
 {%- endif -%}
-<section class="faq color-{{ section.settings.color_scheme }}">
+<section class="faq color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}">
   <div class="faq__inner">
     <div class="section-header faq__header">
       {% if section.settings.eyebrow != blank %}<p class="section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
@@ -54,7 +54,8 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently Asked Questions" },
     { "type": "textarea", "id": "subtext", "label": "Supporting text", "default": "Everything you need to know about sizing, shipping and returns. Can't find your answer? We're happy to help." },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Contact us" },
-    { "type": "url", "id": "button_link", "label": "Button link" }
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "blocks": [
     { "type": "question", "name": "Question", "settings": [

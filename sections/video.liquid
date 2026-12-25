@@ -43,7 +43,7 @@
 -%}
 
 <section
-  class="video-section color-{{ section.settings.color_scheme }}"
+  class="video-section color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"
   style="--vs-ratio: {{ section.settings.aspect_ratio | replace: ':', ' / ' }}; --vs-padding-top: {{ section.settings.padding_top }}px; --vs-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
   <div class="video-section__inner">
@@ -424,7 +424,8 @@
       "step": 4,
       "unit": "px",
       "default": 40
-    }
+    },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "presets": [
     {

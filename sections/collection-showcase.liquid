@@ -36,7 +36,7 @@
   {%- endfor -%}
 {%- endunless -%}
 
-<section class="showcase{% if item_count > 4 %} showcase--slider{% endif %} color-{{ section.settings.color_scheme }}">
+<section class="showcase{% if item_count > 4 %} showcase--slider{% endif %} color-{{ section.settings.color_scheme }}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}">
   <header class="section-header">
     {% if section.settings.eyebrow != blank %}<p class="section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
     {% if section.settings.heading != blank %}<h2 class="section-header__heading">{{ section.settings.heading | escape }}</h2>{% endif %}
@@ -117,7 +117,8 @@
     { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
     { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
     { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "EXPLORE" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by Category" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by Category" },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],
   "blocks": [
     {
