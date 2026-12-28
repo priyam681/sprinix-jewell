@@ -1,0 +1,22 @@
+{%- if block.settings.text != blank -%}
+  <p class="section-header__eyebrow rich-text__subheading" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Subheading",
+  "presets": [
+    {
+      "name": "Subheading"
+    }
+  ],
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Our approach"
+    }
+  ]
+}
+{% endschema %}

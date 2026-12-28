@@ -1,0 +1,29 @@
+<div class="brand-story__point" {{ block.shopify_attributes }}>
+  <span class="brand-story__point-title">{{ block.settings.title | escape }}</span>
+  <span class="brand-story__point-text">{{ block.settings.text | escape }}</span>
+</div>
+{% schema %}
+{
+  "name": "Highlight",
+  "presets": [
+    {
+      "name": "Highlight"
+    }
+  ],
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Our materials"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Traceable gold and gemstones"
+    }
+  ]
+}
+{% endschema %}

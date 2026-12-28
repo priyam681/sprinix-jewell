@@ -57,6 +57,10 @@
     },
     "custom_liquid": {
       "empty": "Add custom Liquid in this section's settings."
+    },
+    "wear_guide": {
+      "empty": "Choose a collection with products for this placement.",
+      "view_all": "View all in {{ title }}"
     }
   },
   "blogs": {

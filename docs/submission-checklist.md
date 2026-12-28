@@ -25,3 +25,9 @@
 
 ## Build the ZIP
 `python3 scripts/build-theme-store-zip.py` creates `release/Filigree-1.0.0.zip`.
+
+## Prepared files
+- `docs/publish/theme-documentation.html` and `docs/publish/support.php`: upload both to the website, then set `theme_documentation_url` in `config/settings_schema.json` to the public address and rebuild the ZIP
+- `docs/submission/listing.md`: release notes, tagline, alt text, testing instructions
+- `docs/submission/licenses.md`: asset sources still to confirm
+- `release/screenshots-draft/`: drafts from the development store; retake on the demo store

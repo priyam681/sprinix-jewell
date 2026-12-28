@@ -13,7 +13,7 @@
       "type": "image-slider",
       "blocks": {
         "slide_1": {
-          "type": "slide",
+          "type": "_slide",
           "settings": {
             "image": "shopify://shop_images/jewell-banner.png",
             "eyebrow": "THE ART OF FINE JEWELLERY",
@@ -24,7 +24,7 @@
           }
         },
         "slide_2": {
-          "type": "slide",
+          "type": "_slide",
           "settings": {
             "image": "shopify://shop_images/pexels-photo-7134458.jpg",
             "eyebrow": "NEW COLLECTION",
@@ -204,21 +204,21 @@
       "type": "brand-story",
       "blocks": {
         "p1": {
-          "type": "point",
+          "type": "_point",
           "settings": {
             "title": "Ethically sourced",
             "text": "Traceable gold & gemstones"
           }
         },
         "p2": {
-          "type": "point",
+          "type": "_point",
           "settings": {
             "title": "Hand finished",
             "text": "By master artisans"
           }
         },
         "p3": {
-          "type": "point",
+          "type": "_point",
           "settings": {
             "title": "Lifetime care",
             "text": "Free cleaning & resizing"
@@ -622,5 +622,3 @@
     "newsletter"
   ]
 }
-
-

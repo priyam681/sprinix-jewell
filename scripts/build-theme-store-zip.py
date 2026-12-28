@@ -79,6 +79,8 @@ with tempfile.TemporaryDirectory() as tmp:
     theme = pathlib.Path(tmp)
     for folder in FOLDERS:
         shutil.copytree(ROOT / folder, theme / folder)
+    # Filigree ships with one preset, so the Atelier home page stays out of the ZIP.
+    (theme / 'templates' / 'index.atelier.json').unlink(missing_ok=True)
     types = setting_types(theme)
     for f in list(theme.glob('templates/**/*.json')) + list(theme.glob('sections/*.json')):
         data = load(f)

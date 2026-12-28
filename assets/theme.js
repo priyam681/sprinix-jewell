@@ -190,7 +190,11 @@ document.addEventListener('click', (e) => {
     const dots = [...slider.querySelectorAll('[data-slider-dot]')];
     const previous = slider.querySelector('[data-slider-previous]');
     const next = slider.querySelector('[data-slider-next]');
-    if (slides.length < 2) return;
+    if (slides.length < 2) {
+      slides[0]?.classList.add('is-active');
+      slides[0]?.setAttribute('aria-hidden', 'false');
+      return;
+    }
 
     let current = 0;
     let timer;
@@ -201,6 +205,7 @@ document.addEventListener('click', (e) => {
         const active = slideIndex === current;
         slide.classList.toggle('is-active', active);
         slide.setAttribute('aria-hidden', String(!active));
+        slide.inert = !active;
       });
       dots.forEach((dot, dotIndex) => {
         const active = dotIndex === current;
@@ -233,6 +238,15 @@ document.addEventListener('click', (e) => {
       if (event.key === 'ArrowLeft') show(current - 1);
       if (event.key === 'ArrowRight') show(current + 1);
     });
+
+    // Theme editor: show the slide that holds the selected block.
+    slider.addEventListener('shopify:block:select', (event) => {
+      const index = slides.findIndex((slide) => slide.contains(event.target));
+      if (index < 0) return;
+      stop();
+      show(index);
+    });
+    slider.addEventListener('shopify:block:deselect', start);
 
     slider.dataset.initialized = 'true';
     show(0);

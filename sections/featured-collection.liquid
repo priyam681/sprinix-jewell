@@ -45,6 +45,10 @@
     {% endif %}
   </header>
 
+  <div class="section-blocks">
+    {%- content_for 'blocks' -%}
+  </div>
+
   {% if collection != blank and collection.products.size > 0 %}
     <div class="slider-wrap">
     <ul class="featured-collection__grid">
@@ -100,25 +104,104 @@
   {% endif %}
 </section>
 
+{% stylesheet %}
+  .section-blocks { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 24px; padding-inline: var(--page-padding, 20px); text-align: center; }
+  .section-blocks:empty { display: none; }
+  .section-blocks > :is(.group, .group-image) { align-self: stretch; }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "Featured collection",
   "settings": [
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
-    { "type": "header", "content": "Custom colors" },
-    { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
-    { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
-    { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "CURATED FOR YOU" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Featured Collection" },
-    { "type": "collection", "id": "collection", "label": "Collection" },
-    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
-    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
-    { "type": "checkbox", "id": "show_price", "label": "Show price", "default": true },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "View all" },
-    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Custom colors"
+    },
+    {
+      "type": "color",
+      "id": "custom_bg",
+      "label": "Background color",
+      "info": "Leave empty to use the color scheme."
+    },
+    {
+      "type": "color",
+      "id": "custom_text",
+      "label": "Text color",
+      "info": "Leave empty to use the color scheme."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Subheading",
+      "default": "CURATED FOR YOU"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured Collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show price",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View all"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom CSS class",
+      "info": "Optional. Extra class name(s) for this section."
+    }
   ],
   "presets": [
-    { "name": "Featured collection" }
+    {
+      "name": "Featured collection"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
   ]
 }
 {% endschema %}

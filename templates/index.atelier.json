@@ -1,0 +1,227 @@
+{
+  "sections": {
+    "wear": {
+      "type": "wear-guide",
+      "blocks": {
+        "ear": {
+          "type": "placement",
+          "settings": {
+            "place": "Ear",
+            "collection": "earrings"
+          }
+        },
+        "neck": {
+          "type": "placement",
+          "settings": {
+            "place": "Neck",
+            "collection": "necklace"
+          }
+        },
+        "wrist": {
+          "type": "placement",
+          "settings": {
+            "place": "Wrist",
+            "collection": "bracelet"
+          }
+        },
+        "hand": {
+          "type": "placement",
+          "settings": {
+            "place": "Hand",
+            "collection": "ring"
+          }
+        },
+        "ankle": {
+          "type": "placement",
+          "settings": {
+            "place": "Ankle",
+            "collection": "anklet"
+          }
+        }
+      },
+      "block_order": [
+        "ear",
+        "neck",
+        "wrist",
+        "hand",
+        "ankle"
+      ],
+      "settings": {
+        "heading": "Where will you wear it?"
+      }
+    },
+    "look": {
+      "type": "shop-the-look",
+      "blocks": {
+        "h1": {
+          "type": "hotspot",
+          "settings": {
+            "product": "serene-teardrop-drop-earrings",
+            "x": 37,
+            "y": 66
+          }
+        },
+        "h2": {
+          "type": "hotspot",
+          "settings": {
+            "product": "solitaire-halo-necklace",
+            "x": 82,
+            "y": 64
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2"
+      ],
+      "settings": {
+        "eyebrow": "STYLED FOR YOU",
+        "heading": "Shop the Look",
+        "image": "shopify://shop_images/jewell-banner.png",
+        "text": "A teardrop pairing made for evenings that matter.",
+        "image_focus": 5
+      }
+    },
+    "story": {
+      "type": "brand-story",
+      "blocks": {
+        "p1": {
+          "type": "_point",
+          "settings": {
+            "title": "Ethically sourced",
+            "text": "Traceable gold & gemstones"
+          }
+        },
+        "p2": {
+          "type": "_point",
+          "settings": {
+            "title": "Hand finished",
+            "text": "By master artisans"
+          }
+        },
+        "p3": {
+          "type": "_point",
+          "settings": {
+            "title": "Lifetime care",
+            "text": "Free cleaning & resizing"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
+        "image": "shopify://shop_images/pexels-photo-12194387.jpg",
+        "image_position": "right",
+        "eyebrow": "OUR CRAFT",
+        "heading": "Handcrafted With Devotion",
+        "text": "<p>Every piece begins with ethically sourced materials and is finished by hand by master artisans, so it can be treasured for generations.</p>",
+        "button_label": "Discover Our Story",
+        "button_link": "/pages/about",
+        "badge": "",
+        "custom_class": ""
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "t1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Absolutely stunning craftsmanship. It arrived beautifully packaged.",
+            "author": "Ananya R."
+          }
+        },
+        "t2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The ring is even more beautiful in person. Perfect for our engagement.",
+            "author": "Michael T."
+          }
+        },
+        "t3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Elegant, timeless and wonderful service from start to finish.",
+            "author": "Sofia L."
+          }
+        },
+        "t4": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Beautiful necklace, gets compliments every time I wear it. Fast delivery too.",
+            "author": "Priya S."
+          }
+        },
+        "t5": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Exceptional quality and a finish that feels truly luxurious. Highly recommend.",
+            "author": "James W."
+          }
+        },
+        "t6": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Bought a gift for my wife and she loved it. The packaging was gorgeous.",
+            "author": "Rahul M."
+          }
+        },
+        "t7": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Lovely designs and very responsive support. I will definitely order again.",
+            "author": "Emily C."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
+        "eyebrow": "KIND WORDS",
+        "heading": "Loved by Our Customers",
+        "loop": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "custom_class": ""
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
+        "eyebrow": "STAY IN TOUCH",
+        "heading": "Join Our Circle",
+        "text": "Be first to see new collections and receive private offers.",
+        "button_label": "Subscribe",
+        "custom_class": ""
+      }
+    }
+  },
+  "order": [
+    "wear",
+    "look",
+    "story",
+    "reviews",
+    "newsletter"
+  ]
+}

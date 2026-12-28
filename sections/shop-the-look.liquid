@@ -39,7 +39,7 @@
       {%- for block in section.blocks -%}
         {%- if block.settings.product != blank or request.design_mode -%}
           {%- assign number = number | plus: 1 -%}
-          <button type="button" class="look__dot" style="left: {{ block.settings.x }}%; top: {{ block.settings.y }}%;" data-look-dot="{{ block.id }}" aria-controls="look-{{ block.id }}" aria-pressed="false" aria-label="Show {{ block.settings.product.title | default: 'product' | escape }}">{{ number }}</button>
+          <button type="button" class="look__dot" style="left: {{ block.settings.x }}%; top: {{ block.settings.y }}%;" data-look-dot="{{ block.id }}" aria-controls="look-{{ block.id }}" aria-pressed="false" aria-label="{{ number }}: show {{ block.settings.product.title | default: 'product' | escape }}">{{ number }}</button>
         {%- endif -%}
       {%- endfor -%}
     </div>

@@ -1,0 +1,44 @@
+{%- if block.settings.button_label_1 != blank or block.settings.button_label_2 != blank -%}
+  <div class="rich-text__buttons" {{ block.shopify_attributes }}>
+    {%- if block.settings.button_label_1 != blank -%}
+      <a class="luxury-button rich-text__button" {% if block.settings.button_link_1 != blank %}href="{{ block.settings.button_link_1 }}"{% else %}role="link" aria-disabled="true"{% endif %}>{{ block.settings.button_label_1 | escape }}</a>
+    {%- endif -%}
+    {%- if block.settings.button_label_2 != blank -%}
+      <a class="luxury-button luxury-button--outline rich-text__button" {% if block.settings.button_link_2 != blank %}href="{{ block.settings.button_link_2 }}"{% else %}role="link" aria-disabled="true"{% endif %}>{{ block.settings.button_label_2 | escape }}</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Buttons",
+  "presets": [
+    {
+      "name": "Buttons"
+    }
+  ],
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_label_1",
+      "label": "First button label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link_1",
+      "label": "First button link"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "Second button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Second button link"
+    }
+  ]
+}
+{% endschema %}

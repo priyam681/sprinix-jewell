@@ -20,10 +20,45 @@
   "name": "Text",
   "tag": null,
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share details about your brand or products.</p>" },
-    { "type": "select", "id": "align", "label": "Text alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "left" }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Share details about your brand or products.</p>"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    }
   ],
-  "presets": [{ "name": "Text" }]
+  "presets": [
+    {
+      "name": "Text",
+      "settings": {
+        "heading": "Heading"
+      }
+    }
+  ]
 }
 {% endschema %}
