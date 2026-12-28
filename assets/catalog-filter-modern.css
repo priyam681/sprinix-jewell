@@ -177,7 +177,7 @@
 .filter-drawer__foot { margin: 0; padding: 16px 20px 20px; border-top: 1px solid rgba(36,33,30,.08); box-shadow: none; background: transparent; }
 .filter-drawer__clear { display: inline-grid; place-items: center; height: 48px; padding: 0 20px; border: 1px solid rgba(36,33,30,.2); border-radius: 999px; text-decoration: none; opacity: 1; transition: border-color .25s, background .25s; }
 .filter-drawer__clear:hover { border-color: var(--color-text); background: rgba(36,33,30,.05); color: inherit; }
-.filter-drawer__foot .luxury-button { height: 48px; padding: 0 22px; display: grid; place-items: center; background: var(--color-text); color: var(--color-background); border: 0; letter-spacing: .1em; }
+.filter-drawer__foot .luxury-button { height: 50px; padding: 0 22px; display: grid; place-items: center; background: var(--color-text); color: var(--color-background); border: 0; letter-spacing: .1em; }
 .filter-drawer__foot .luxury-button:hover { transform: translateY(-1px); }
 
 @media (max-width: 989px) {

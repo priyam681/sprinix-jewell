@@ -28,9 +28,9 @@
 .look .look__action .catalog-card__cart:disabled { opacity: .55; }
 
 .look .look__all.catalog-card { display: block; margin-top: 20px; padding: 0; background: transparent; border: 0; box-shadow: none; transform: none; }
-.look__total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 14px; }
+.look__total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 20px; }
 .look__total strong { font-family: var(--font-heading); font-size: var(--fs-xl); font-weight: 500; }
-.look__all-button { width: 100%; }
+.look .look__all-button { width: 100%; min-height: 50px; padding-block: 12px; font-size: 14px; border-radius: 999px; letter-spacing: .12em; }
 
 /* Desktop: full page width (inset comes from .look padding), two equal halves. */
 @media (min-width: 990px) {

@@ -2228,3 +2228,9 @@ body .search-form .search-form__submit { border-radius: 999px; }
 .site-footer__trust-img { flex: none; width: 26px; height: 26px; padding: 12px; box-sizing: content-box; object-fit: contain; border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent); border-radius: 50%; }
 @media (min-width: 768px) { .site-footer--trust .site-footer__trust { grid-template-columns: repeat(var(--ftb-cols, 4), minmax(0, 1fr)); } }
 .catalog__banner img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; margin-top: 24px; }
+
+/* One size for every text button: 50px tall, 14px text. !important beats the per-section rules. */
+body .luxury-button, body .catalog-card:not(.look__item) .catalog-card__cart, body .product__form .shopify-payment-button__button {
+  box-sizing: border-box; min-height: 50px !important; padding-top: 10px !important; padding-bottom: 10px !important; font-size: 14px !important;
+}
+a.luxury-button { display: inline-flex; align-items: center; justify-content: center; }

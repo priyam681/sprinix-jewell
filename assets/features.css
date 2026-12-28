@@ -313,14 +313,14 @@ body .catalog-card__actions .catalog-card__cart-icon, body .catalog-card__action
 .sticky-atc__text { display: grid; flex: 1; min-width: 0; gap: 1px; }
 .sticky-atc__text strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-sm); font-weight: 500; letter-spacing: .02em; }
 .sticky-atc__text span { font-size: var(--fs-sm); font-weight: 600; letter-spacing: .04em; color: var(--color-accent); opacity: 1; }
-.sticky-atc .luxury-button { flex: none; min-width: 190px; height: 52px; padding: 0 30px; border-radius: 999px; font-size: var(--fs-xs); letter-spacing: .14em; box-shadow: 0 6px 16px rgba(36,33,30,.22); }
+.sticky-atc .luxury-button { flex: none; min-width: 190px; height: 50px; padding: 0 30px; border-radius: 999px; font-size: var(--fs-xs); letter-spacing: .14em; box-shadow: 0 6px 16px rgba(36,33,30,.22); }
 .sticky-atc .luxury-button:disabled { box-shadow: none; }
 @media (max-width: 600px) {
   .sticky-atc { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
   .sticky-atc__inner { gap: 10px; }
   .sticky-atc__img { width: 46px; height: 46px; }
   .sticky-atc__text strong { font-size: var(--fs-xs); }
-  .sticky-atc .luxury-button { min-width: 0; height: 46px; padding: 0 22px; }
+  .sticky-atc .luxury-button { min-width: 0; height: 50px; padding: 0 22px; }
 }
 body:has(.sticky-atc.is-visible) .back-to-top { bottom: 104px; }
 
@@ -608,7 +608,7 @@ body:has(.sticky-atc.is-visible) .back-to-top { bottom: 104px; }
 .product__media--thumbs-vertical.product__media--no-thumbs > .product__main-image { grid-column: 1; }
 
 /* Equal height + radius for Add to bag / Buy it now */
-.product__form { --pdp-btn-h: 56px; --pdp-btn-radius: 8px; --shopify-accelerated-checkout-button-block-size: var(--pdp-btn-h); --shopify-accelerated-checkout-button-border-radius: var(--pdp-btn-radius); }
+.product__form { --pdp-btn-h: 50px; --pdp-btn-radius: 8px; --shopify-accelerated-checkout-button-block-size: var(--pdp-btn-h); --shopify-accelerated-checkout-button-border-radius: var(--pdp-btn-radius); }
 .product__form .product__add,
 .product__form .shopify-payment-button,
 .product__form .shopify-payment-button__button,
