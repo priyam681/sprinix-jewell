@@ -14,6 +14,7 @@
     "announcement": {
       "type": "announcement-bar",
       "settings": {
+        "custom_class": "",
         "message": "Complimentary shipping on all orders",
         "background": "#0e3b2e",
         "text_color": "#ffffff"
@@ -22,7 +23,10 @@
     "header": {
       "type": "header",
       "settings": {
+        "custom_class": "",
         "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
         "enable_mega_menu": true,
         "mega_footer_label": "Shop all",
         "mega_dim": true,
