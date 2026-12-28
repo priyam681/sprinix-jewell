@@ -121,13 +121,20 @@
           "settings": {
             "collection": "necklace"
           }
+        },
+        "category_LqwPWz": {
+          "type": "category",
+          "settings": {
+            "collection": "anklet"
+          }
         }
       },
       "block_order": [
         "c1",
         "c2",
         "c3",
-        "c4"
+        "c4",
+        "category_LqwPWz"
       ],
       "settings": {
         "color_scheme": "",
