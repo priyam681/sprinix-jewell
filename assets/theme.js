@@ -103,6 +103,8 @@ document.addEventListener('DOMContentLoaded', () => {
     targets.forEach(([selector, animation, stagger]) => {
       root.querySelectorAll(selector).forEach((el, i) => {
         if (el.hasAttribute('data-reveal')) return;
+        // Content already on screen shows at once, so it is not held back from painting.
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
         el.setAttribute('data-reveal', animation);
         if (stagger) el.style.setProperty('--reveal-delay', `${Math.min(i, 8) * 90}ms`);
         io.observe(el);

@@ -66,10 +66,17 @@
               <a href="{{ link.url }}" class="mega__trigger{% if link.active or link.child_active %} is-active{% endif %}"{% if link.active or link.child_active %} aria-current="page"{% endif %} aria-haspopup="true" aria-expanded="false">{{ link.title | escape }}</a>
               <div class="mega__panel">
                 <div class="mega__cols">
-                  <div class="mega__lists">
+                  <div class="mega__lists{% if section.settings.mega_style == 'photos' %} mega__lists--photos{% endif %}">
                     {%- for child in link.links -%}
                       <div class="mega__col">
-                        <a href="{{ child.url }}" class="mega__heading">{{ child.title | escape }}</a>
+                        {%- if section.settings.mega_style == 'photos' -%}
+                          <a href="{{ child.url }}" class="mega__tile">
+                            {%- render 'menu-photo', link: child, width: 440, class: 'mega__photo' -%}
+                            <span class="mega__heading">{{ child.title | escape }}</span>
+                          </a>
+                        {%- else -%}
+                          <a href="{{ child.url }}" class="mega__heading">{{ child.title | escape }}</a>
+                        {%- endif -%}
                         {%- for grand in child.links -%}<a href="{{ grand.url }}" class="mega__link">{{ grand.title | escape }}</a>{%- endfor -%}
                       </div>
                     {%- endfor -%}
@@ -87,7 +94,7 @@
                   {%- endfor -%}
                 </div>
                 {%- if section.settings.mega_footer_label != blank -%}
-                  <div class="mega__footer"><a href="{{ link.url }}">{{ section.settings.mega_footer_label | escape }} {{ link.title | escape }} &rarr;</a></div>
+                  <div class="mega__footer"><a href="{{ link.url }}">{{ section.settings.mega_footer_label | escape }}{% unless link.type == 'catalog_link' %} {{ link.title | escape }}{% endunless %} &rarr;</a></div>
                 {%- endif -%}
               </div>
             </div>
@@ -167,7 +174,10 @@
           <summary{% if link.active or link.child_active %} class="is-active"{% endif %}>{{ link.title | escape }}</summary>
           <a href="{{ link.url }}" class="mobile-navigation__child">All {{ link.title | escape }}</a>
           {%- for child in link.links -%}
-            <a href="{{ child.url }}" class="mobile-navigation__child mobile-navigation__child--head">{{ child.title | escape }}</a>
+            <a href="{{ child.url }}" class="mobile-navigation__child mobile-navigation__child--head">
+              {%- if section.settings.mega_style == 'photos' -%}{%- render 'menu-photo', link: child, width: 120, class: 'mobile-navigation__photo' -%}{%- endif -%}
+              {{- child.title | escape -}}
+            </a>
             {%- for grand in child.links -%}<a href="{{ grand.url }}" class="mobile-navigation__child mobile-navigation__child--sub">{{ grand.title | escape }}</a>{%- endfor -%}
           {%- endfor -%}
         </details>
@@ -191,6 +201,7 @@
     { "type": "link_list", "id": "customer_account_menu", "label": "Customer account menu", "default": "customer-account-main-menu" },
     { "type": "header", "content": "Mega menu" },
     { "type": "checkbox", "id": "enable_mega_menu", "label": "Mega menu for links with sub-menus", "info": "Uses nested menu items: level 2 = column headings, level 3 = links.", "default": true },
+    { "type": "select", "id": "mega_style", "label": "Mega menu style", "info": "Photos come from the linked collection or product.", "options": [{ "value": "photos", "label": "Photo cards" }, { "value": "columns", "label": "Text columns" }], "default": "photos" },
     { "type": "text", "id": "mega_footer_label", "label": "Panel footer link text", "info": "Shows e.g. \"Shop all Rings →\" at the bottom of each panel. Leave empty to hide.", "default": "Shop all" },
     { "type": "checkbox", "id": "mega_dim", "label": "Dim page behind open panel", "default": true },
     {

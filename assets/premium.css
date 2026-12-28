@@ -1784,3 +1784,20 @@ body .catalog-card__badge:not(.catalog-card__badge--soldout) { background: color
 /* ===== Slider dots: 24px touch target, same visible size ===== */
 .gallery__dots button, .testimonials__dots button { box-sizing: content-box; padding: 8px; border-radius: 999px; background-clip: content-box !important; }
 .gallery__dots, .testimonials__dots { gap: 0; }
+
+/* Readable contrast on light backgrounds */
+body .desktop-navigation a.is-active,
+body .desktop-navigation .mega.is-active > .mega__trigger,
+body .desktop-navigation .mega__trigger.is-active,
+body .mobile-navigation a.is-active,
+body .mobile-navigation summary.is-active,
+body .mobile-navigation a.mobile-navigation__child { color: color-mix(in srgb, var(--color-accent) 55%, #000); }
+body .catalog-card .catalog-card__info p s { opacity: 1; color: #6b6660; }
+body .catalog-card .catalog-card__info p span.is-sale { color: color-mix(in srgb, var(--color-accent) 45%, #000); }
+body .showcase .section-header__eyebrow,
+body .featured-collection__eyebrow { color: color-mix(in srgb, var(--color-accent) 55%, #000); opacity: 1; }
+body .testimonials__dots button.is-active, body .gallery__dots button.is-active { transform: none; }
+body .testimonials__dots, body .gallery__dots { gap: 2px; }
+body .site-header .desktop-navigation > a.is-active.is-active,
+body .site-header .desktop-navigation .mega > a.mega__trigger.is-active { color: color-mix(in srgb, var(--color-accent) 55%, #000) !important; }
+body .catalog-card.catalog-card .catalog-card__info p s { color: #4a4540; }

@@ -1,8 +1,10 @@
 {%- comment -%}
   Product card used on collection grids.
-  Params: product, heading_tag (default h2), show_price (default true)
+  Params: product, heading_tag (default h2), show_price (default true), eager (load the first photo at once)
 {%- endcomment -%}
 {%- assign tag = heading_tag | default: 'h2' -%}
+{%- assign first_loading = 'lazy' -%}{%- assign first_class = 'catalog-card__img' -%}
+{%- if eager -%}{%- assign first_loading = 'eager' -%}{%- assign first_class = 'catalog-card__img is-loaded' -%}{%- endif -%}
 {%- assign card_alt = product.featured_image.alt | default: product.title -%}
 <li class="catalog-card{% unless product.available %} is-soldout{% endunless %}">
   <div class="catalog-card__media">
@@ -11,7 +13,11 @@
         <div class="catalog-card__track" data-card-track>
           {%- for image in product.images limit: 5 -%}
             <a href="{{ product.url }}" class="catalog-card__slide" tabindex="-1" aria-hidden="true">
-              {{ image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy', alt: card_alt, class: 'catalog-card__img' }}
+              {%- if forloop.first -%}
+                {{ image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 50vw', loading: first_loading, alt: card_alt, class: first_class }}
+              {%- else -%}
+                {{ image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy', alt: card_alt, class: 'catalog-card__img' }}
+              {%- endif -%}
             </a>
           {%- endfor -%}
         </div>
@@ -22,7 +28,7 @@
     {%- else -%}
       <a href="{{ product.url }}" tabindex="-1" aria-hidden="true">
         {%- if product.featured_image -%}
-          {{ product.featured_image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy', alt: card_alt, class: 'catalog-card__img catalog-card__img--primary' }}
+          {{ product.featured_image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 50vw', loading: first_loading, alt: card_alt, class: first_class | append: ' catalog-card__img--primary' }}
         {%- endif -%}
       </a>
     {%- endif -%}

@@ -12,6 +12,7 @@
     {%- endif -%}
   </p>
   {%- if block.settings.show_tax_note and block.settings.tax_note != blank -%}<p class="product__tax-note">{{ block.settings.tax_note | escape }}</p>{%- endif -%}
+  {%- if cart.taxes_included -%}<p class="product__tax-note">{{ 'sections.featured_product.tax_included' | t }}</p>{%- endif -%}
   <p class="product__unit-price" data-unit-price {% unless current.unit_price_measurement %}hidden{% endunless %}>
     {%- if current.unit_price_measurement -%}{{ current.unit_price | unit_price_with_measurement: current.unit_price_measurement }}{%- endif -%}
   </p>
@@ -24,7 +25,7 @@
   "settings": [
     { "type": "checkbox", "id": "show_save_badge", "label": "Show “Save %” badge", "default": true },
     { "type": "checkbox", "id": "show_tax_note", "label": "Show price note", "default": true },
-    { "type": "text", "id": "tax_note", "label": "Price note", "default": "Inclusive of all taxes. Making charges included." }
+    { "type": "text", "id": "tax_note", "label": "Price note" }
   ],
   "presets": [{ "name": "Product price" }]
 }

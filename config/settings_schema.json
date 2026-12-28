@@ -125,7 +125,7 @@
         "type": "text",
         "id": "page_padding_desktop_custom",
         "label": "Custom padding - desktop (optional)",
-        "info": "Overrides the slider. Use px or %, e.g. 40px or 5%. A plain number is treated as px."
+        "info": "Overrides the range setting above. Use px or %, e.g. 40px or 5%. A plain number is treated as px."
       },
       {
         "type": "range",
@@ -138,7 +138,7 @@
         "type": "text",
         "id": "page_padding_mobile_custom",
         "label": "Custom padding - mobile (optional)",
-        "info": "Overrides the slider. Use px or %, e.g. 20px or 4%. A plain number is treated as px."
+        "info": "Overrides the range setting above. Use px or %, e.g. 20px or 4%. A plain number is treated as px."
       }
     ]
   },
@@ -829,7 +829,7 @@
           },
           {
             "value": "none",
-            "label": "Colour change only"
+            "label": "Color change only"
           }
         ],
         "default": "lift"
@@ -853,7 +853,7 @@
       {
         "type": "range",
         "id": "card_title_size",
-        "label": "Title size",
+        "label": "Heading size",
         "min": 11,
         "max": 20,
         "step": 1,
@@ -935,13 +935,13 @@
       {
         "type": "color",
         "id": "card_price_color",
-        "label": "Price colour",
-        "info": "Leave empty to use the text colour."
+        "label": "Price color",
+        "info": "Leave empty to use the text color."
       },
       {
         "type": "color",
         "id": "card_sale_price_color",
-        "label": "Sale price colour",
+        "label": "Sale price color",
         "info": "Leave empty to keep the default."
       },
       {
@@ -1014,7 +1014,7 @@
       {
         "type": "select",
         "id": "card_mobile_nav",
-        "label": "Image slider navigation on mobile",
+        "label": "Slideshow navigation on mobile",
         "options": [
           { "value": "dots", "label": "Dots" },
           { "value": "arrows", "label": "Arrows" }
@@ -1084,14 +1084,14 @@
       {
         "type": "color",
         "id": "card_cart_bg",
-        "label": "Button colour",
-        "info": "Leave empty to use the theme button colour."
+        "label": "Button color",
+        "info": "Leave empty to use the theme button color."
       },
       {
         "type": "color",
         "id": "card_cart_text",
-        "label": "Button text colour",
-        "info": "Leave empty to use the theme button text colour."
+        "label": "Button text color",
+        "info": "Leave empty to use the theme button text color."
       },
       {
         "type": "header",
@@ -1137,20 +1137,20 @@
       {
         "type": "color",
         "id": "card_cart_icon_color",
-        "label": "Icon colour",
+        "label": "Icon color",
         "info": "Leave empty for the default."
       },
       {
         "type": "color",
         "id": "card_cart_icon_hover_bg",
         "label": "Hover background",
-        "info": "Leave empty for the theme hover colour."
+        "info": "Leave empty for the theme hover color."
       },
       {
         "type": "color",
         "id": "card_cart_icon_hover_color",
-        "label": "Hover icon colour",
-        "info": "Leave empty for the theme hover colour."
+        "label": "Hover icon color",
+        "info": "Leave empty for the theme hover color."
       },
       {
         "type": "checkbox",

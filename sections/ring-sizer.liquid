@@ -36,57 +36,7 @@
   {%- endif -%}
   {%- if section.settings.text != blank -%}<p class="sizer__intro">{{ section.settings.text | escape }}</p>{%- endif -%}
 
-  <ring-sizer class="sizer__box">
-    <div class="sizer__grid">
-    <div class="sizer__panel">
-      <div class="sizer__head">
-        <span class="sizer__num" aria-hidden="true">1</span>
-        <div>
-          <h3 class="sizer__step">Match your screen</h3>
-          <p class="sizer__help">Hold a bank card upright on the outline and adjust until the edges line up.</p>
-        </div>
-      </div>
-      <div class="sizer__stage"><div class="sizer__card" data-card aria-hidden="true"></div></div>
-      <label class="sizer__label" for="sizer-cal-{{ section.id }}">Outline size</label>
-      <div class="sizer__control">
-        <button class="sizer__btn" type="button" data-nudge="-1" aria-label="Decrease outline size">&minus;</button>
-        <input class="sizer__range" id="sizer-cal-{{ section.id }}" type="range" min="3" max="6.5" step="0.02" value="3.78" data-calibrate>
-        <button class="sizer__btn" type="button" data-nudge="1" aria-label="Increase outline size">+</button>
-      </div>
-    </div>
-    <div class="sizer__panel">
-      <div class="sizer__head">
-        <span class="sizer__num" aria-hidden="true">2</span>
-        <div>
-          <h3 class="sizer__step">Fit your ring</h3>
-          <p class="sizer__help">Place your ring on the circle and adjust until it fills the inside of the band.</p>
-        </div>
-      </div>
-      <div class="sizer__stage"><div class="sizer__circle" data-circle aria-hidden="true"></div></div>
-      <label class="sizer__label" for="sizer-dia-{{ section.id }}">Inside diameter</label>
-      <div class="sizer__control">
-        <button class="sizer__btn" type="button" data-nudge="-1" aria-label="Decrease inside diameter">&minus;</button>
-        <input class="sizer__range" id="sizer-dia-{{ section.id }}" type="range" min="14" max="23" step="0.1" value="16.5" data-diameter>
-        <button class="sizer__btn" type="button" data-nudge="1" aria-label="Increase inside diameter">+</button>
-      </div>
-    </div>
-    </div>
-
-    <div class="sizer__result">
-      <p class="sizer__result-title">Your ring size</p>
-      <dl class="sizer__sizes" aria-live="polite">
-        <div><dt>India</dt><dd data-out="in">&ndash;</dd></div>
-        <div><dt>US</dt><dd data-out="us">&ndash;</dd></div>
-        <div><dt>UK</dt><dd data-out="uk">&ndash;</dd></div>
-        <div><dt>EU</dt><dd data-out="eu">&ndash;</dd></div>
-        <div><dt>Diameter</dt><dd data-out="mm">&ndash;</dd></div>
-      </dl>
-      <p class="sizer__note">Sizes are a guide. For an exact fit, ask a jeweller to measure your finger.</p>
-      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
-        <a class="luxury-button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
-      {%- endif -%}
-    </div>
-  </ring-sizer>
+  {% render 'ring-sizer-tool', uid: section.id, button_label: section.settings.button_label, button_link: section.settings.button_link %}
 </section>
 
 {% schema %}

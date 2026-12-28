@@ -28,6 +28,9 @@
   <header class="catalog__header">
     <nav class="catalog__crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span>{{ collection.title | escape }}</span></nav>
     <h1>{{ collection.title | escape }}</h1>
+    {%- if collection.image -%}
+      <div class="catalog__banner">{{ collection.image | image_url: width: 1600 | image_tag: widths: '400, 800, 1200, 1600', sizes: '100vw', alt: collection.image.alt | default: collection.title }}</div>
+    {%- endif -%}
     {% if collection.description != blank %}
       <div class="catalog__description">{{ collection.description }}</div>
     {% endif %}
@@ -213,7 +216,8 @@
       {%- assign ptype = section.settings.pagination_type -%}
       <ul class="catalog__grid" data-catalog-grid>
         {% for product in collection.products %}
-          {% render 'product-card', product: product, heading_tag: 'h2' %}
+          {%- assign eager = false -%}{%- if forloop.index <= 4 and paginate.current_page == 1 -%}{%- assign eager = true -%}{%- endif -%}
+          {% render 'product-card', product: product, heading_tag: 'h2', eager: eager %}
         {% endfor %}
       </ul>
       {%- if ptype == 'numbered' or paginate.pages <= 1 -%}

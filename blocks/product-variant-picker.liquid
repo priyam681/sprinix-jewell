@@ -5,12 +5,17 @@
     {%- for option in product.options_with_values -%}
       {%- assign oname = option.name | downcase -%}
       {%- assign is_swatch = false -%}
-      {%- if oname contains 'metal' or oname contains 'colo' or oname contains 'plating' or oname contains 'finish' -%}{%- assign is_swatch = true -%}{%- endif -%}
+      {%- if oname contains 'metal' or oname contains 'material' or oname contains 'colo' or oname contains 'plating' or oname contains 'finish' -%}{%- assign is_swatch = true -%}{%- endif -%}
       {%- for value in option.values -%}
         {%- if value.swatch.color or value.swatch.image -%}{%- assign is_swatch = true -%}{%- endif -%}
       {%- endfor -%}
       {%- assign opos = option.position | minus: 1 -%}
-      <fieldset class="options" data-option-index="{{ opos }}">
+      {%- assign is_ring_size = false -%}
+      {%- if oname contains 'size' -%}
+        {%- assign ptype = product.type | downcase -%}
+        {%- if ptype == 'ring' or ptype == 'rings' or oname contains 'ring size' -%}{%- assign is_ring_size = true -%}{%- endif -%}
+      {%- endif -%}
+      <fieldset class="options{% if oname contains 'size' %} options--size{% endif %}" data-option-index="{{ opos }}">
         <legend class="product__label">{{ option.name | escape }}: <span data-option-label>{{ option.selected_value | escape }}</span></legend>
         <div class="options__list">
           {%- for value in option.values -%}
@@ -20,9 +25,26 @@
             </label>
           {%- endfor -%}
         </div>
+        {%- if is_ring_size and block.settings.show_ring_sizer -%}
+          <button type="button" class="product__link-btn sizer-open" data-modal-open="ring-sizer-{{ block.id }}" data-sizer-open>{{ 'products.product.measure_ring_size' | t }}</button>
+          {%- assign needs_sizer = true -%}
+        {%- endif -%}
       </fieldset>
     {%- endfor -%}
   </div>
+  {%- if needs_sizer -%}
+    {{ 'ring-sizer.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'ring-sizer.js' | asset_url }}" defer></script>
+    <div class="modal modal--sizer" id="ring-sizer-{{ block.id }}" data-modal hidden>
+      <div class="modal__overlay" data-modal-close></div>
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-label="{{ 'products.product.measure_ring_size' | t }}" tabindex="-1">
+        <button type="button" class="modal__close" data-modal-close aria-label="Close">&times;</button>
+        <h2>{{ 'products.product.measure_ring_size' | t }}</h2>
+        <div data-sizer-slot></div>
+        <template data-sizer-template>{% render 'ring-sizer-tool', uid: block.id %}</template>
+      </div>
+    </div>
+  {%- endif -%}
   {%- if block.settings.show_size_guide -%}
     <div class="modal" id="size-guide-{{ block.id }}" data-modal hidden>
       <div class="modal__overlay" data-modal-close></div>
@@ -56,6 +78,7 @@
   "name": "Variant picker",
   "tag": null,
   "settings": [
+    { "type": "checkbox", "id": "show_ring_sizer", "label": "Show ring size finder", "info": "Appears next to the size option of products with the type Ring.", "default": true },
     { "type": "checkbox", "id": "show_size_guide", "label": "Ring size guide", "default": true },
     { "type": "page", "id": "size_guide_page", "label": "Extra size guide content (page)" }
   ],

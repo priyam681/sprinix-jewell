@@ -154,6 +154,8 @@
   {{ 'base.css' | asset_url | stylesheet_tag }}
   {{ 'features.css' | asset_url | stylesheet_tag }}
   {{ 'premium.css' | asset_url | stylesheet_tag }}
+  {{ 'mega-menu.css' | asset_url | stylesheet_tag }}
+  {%- if template.name == 'product' -%}{{ 'product-page.css' | asset_url | stylesheet_tag }}{%- endif -%}
   <style>
     {%- assign ta = settings.card_text_align | default: 'center' %}
     .catalog-card .catalog-card__info { text-align: {{ ta }}; }
@@ -201,6 +203,7 @@
   </style>
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
   <script src="{{ 'features.js' | asset_url }}" defer></script>
+  <script src="{{ 'product-page.js' | asset_url }}" defer></script>
 </head>
 
 <body class="color-scheme-body card-nav-{{ settings.card_mobile_nav | default: 'dots' }} has-hover-{{ settings.button_hover_effect }}{% if settings.enable_ajax_cart %} has-ajax-cart{% endif %}" data-quick-view="{{ settings.enable_quick_view }}" data-fly-animation="{{ settings.enable_fly_animation }}" data-cart-drawer-enabled="{{ settings.enable_cart_drawer }}" data-cart-url="{{ routes.cart_url }}" data-cart-add-url="{{ routes.cart_add_url }}.js">

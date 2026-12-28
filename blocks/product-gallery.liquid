@@ -11,7 +11,7 @@
   #pg-{{ block.id }} .gallery-nav { display: none !important; }
   {%- endunless %}
 </style>
-<div class="product__media{% unless s.thumbnail_layout == 'horizontal' %} product__media--thumbs-vertical{% endunless %}{% if product.images.size <= 1 or s.show_thumbnails == false %} product__media--no-thumbs{% endif %}" id="pg-{{ block.id }}" {{ block.shopify_attributes }}>
+<div class="product__media{% if s.gallery_style == 'arch' %} product__media--arch{% elsif s.thumbnail_layout != 'horizontal' %} product__media--thumbs-vertical{% endif %}{% if product.images.size <= 1 or s.show_thumbnails == false %} product__media--no-thumbs{% endif %}" id="pg-{{ block.id }}" {{ block.shopify_attributes }}>
   {%- if product.featured_image -%}
     {%- assign main_alt = product.featured_image.alt | default: product.title -%}
     <div class="product__main-image{% if s.enable_zoom %} has-zoom{% endif %}" {% if s.enable_zoom %}data-zoom{% endif %}>
@@ -67,6 +67,10 @@
   "name": "Product gallery",
   "tag": null,
   "settings": [
+    { "type": "select", "id": "gallery_style", "label": "Gallery style", "info": "Arch uses round thumbnails below the image.", "options": [
+      { "value": "arch", "label": "Arch" },
+      { "value": "classic", "label": "Classic" }
+    ], "default": "arch" },
     { "type": "select", "id": "gallery_ratio", "label": "Image shape", "options": [
       { "value": "square", "label": "Square (1:1)" },
       { "value": "portrait", "label": "Portrait (4:5)" },

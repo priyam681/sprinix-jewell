@@ -1,0 +1,19 @@
+/* Mega menu with photo cards */
+.mega__panel .mega__cols:has(.mega__lists--photos) { justify-content: center; padding-top: 32px; padding-bottom: 24px; gap: 32px; }
+.mega__panel .mega__lists.mega__lists--photos { flex: 1 1 100%; justify-content: center; gap: 24px; }
+.mega__lists--photos .mega__col { flex: 0 1 190px; min-width: 130px; gap: 8px; justify-items: center; text-align: center; }
+.desktop-navigation .mega__tile { display: grid; gap: 12px; width: 100%; }
+.mega__photo { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; overflow: hidden; border-radius: 16px; background: color-mix(in srgb, var(--color-accent) 14%, var(--color-background)); font-family: var(--font-heading); font-size: var(--fs-xl); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, transparent); transition: box-shadow .3s; }
+.mega__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.22,1,.36,1); }
+.mega__tile:hover .mega__photo, .mega__tile:focus-visible .mega__photo { box-shadow: 0 0 0 1px var(--color-accent), 0 18px 30px -18px rgba(20,16,10,.4); }
+.mega__tile:hover .mega__photo img { transform: scale(1.07); }
+.mega__lists--photos .mega__heading { border-bottom: 0; padding-bottom: 0; }
+.mega__panel:has(.mega__lists--photos) .mega__footer { background: transparent; padding-top: 0; padding-bottom: 28px; }
+.mega__panel:has(.mega__lists--photos) .mega__footer a { display: inline-block; padding: 10px 28px; border: 1px solid var(--color-accent); border-radius: 999px; transition: background .3s, color .3s; }
+.mega__panel:has(.mega__lists--photos) .mega__footer a:hover { background: var(--color-text); color: var(--color-background); }
+@media (prefers-reduced-motion: reduce) { .mega__photo img { transition: none; } .mega__tile:hover .mega__photo img { transform: none; } }
+
+/* Mobile drawer thumbnails */
+.mobile-navigation a.mobile-navigation__child--head { display: flex; align-items: center; gap: 14px; opacity: 1; }
+.mobile-navigation__photo { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; overflow: hidden; border-radius: 12px; background: color-mix(in srgb, var(--color-accent) 14%, var(--color-background)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, transparent); }
+.mobile-navigation__photo img { width: 100%; height: 100%; object-fit: cover; }

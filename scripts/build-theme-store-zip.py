@@ -11,6 +11,21 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FOLDERS = ['assets', 'blocks', 'config', 'layout', 'locales', 'sections', 'snippets', 'templates']
 RESOURCES = {'image_picker', 'video', 'product', 'product_list', 'collection', 'collection_list', 'blog', 'page', 'article'}
 BRAND = re.compile(r'sprinix|shopify://', re.I)
+CLAIMS = re.compile(r'free (insured )?shipping|complimentary|lifetime|warranty|certifi|hallmark|\bBIS\b|\d+[- ]days?\b', re.I)
+
+
+def neutral(key, value):
+    if value.lstrip().startswith('<'):
+        return '<p>Describe your policy here.</p>'
+    if key == 'question':
+        return 'What should customers know before they order?'
+    if re.search(r'shipping|\bdays?\b', value, re.I):
+        return 'Shipping information'
+    if re.search(r'warranty|lifetime|care', value, re.I):
+        return 'Product care'
+    return 'Our materials'
+
+
 CONTACT_KEYS = {'email', 'phone', 'address'}
 NEUTRAL = {'eyebrow': 'Our story', 'follow_label': 'Follow us'}
 
@@ -50,6 +65,8 @@ def clean(node, types):
                 settings[key] = NEUTRAL[key]
             else:
                 del settings[key]
+        elif isinstance(value, str) and CLAIMS.search(value):
+            settings[key] = neutral(key, value)
         elif isinstance(value, str) and 'engraving' in value.lower():
             settings[key] = '<p>Contact us and our team will be happy to help with your question.</p>'
         elif key == 'question' and 'engrave' in str(value).lower():

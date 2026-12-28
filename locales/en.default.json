@@ -13,7 +13,8 @@
     "product": {
       "add_to_cart": "Add to bag",
       "sold_out": "Sold out",
-      "quantity": "Quantity"
+      "quantity": "Quantity",
+      "measure_ring_size": "Measure my ring size"
     },
     "recipient": {
       "toggle": "Send this gift card to someone",
@@ -26,7 +27,8 @@
   "cart": {
     "general": {
       "title": "Your shopping bag",
-      "checkout": "Proceed to checkout"
+      "checkout": "Proceed to checkout",
+      "secure_checkout": "Secure checkout"
     }
   },
   "sections": {

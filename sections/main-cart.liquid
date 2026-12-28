@@ -98,6 +98,9 @@
           </ul>
         {%- endif -%}
         <p class="cart__total"><span>{{ section.settings.subtotal_label | escape }}</span><strong>{{ cart.total_price | money }}</strong></p>
+        {%- if cart.taxes_included -%}
+          <p class="cart__note">{{ 'sections.featured_product.tax_included' | t }}</p>
+        {%- endif -%}
         {%- if section.settings.tax_note != blank -%}
           <p class="cart__note">{{ section.settings.tax_note | escape }}</p>
         {%- endif -%}
@@ -105,7 +108,7 @@
           <button type="submit" name="update" class="luxury-button luxury-button--outline">{{ section.settings.update_label | escape }}</button>
         {%- endif -%}
         <button type="submit" name="checkout" class="luxury-button">{%- if section.settings.checkout_label != blank -%}{{ section.settings.checkout_label | escape }}{%- else -%}{{ 'cart.general.checkout' | t }}{%- endif -%}</button>
-        <p class="cart__secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout &middot; Complimentary shipping</p>
+        <p class="cart__secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{{ 'cart.general.secure_checkout' | t }}</p>
         {%- if additional_checkout_buttons and section.settings.show_dynamic_checkout -%}
           <div class="cart__dynamic-checkout">{{ content_for_additional_checkout_buttons }}</div>
         {%- endif -%}

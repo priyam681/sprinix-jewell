@@ -1,0 +1,23 @@
+/* Arch product page. Applies when the gallery style is Arch. */
+.product__media--arch .product__main-image { border-radius: 999px 999px 6px 6px; }
+.product__media.product__media--arch .product__thumbs { justify-content: safe center; gap: 12px; -webkit-mask-image: none; mask-image: none; }
+.product__media.product__media--arch .product__thumbs .product__thumb { width: 68px; height: 68px; border-radius: 50%; }
+.product__media.product__media--arch .product__thumb::after { border-radius: 50%; }
+
+.product:has(.product__media--arch) .product__info { text-align: center; }
+.product:has(.product__media--arch) .product__title { font-weight: 400; }
+.product:has(.product__media--arch) .product__title::after { content: ""; display: block; width: 56px; height: 1px; margin: 18px auto 0; background: var(--color-accent); }
+.product:has(.product__media--arch) .product__price { justify-content: center; }
+.product:has(.product__media--arch) .product__form { margin-inline: auto; }
+.product:has(.product__media--arch) .options { justify-self: center; }
+.product:has(.product__media--arch) .options legend { width: 100%; text-align: center; }
+.product:has(.product__media--arch) .options__list { justify-content: center; }
+.product:has(.product__media--arch) .product__trust { margin-inline: auto; text-align: left; }
+.product:has(.product__media--arch) .product__share { justify-content: center; }
+.product:has(.product__media--arch) :is(.product__specs, .product__accordions) { text-align: left; }
+.product:has(.product__media--arch) .options--size .option:not(.option--swatch) span { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 999px; }
+
+.sizer-open { margin-top: 10px; min-height: 24px; }
+.modal--sizer .modal__dialog { width: min(820px, 100%); text-align: center; }
+.modal--sizer .sizer__box { box-shadow: none; text-align: left; }
+.modal--sizer .sizer__result { text-align: center; }

@@ -34,7 +34,7 @@
         "p3"
       ],
       "settings": {
-        "tax_note": "Tax included. Shipping calculated at checkout.",
+        "tax_note": "Shipping calculated at checkout.",
         "checkout_label": "Check out"
       }
     }

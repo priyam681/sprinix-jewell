@@ -1,0 +1,15 @@
+{%- comment -%}
+  Photo for a menu link, taken from the linked collection, product, or article.
+  Params: link, width, class
+{%- endcomment -%}
+{%- assign photo = link.object.image | default: link.object.featured_image -%}
+{%- if photo == blank and link.type == 'collection_link' -%}
+  {%- assign photo = link.object.products.first.featured_image -%}
+{%- endif -%}
+<span class="{{ class }}">
+  {%- if photo != blank -%}
+    {{ photo | image_url: width: width | image_tag: loading: 'lazy', alt: '' }}
+  {%- else -%}
+    <span aria-hidden="true">{{ link.title | slice: 0 | escape }}</span>
+  {%- endif -%}
+</span>
