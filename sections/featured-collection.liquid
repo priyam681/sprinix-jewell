@@ -80,7 +80,7 @@
         var nav = root.querySelector('.showcase__nav');
         function place() {
           var m = list.querySelector('li');
-          if (!m || !nav) return;
+          if (!m || !nav || !nav.offsetParent) return;
           var w = nav.offsetParent.getBoundingClientRect(), r = m.getBoundingClientRect(), l = list.getBoundingClientRect(), cs = getComputedStyle(list);
           nav.style.top = (r.top - w.top + r.height / 2) + 'px';
           nav.style.left = (l.left - w.left + parseFloat(cs.paddingLeft)) + 'px';

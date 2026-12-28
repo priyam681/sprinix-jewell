@@ -329,6 +329,12 @@ document.addEventListener('click', (e) => {
   const drawerEnabled = () => body.dataset.cartDrawerEnabled === 'true' && document.querySelector('[data-cart-drawer]');
   const getDrawer = () => document.querySelector('[data-cart-drawer]');
 
+  // Remember the control used before the drawer opened, so closing can return focus to it.
+  let drawerReturnFocus;
+  document.addEventListener('focusin', (e) => {
+    if (!e.target.closest('[data-cart-drawer]')) drawerReturnFocus = e.target;
+  });
+
   const openDrawer = () => {
     const drawer = getDrawer();
     if (!drawer) return;
@@ -357,6 +363,7 @@ document.addEventListener('click', (e) => {
     body.classList.remove('cart-drawer-open');
     document.documentElement.classList.remove('cart-drawer-open');
     window.setTimeout(() => { drawer.hidden = true; }, 400);
+    if (drawerReturnFocus?.isConnected) drawerReturnFocus.focus();
   };
 
   const refreshCartPage = async () => {
