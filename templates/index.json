@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "hero": {
       "type": "image-slider",
@@ -48,7 +49,8 @@
         "show_arrows": true,
         "show_dots": true,
         "autoplay": true,
-        "autoplay_speed": 6
+        "autoplay_speed": 6,
+        "custom_class": ""
       }
     },
     "marquee": {
@@ -89,7 +91,8 @@
         "color_scheme": "",
         "custom_bg": "",
         "custom_text": "",
-        "speed": 30
+        "speed": 30,
+        "custom_class": ""
       }
     },
     "categories": {
@@ -118,20 +121,28 @@
           "settings": {
             "collection": "necklace"
           }
+        },
+        "category_LqwPWz": {
+          "type": "category",
+          "settings": {
+            "collection": "anklet"
+          }
         }
       },
       "block_order": [
         "c1",
         "c2",
         "c3",
-        "c4"
+        "c4",
+        "category_LqwPWz"
       ],
       "settings": {
         "color_scheme": "",
         "custom_bg": "",
         "custom_text": "",
         "eyebrow": "EXPLORE",
-        "heading": "Shop by Category"
+        "heading": "Shop by Category",
+        "custom_class": ""
       }
     },
     "featured": {
@@ -146,7 +157,8 @@
         "products_to_show": 4,
         "columns": 4,
         "show_price": true,
-        "button_label": "View all"
+        "button_label": "View all",
+        "custom_class": ""
       }
     },
     "promos": {
@@ -184,7 +196,8 @@
         "color_scheme": "",
         "custom_bg": "",
         "custom_text": "",
-        "overlay": 30
+        "overlay": 30,
+        "custom_class": ""
       }
     },
     "story": {
@@ -228,7 +241,8 @@
         "text": "<p>Every piece begins with ethically sourced materials and is finished by hand by master artisans, so it can be treasured for generations.</p>",
         "button_label": "Discover Our Story",
         "button_link": "/pages/about",
-        "badge": ""
+        "badge": "",
+        "custom_class": ""
       }
     },
     "craft": {
@@ -274,7 +288,8 @@
         "custom_bg": "",
         "custom_text": "",
         "eyebrow": "THE PROCESS",
-        "heading": "From Vision to Heirloom"
+        "heading": "From Vision to Heirloom",
+        "custom_class": ""
       }
     },
     "badges": {
@@ -322,7 +337,8 @@
       "settings": {
         "color_scheme": "",
         "custom_bg": "",
-        "custom_text": ""
+        "custom_text": "",
+        "custom_class": ""
       }
     },
     "reviews": {
@@ -397,7 +413,8 @@
         "show_arrows": true,
         "show_dots": true,
         "autoplay": true,
-        "autoplay_speed": 5
+        "autoplay_speed": 5,
+        "custom_class": ""
       }
     },
     "gallery": {
@@ -449,7 +466,8 @@
         "eyebrow": "@SPRINIX",
         "heading": "Worn & Loved",
         "follow_label": "Follow @sprinix",
-        "follow_link": ""
+        "follow_link": "",
+        "custom_class": ""
       }
     },
     "faq": {
@@ -538,7 +556,8 @@
         "heading": "Frequently Asked Questions",
         "subtext": "Everything you need to know about sizing, shipping and returns. Can't find your answer? We're happy to help.",
         "button_label": "Contact us",
-        "button_link": ""
+        "button_link": "",
+        "custom_class": ""
       }
     },
     "newsletter": {
@@ -550,7 +569,40 @@
         "eyebrow": "STAY IN TOUCH",
         "heading": "Join Our Circle",
         "text": "Be first to see new collections and receive private offers.",
-        "button_label": "Subscribe"
+        "button_label": "Subscribe",
+        "custom_class": ""
+      }
+    },
+    "look": {
+      "type": "shop-the-look",
+      "blocks": {
+        "h1": {
+          "type": "hotspot",
+          "settings": {
+            "product": "serene-teardrop-drop-earrings",
+            "x": 37,
+            "y": 66
+          }
+        },
+        "h2": {
+          "type": "hotspot",
+          "settings": {
+            "product": "solitaire-halo-necklace",
+            "x": 82,
+            "y": 64
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2"
+      ],
+      "settings": {
+        "eyebrow": "STYLED FOR YOU",
+        "heading": "Shop the Look",
+        "image": "shopify://shop_images/jewell-banner.png",
+        "text": "A teardrop pairing made for evenings that matter.",
+        "image_focus": 5
       }
     }
   },
@@ -559,6 +611,7 @@
     "marquee",
     "categories",
     "featured",
+    "look",
     "promos",
     "story",
     "craft",
@@ -569,3 +622,5 @@
     "newsletter"
   ]
 }
+
+

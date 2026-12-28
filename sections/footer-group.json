@@ -17,6 +17,7 @@
         "badge_1": {
           "type": "badge",
           "settings": {
+            "custom_class": "",
             "icon": "truck",
             "title": "Free Shipping",
             "text": "On all prepaid orders"
@@ -25,6 +26,7 @@
         "badge_2": {
           "type": "badge",
           "settings": {
+            "custom_class": "",
             "icon": "shield",
             "title": "Certified Jewellery",
             "text": "Hallmarked & authentic"
@@ -33,6 +35,7 @@
         "badge_3": {
           "type": "badge",
           "settings": {
+            "custom_class": "",
             "icon": "return",
             "title": "Easy Returns",
             "text": "Hassle-free exchange"
@@ -41,6 +44,7 @@
         "badge_4": {
           "type": "badge",
           "settings": {
+            "custom_class": "",
             "icon": "lock",
             "title": "Secure Payment",
             "text": "100% protected checkout"
@@ -54,8 +58,11 @@
         "badge_4"
       ],
       "settings": {
+        "custom_class": "",
         "columns": 4,
-        "color_scheme": ""
+        "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": ""
       }
     },
     "footer": {
@@ -64,6 +71,7 @@
         "brand": {
           "type": "brand",
           "settings": {
+            "custom_class": "",
             "logo": "shopify://shop_images/sprinix-jewell-logo.png",
             "description": "Timeless jewellery, thoughtfully crafted for life's most beautiful moments."
           }
@@ -71,6 +79,7 @@
         "menu": {
           "type": "menu",
           "settings": {
+            "custom_class": "",
             "title": "Explore",
             "menu": ""
           }
@@ -78,6 +87,7 @@
         "contact": {
           "type": "contact",
           "settings": {
+            "custom_class": "",
             "title": "Contact",
             "address": "3rd Floor, M-1/64 Sector-B, Aliganj, Lucknow, India",
             "phone": "+91 8188889168",
@@ -87,6 +97,7 @@
         "follow": {
           "type": "follow",
           "settings": {
+            "custom_class": "",
             "title": "Follow us",
             "text": "New collections & private offers.",
             "show_follow_button": true
@@ -95,11 +106,23 @@
         "payment": {
           "type": "payment",
           "settings": {
+            "custom_class": "",
+            "pay_amex": true,
+            "pay_apple_pay": true,
+            "pay_diners": true,
+            "pay_discover": true,
+            "pay_google_pay": true,
+            "pay_maestro": true,
+            "pay_mastercard": true,
+            "pay_shop_pay": true,
+            "pay_unionpay": true,
+            "pay_visa": true,
             "alignment": "flex-start",
             "icon_width": 48,
             "gap": 8,
             "radius": 5,
-            "style": "default"
+            "style": "default",
+            "hover_color": true
           }
         }
       },
@@ -111,7 +134,10 @@
         "payment"
       ],
       "settings": {
+        "custom_class": "",
         "color_scheme": "",
+        "custom_bg": "",
+        "custom_text": "",
         "show_copyright": true,
         "copyright_text": "All rights reserved.",
         "show_localization": true

@@ -298,6 +298,9 @@ document.addEventListener('click', (e) => {
   };
 
   const findSourceImage = (form) => {
+    // Shop the look rows use their own thumbnail; "Add the look" flies the first one.
+    const look = form.closest('.look__item') || form.closest('shop-the-look');
+    if (look) return look.querySelector('.look__thumb img');
     const card = form.closest('.catalog-card');
     if (card) return card.querySelector('.catalog-card__media img');
     const scope = form.closest('.quick-view__content, .product');
@@ -412,7 +415,8 @@ document.addEventListener('click', (e) => {
     const qtyBtn = event.target.closest('[data-qty-change]');
     if (qtyBtn && drawer?.contains(qtyBtn)) {
       const line = qtyBtn.closest('[data-line]')?.dataset.line || qtyBtn.dataset.line;
-      if (Number(qtyBtn.dataset.qtyChange) <= 0) {
+      // Ask only when this is the last item, i.e. removing it would empty the bag.
+      if (Number(qtyBtn.dataset.qtyChange) <= 0 && drawer.querySelectorAll('.cart-drawer__item').length === 1) {
         const name = qtyBtn.closest('li')?.querySelector('.cart-drawer__name')?.textContent.trim() || 'this item';
         if (!(await confirmRemove(name))) return;
       }
