@@ -1,4 +1,9 @@
 {
+  "customer": {
+    "order": {
+      "discounts": "Discounts"
+    }
+  },
   "general": {
     "accessibility": {
       "skip_to_content": "Skip to content"
@@ -9,6 +14,13 @@
       "add_to_cart": "Add to bag",
       "sold_out": "Sold out",
       "quantity": "Quantity"
+    },
+    "recipient": {
+      "toggle": "Send this gift card to someone",
+      "email": "Recipient email",
+      "name": "Recipient name (optional)",
+      "message": "Message (optional, 200 characters max)",
+      "send_on": "Send on (optional)"
     }
   },
   "cart": {
@@ -43,6 +55,22 @@
     },
     "custom_liquid": {
       "empty": "Add custom Liquid in this section's settings."
+    }
+  },
+  "blogs": {
+    "comments": {
+      "title": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      },
+      "leave": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Comment",
+      "submit": "Post comment",
+      "moderated": "Comments are reviewed before they are published.",
+      "success": "Your comment was posted.",
+      "success_moderated": "Your comment was sent and will appear after review."
     }
   }
 }

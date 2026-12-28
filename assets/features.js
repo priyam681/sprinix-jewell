@@ -1,5 +1,5 @@
-/* Jewellery premium features: wishlist, recently viewed, zoom/lightbox, size guide modal,
-   gift note, sticky add-to-bag, share, back-to-top. */
+/* Jewellery premium features: recently viewed, zoom/lightbox, size guide modal,
+   sticky add-to-bag, share, back-to-top. */
 (() => {
   const body = document.body;
   const store = {
@@ -12,44 +12,10 @@
     catch (e) { return (cents / 100).toFixed(2); }
   };
 
-  /* ---------- Wishlist ---------- */
-  const WL = 'sprinix_wishlist';
-  const syncWishlist = (root = document) => {
-    const list = store.get(WL);
-    root.querySelectorAll('[data-wishlist-toggle]').forEach((btn) => {
-      const on = list.includes(btn.dataset.handle);
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-pressed', String(on));
-    });
-  };
+  const root = () => window.Shopify?.routes?.root || '/';
 
-  const renderWishlistPage = async () => {
-    const grid = document.querySelector('[data-wishlist-grid]');
-    if (!grid) return;
-    const empty = document.querySelector('[data-wishlist-empty]');
-    const list = store.get(WL);
-    empty.hidden = list.length > 0;
-    const items = await Promise.all(list.map((h) => fetch(`/products/${encodeURIComponent(h)}.js`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
-    grid.innerHTML = items.filter(Boolean).map((p) => cardHtml(p)).join('');
-    syncWishlist(grid);
-  };
-
-  const cardHtml = (p) => `<li class="catalog-card"><div class="catalog-card__media"><a href="${esc(p.url)}">${p.featured_image ? `<img src="${esc(p.featured_image)}" alt="${esc(p.title)}" loading="lazy">` : ''}</a>
-    <div class="catalog-card__actions"><button type="button" class="wishlist-btn wishlist-btn--card" data-wishlist-toggle data-handle="${esc(p.handle)}" aria-pressed="false" aria-label="Toggle wishlist"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.6 8 3.4 4.8 6.6 4.8c2 0 3.5 1.1 4.2 2.4h2.4c.7-1.3 2.2-2.4 4.2-2.4 3.2 0 5 3.2 3.9 6.3-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg></button></div></div>
+  const cardHtml = (p) => `<li class="catalog-card"><div class="catalog-card__media"><a href="${esc(p.url)}">${p.featured_image ? `<img src="${esc(p.featured_image)}" alt="${esc(p.title)}" loading="lazy">` : ''}</a></div>
     <a href="${esc(p.url)}" class="catalog-card__info"><h3>${esc(p.title)}</h3><p>${money(p.price)}</p></a></li>`;
-
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-wishlist-toggle]');
-    if (!btn) return;
-    e.preventDefault();
-    e.stopPropagation();
-    let list = store.get(WL);
-    const h = btn.dataset.handle;
-    list = list.includes(h) ? list.filter((x) => x !== h) : [...list, h];
-    store.set(WL, list);
-    syncWishlist();
-    if (btn.closest('[data-wishlist-grid]')) renderWishlistPage();
-  });
 
   /* ---------- Recently viewed ---------- */
   const RV = 'sprinix_recent';
@@ -62,12 +28,11 @@
     store.set(RV, [current, ...list].slice(0, 12));
     list = list.slice(0, max);
     if (!list.length) return;
-    const items = await Promise.all(list.map((h) => fetch(`/products/${encodeURIComponent(h)}.js`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+    const items = await Promise.all(list.map((h) => fetch(`${root()}products/${encodeURIComponent(h)}.js`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
     const good = items.filter(Boolean);
     if (!good.length) return;
     sec.querySelector('[data-recent-grid]').innerHTML = good.map(cardHtml).join('');
     sec.hidden = false;
-    syncWishlist(sec);
   };
 
   /* ---------- Modals (size guide) ---------- */
@@ -115,39 +80,6 @@
 
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLightbox(); closeModals(); } });
 
-  /* ---------- Gift note toggle ---------- */
-  document.addEventListener('change', (e) => {
-    if (e.target.matches('input[name="properties[Gift wrap]"]')) {
-      const note = e.target.closest('form')?.querySelector('[data-gift-note]');
-      if (note) note.hidden = !e.target.checked;
-    }
-  });
-
-  /* ---------- Ask an expert (WhatsApp enquiry) ---------- */
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-enquiry]');
-    if (!a) return;
-    const text = `${a.dataset.message || 'Hi, I would like to know more about'} ${a.dataset.title}\n${location.href}`;
-    a.href = `https://wa.me/${a.dataset.phone}?text=${encodeURIComponent(text)}`;
-  });
-
-  /* ---------- Back in stock alert ---------- */
-  document.addEventListener('variant:change', (e) => {
-    const { variant, root } = e.detail;
-    root.querySelectorAll('[data-stock-alert]').forEach((box) => {
-      box.hidden = variant.available;
-      box.dataset.variant = variant.title || '';
-      box.dataset.variantId = variant.id;
-    });
-  });
-  document.addEventListener('submit', (e) => {
-    const box = e.target.closest('[data-stock-alert]');
-    if (!box) return;
-    const d = box.dataset;
-    const variant = d.variant && d.variant !== 'Default Title' ? ` - ${d.variant}` : '';
-    box.querySelector('[data-stock-alert-body]').value = `Back in stock request\nProduct: ${d.product}${variant}\nVariant ID: ${d.variantId}\nLink: ${d.url}?variant=${d.variantId}`;
-  });
-
   /* ---------- Share ---------- */
   document.addEventListener('click', async (e) => {
     const wa = e.target.closest('[data-whatsapp]');
@@ -184,103 +116,13 @@
   };
 
   document.addEventListener('DOMContentLoaded', () => {
-    syncWishlist(); renderWishlistPage(); initRecent(); initSticky(); initTop();
+    initRecent(); initSticky(); initTop();
   });
+  document.addEventListener('shopify:section:load', initSticky);
 })();
 
-/* ---------- Wishlist count, compare, variant swatches, mega menu ---------- */
+/* ---------- Variant swatches, mega menu ---------- */
 (() => {
-  const store = {
-    get: (k) => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } },
-    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
-  };
-  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const money = (cents) => {
-    try { return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: window.Shopify?.currency?.active || 'USD' }).format(cents / 100); }
-    catch (e) { return (cents / 100).toFixed(2); }
-  };
-
-  /* Wishlist header count */
-  const WL = 'sprinix_wishlist';
-  const updateWishCount = () => {
-    const n = store.get(WL).length;
-    document.querySelectorAll('[data-wishlist-count]').forEach((el) => { el.textContent = n; el.hidden = n < 1; });
-  };
-  document.addEventListener('click', (e) => { if (e.target.closest('[data-wishlist-toggle]')) setTimeout(updateWishCount, 0); });
-  window.addEventListener('storage', updateWishCount);
-
-  /* Compare (max 3) */
-  const CP = 'sprinix_compare';
-  const MAX = 3;
-  const syncCompare = (root = document) => {
-    const list = store.get(CP);
-    root.querySelectorAll('[data-compare-toggle]').forEach((b) => {
-      const on = list.includes(b.dataset.handle);
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    const bar = document.querySelector('[data-compare-bar]');
-    if (bar) {
-      const n = list.length;
-      const countEl = bar.querySelector('[data-compare-count]');
-      const prev = countEl.textContent;
-      const label = `${n} of ${MAX} selected`;
-      countEl.textContent = label;
-      if (prev && prev !== label) { countEl.classList.remove('is-bump'); void countEl.offsetWidth; countEl.classList.add('is-bump'); }
-      bar.querySelector('[data-compare-hint]').textContent = n < 2 ? 'Add one more to compare' : n === MAX ? 'Maximum reached' : 'Ready to compare';
-      bar.querySelectorAll('.compare-bar__dots i').forEach((d, i) => d.classList.toggle('is-on', i < n));
-      bar.querySelector('[data-compare-go]').classList.toggle('is-disabled', n < 2);
-      bar.classList.toggle('is-visible', n > 0);
-      bar.setAttribute('aria-hidden', String(n < 1));
-    }
-  };
-  const compareLimit = () => {
-    const bar = document.querySelector('[data-compare-bar]');
-    if (!bar) return;
-    bar.classList.remove('is-shake'); void bar.offsetWidth; bar.classList.add('is-shake');
-    const hint = bar.querySelector('[data-compare-hint]');
-    hint.textContent = `You can compare up to ${MAX} pieces`;
-  };
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-compare-toggle]');
-    if (btn) {
-      e.preventDefault(); e.stopPropagation();
-      let list = store.get(CP);
-      const h = btn.dataset.handle;
-      if (list.includes(h)) list = list.filter((x) => x !== h);
-      else if (list.length >= MAX) { compareLimit(); return; }
-      else list = [...list, h];
-      store.set(CP, list); syncCompare();
-      if (btn.closest('[data-compare-table]')) renderCompare();
-      return;
-    }
-    const go = e.target.closest('[data-compare-go].is-disabled');
-    if (go) { e.preventDefault(); compareLimit(); const h = document.querySelector('[data-compare-hint]'); if (h) h.textContent = 'Select at least 2 pieces'; return; }
-    if (e.target.closest('[data-compare-clear]')) { store.set(CP, []); syncCompare(); renderCompare(); }
-  });
-
-  const renderCompare = async () => {
-    const wrap = document.querySelector('[data-compare-table]');
-    if (!wrap) return;
-    const empty = document.querySelector('[data-compare-empty]');
-    const list = store.get(CP);
-    empty.hidden = list.length > 0;
-    if (!list.length) { wrap.innerHTML = ''; return; }
-    const items = (await Promise.all(list.map((h) => fetch(`/products/${encodeURIComponent(h)}.js`).then((r) => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
-    const text = (html) => { const d = document.createElement('div'); d.innerHTML = html || ''; const t = d.textContent.trim(); return t.length > 180 ? `${t.slice(0, 180)}…` : t; };
-    const row = (label, fn) => `<tr><th scope="row">${label}</th>${items.map((p) => `<td>${fn(p)}</td>`).join('')}</tr>`;
-    wrap.innerHTML = `<table class="compare-table"><tbody>
-      ${row('', (p) => `${p.featured_image ? `<a href="${esc(p.url)}"><img src="${esc(p.featured_image)}" alt="${esc(p.title)}" loading="lazy"></a>` : ''}<a href="${esc(p.url)}" class="compare-table__title">${esc(p.title)}</a><button type="button" class="product__link-btn" data-compare-toggle data-handle="${esc(p.handle)}">Remove</button>`)}
-      ${row('Price', (p) => money(p.price))}
-      ${row('Collection', (p) => esc(p.type || '—'))}
-      ${row('Brand', (p) => esc(p.vendor || '—'))}
-      ${row('Options', (p) => p.options.filter((o) => o.name !== 'Title').map((o) => `${esc(o.name)}: ${esc((o.values || []).join(', '))}`).join('<br>') || '—')}
-      ${row('Availability', (p) => (p.available ? 'In stock' : 'Sold out'))}
-      ${row('Details', (p) => esc(text(p.description)) || '—')}
-      ${row('', (p) => `<a class="luxury-button" href="${esc(p.url)}">View</a>`)}
-    </tbody></table>`;
-  };
-
   /* Variant swatches */
   const initVariants = () => document.querySelectorAll('[data-product-form]').forEach(initVariantForm);
   const initVariantForm = (form) => {
@@ -345,6 +187,12 @@
       const priceHtml = money(v.price) + (v.compare_at_price > v.price ? `<s>${money(v.compare_at_price)}</s>` : '');
       if (priceEl) priceEl.innerHTML = priceHtml;
       if (stickyPrice) stickyPrice.textContent = money(v.price);
+      const unitEl = root.querySelector('[data-unit-price]');
+      if (unitEl) {
+        const m = v.unit_price_measurement;
+        unitEl.hidden = !m;
+        if (m) unitEl.textContent = `${money(v.unit_price)} / ${m.reference_value === 1 ? '' : m.reference_value}${m.reference_unit}`;
+      }
       if (!firstRun) showVariantImage(v, vals);
       firstRun = false;
       const url = new URL(location.href); url.searchParams.set('variant', v.id);
@@ -382,9 +230,8 @@
     }
   };
 
-  window.SprinixSync = (root = document) => { syncWishlist(root); syncCompare(root); };
-  document.addEventListener('DOMContentLoaded', () => { updateWishCount(); syncCompare(); renderCompare(); initVariants(); initMega(); });
-  document.addEventListener('shopify:section:load', () => { initMega(); syncCompare(); initVariants(); initSticky(); });
+  document.addEventListener('DOMContentLoaded', () => { initVariants(); initMega(); });
+  document.addEventListener('shopify:section:load', () => { initMega(); initVariants(); });
 })();
 
 /* Product card image carousel */

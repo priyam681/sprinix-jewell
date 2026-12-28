@@ -111,7 +111,7 @@
       {% else %}
         <span class="site-logo__lockup">
           <svg class="site-logo__gem" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6h30l10 14-25 32L2 20z"/><path d="M2 20h50M20 6l-6 14 13 32M42 6l-6 14-9 32M36 20 27 52"/><path d="M54 2v10M49 7h10" stroke-linecap="round"/></svg>
-          <span class="site-logo__text"><strong>Sprinix</strong><em>Jewell</em></span>
+          <span class="site-logo__text"><strong>{{ shop.name | escape }}</strong></span>
         </span>
       {% endif %}
     </a>
@@ -122,17 +122,11 @@
       </a>
       {% if shop.customer_accounts_enabled %}
         <div class="header-account">
-          <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header-icon" aria-label="Account">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-          </a>
+          <shopify-account menu="{{ section.settings.customer_account_menu }}">
+            <svg slot="signed-out-avatar" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </shopify-account>
         </div>
       {% endif %}
-      {%- if settings.enable_wishlist -%}
-        <a href="{{ routes.all_products_collection_url }}?view=wishlist" class="header-icon" aria-label="Wishlist">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5C12 20.5 3 15 3 9C3 7.95059 3.33019 6.92778 3.94379 6.07645C4.55739 5.22512 5.4233 4.58844 6.41886 4.25658C7.41442 3.92473 8.48916 3.91453 9.49084 4.22743C10.4925 4.54033 11.3704 5.16047 12 6C12.6296 5.16047 13.5075 4.54033 14.5092 4.22743C15.5108 3.91453 16.5856 3.92473 17.5811 4.25658C18.5767 4.58844 19.4426 5.22512 20.0562 6.07645C20.6698 6.92778 21 7.95059 21 9C21 15 12 20.5 12 20.5Z"/></svg>
-          <span class="header-icon__count" data-wishlist-count hidden>0</span>
-        </a>
-      {%- endif -%}
       <a href="{{ routes.cart_url }}" class="header-icon header-icon--bag" data-cart-icon aria-label="Shopping bag ({{ cart.item_count }})">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="header-icon__count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
@@ -151,7 +145,6 @@
       <form action="{{ routes.search_url }}" method="get" role="search" class="search-overlay__form">
         <svg class="search-overlay__icon" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" name="q" placeholder="Search our jewellery" autocomplete="off" aria-label="Search" data-search-input>
-        <input type="hidden" name="type" value="product">
         <button type="submit" class="search-overlay__submit">Search</button>
       </form>
       <p class="search-overlay__hint" data-search-hint>Try “ring”, “necklace” or “diamond”</p>
@@ -195,6 +188,7 @@
     { "type": "header", "content": "Custom colors" },
     { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
     { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
+    { "type": "link_list", "id": "customer_account_menu", "label": "Customer account menu", "default": "customer-account-main-menu" },
     { "type": "header", "content": "Mega menu" },
     { "type": "checkbox", "id": "enable_mega_menu", "label": "Mega menu for links with sub-menus", "info": "Uses nested menu items: level 2 = column headings, level 3 = links.", "default": true },
     { "type": "text", "id": "mega_footer_label", "label": "Panel footer link text", "info": "Shows e.g. \"Shop all Rings →\" at the bottom of each panel. Leave empty to hide.", "default": "Shop all" },

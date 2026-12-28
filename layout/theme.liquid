@@ -5,18 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>{% if template == 'index' %}{{ shop.name | escape }}{% else %}{{ page_title | escape }} &ndash; {{ shop.name | escape }}{% endif %}</title>
+  {%- if settings.favicon != blank %}
+  <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+  {%- else %}
   <link rel="icon" href="{{ 'favicon.ico' | asset_url }}" sizes="any">
   <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
   <link rel="icon" type="image/png" sizes="512x512" href="{{ 'favicon.png' | asset_url }}">
   <link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
+  {%- endif %}
 
   {% render 'meta-tags' %}
 
   {{ content_for_header }}
 
   <style>
+    {%- liquid
+      assign heading_bold = settings.heading_font | font_modify: 'weight', 'bold'
+      assign heading_italic = settings.heading_font | font_modify: 'style', 'italic'
+      assign heading_bold_italic = heading_bold | font_modify: 'style', 'italic'
+      assign body_bold = settings.body_font | font_modify: 'weight', 'bold'
+      assign body_italic = settings.body_font | font_modify: 'style', 'italic'
+      assign body_bold_italic = body_bold | font_modify: 'style', 'italic'
+    -%}
     {{ settings.heading_font | font_face: font_display: 'swap' }}
+    {{ heading_bold | font_face: font_display: 'swap' }}
+    {{ heading_italic | font_face: font_display: 'swap' }}
+    {{ heading_bold_italic | font_face: font_display: 'swap' }}
     {{ settings.body_font | font_face: font_display: 'swap' }}
+    {{ body_bold | font_face: font_display: 'swap' }}
+    {{ body_italic | font_face: font_display: 'swap' }}
+    {{ body_bold_italic | font_face: font_display: 'swap' }}
 
     :root {
       {%- assign default_scheme = settings.default_color_scheme -%}
@@ -184,7 +203,7 @@
   <script src="{{ 'features.js' | asset_url }}" defer></script>
 </head>
 
-<body class="color-scheme-body card-nav-{{ settings.card_mobile_nav | default: 'dots' }} has-hover-{{ settings.button_hover_effect }}{% if settings.enable_ajax_cart %} has-ajax-cart{% endif %}" data-compare-url="{{ routes.all_products_collection_url }}?view=compare" data-wishlist-url="{{ routes.all_products_collection_url }}?view=wishlist" data-quick-view="{{ settings.enable_quick_view }}" data-fly-animation="{{ settings.enable_fly_animation }}" data-cart-drawer-enabled="{{ settings.enable_cart_drawer }}" data-cart-url="{{ routes.cart_url }}" data-cart-add-url="{{ routes.cart_add_url }}.js">
+<body class="color-scheme-body card-nav-{{ settings.card_mobile_nav | default: 'dots' }} has-hover-{{ settings.button_hover_effect }}{% if settings.enable_ajax_cart %} has-ajax-cart{% endif %}" data-quick-view="{{ settings.enable_quick_view }}" data-fly-animation="{{ settings.enable_fly_animation }}" data-cart-drawer-enabled="{{ settings.enable_cart_drawer }}" data-cart-url="{{ routes.cart_url }}" data-cart-add-url="{{ routes.cart_add_url }}.js">
   <a href="#MainContent" class="skip-link">Skip to content</a>
 
   {% sections 'header-group' %}
@@ -196,17 +215,6 @@
   {% sections 'footer-group' %}
 
   {% if settings.enable_cart_drawer %}{% section 'cart-drawer' %}{% endif %}
-
-  {%- if settings.enable_compare -%}
-    <div class="compare-bar" data-compare-bar aria-hidden="true">
-      <div class="compare-bar__info">
-        <span class="compare-bar__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="compare-bar__text"><strong data-compare-count></strong><small data-compare-hint></small></span>
-      </div>
-      <a class="luxury-button compare-bar__cta" href="{{ routes.all_products_collection_url }}?view=compare" data-compare-go>Compare</a>
-      <button type="button" class="compare-bar__clear" data-compare-clear>Clear</button>
-    </div>
-  {%- endif -%}
 
   {%- if settings.enable_back_to_top -%}
     <button type="button" class="back-to-top" data-back-to-top aria-label="Back to top" hidden>

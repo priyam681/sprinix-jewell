@@ -107,22 +107,11 @@
           "type": "payment",
           "settings": {
             "custom_class": "",
-            "pay_amex": true,
-            "pay_apple_pay": true,
-            "pay_diners": true,
-            "pay_discover": true,
-            "pay_google_pay": true,
-            "pay_maestro": true,
-            "pay_mastercard": true,
-            "pay_shop_pay": true,
-            "pay_unionpay": true,
-            "pay_visa": true,
             "alignment": "flex-start",
             "icon_width": 48,
             "gap": 8,
             "radius": 5,
-            "style": "default",
-            "hover_color": true
+            "style": "default"
           }
         }
       },

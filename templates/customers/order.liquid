@@ -9,12 +9,34 @@
   <div class="customer-orders customer-orders--detail">
     {% for line_item in order.line_items %}
       <div>
-        <span>{{ line_item.title }}</span>
+        <span>
+          {{ line_item.title }}
+          {%- if line_item.line_level_discount_allocations.size > 0 -%}
+            <ul class="cart__discounts" aria-label="{{ 'customer.order.discounts' | t }}">
+              {%- for allocation in line_item.line_level_discount_allocations -%}
+                <li>{{ allocation.discount_application.title | escape }} (-{{ allocation.amount | money }})</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </span>
         <span>Qty {{ line_item.quantity }}</span>
-        <strong>{{ line_item.final_line_price | money }}</strong>
+        <strong>
+          {%- if line_item.original_line_price != line_item.final_line_price -%}
+            <s>{{ line_item.original_line_price | money }}</s>
+          {% endif -%}
+          {{ line_item.final_line_price | money }}
+        </strong>
       </div>
     {% endfor %}
   </div>
+
+  {%- if order.cart_level_discount_applications.size > 0 -%}
+    <ul class="cart__discounts cart__discounts--order" aria-label="{{ 'customer.order.discounts' | t }}">
+      {%- for discount_application in order.cart_level_discount_applications -%}
+        <li>{{ discount_application.title | escape }} (-{{ discount_application.total_allocated_amount | money }})</li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
 
   <p><strong>Total:</strong> {{ order.total_net_amount | money }}</p>
   <a class="customer-account__link" href="{{ routes.account_url }}">Return to account</a>

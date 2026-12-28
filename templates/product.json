@@ -36,17 +36,8 @@
               "type": "product-variant-picker",
               "settings": {}
             },
-            "engraving": {
-              "type": "product-engraving",
-              "disabled": true,
-              "settings": {}
-            },
             "qty": {
               "type": "product-quantity",
-              "settings": {}
-            },
-            "gift": {
-              "type": "product-gift-wrap",
               "settings": {}
             },
             "atc": {
@@ -56,9 +47,7 @@
           },
           "block_order": [
             "variants",
-            "engraving",
             "qty",
-            "gift",
             "atc"
           ]
         },
@@ -66,23 +55,8 @@
           "type": "product-pickup",
           "settings": {}
         },
-        "stock_alert": {
-          "type": "product-stock-alert",
-          "settings": {}
-        },
-        "enquiry": {
-          "type": "product-enquiry",
-          "settings": {
-            "phone": "918188889168",
-            "email": "info@sprinix.com"
-          }
-        },
         "trust": {
           "type": "product-trust-badges",
-          "settings": {}
-        },
-        "breakup": {
-          "type": "product-price-breakup",
           "settings": {}
         },
         "description": {
@@ -116,10 +90,7 @@
         "specs",
         "buy",
         "pickup",
-        "stock_alert",
-        "enquiry",
         "trust",
-        "breakup",
         "description",
         "shipping",
         "care",

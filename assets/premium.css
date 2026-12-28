@@ -126,7 +126,7 @@ a.gallery__item:hover::after { opacity: 1; }
 .mobile-navigation__child--head { margin-top: 8px; font-family: var(--font-heading); opacity: 1; color: var(--color-accent); }
 .mobile-navigation__child--sub { padding-left: 28px !important; opacity: .75; }
 
-/* ===== Sprinix Jewell – emerald & ivory design ===== */
+/* ===== Filigree – emerald & ivory design ===== */
 :root { --sx-green: #0E3B2E; --sx-gold: #B8975A; --sx-ivory: #F8F2E7; }
 
 /* Announcement bar */
@@ -1769,3 +1769,18 @@ html.cart-drawer-open, body.cart-drawer-open { overflow: hidden !important; over
 @media (min-width: 750px) { .featured-collection .featured-collection__grid .catalog-card:hover .catalog-card__info :is(h2, h3) { letter-spacing: .1em; } }
 @media (max-width: 749px) { .featured-collection .featured-collection__grid .catalog-card:hover .catalog-card__info :is(h2, h3) { letter-spacing: .06em; } }
 @media (prefers-reduced-motion: reduce) { .featured-collection .featured-collection__grid .catalog-card:hover { transform: none; } }
+
+/* ===== Readable contrast (WCAG 4.5:1) for small accent and muted text ===== */
+body .section-header__eyebrow:not(.stats *, .newsletter *, .color-scheme-3 *),
+body .testimonials__author,
+body .look .look__price,
+body .catalog-card__info p span.is-sale { color: color-mix(in srgb, var(--color-accent) 60%, var(--color-text)); }
+body .catalog-card__info .catalog-card__eyebrow,
+body .catalog-card__info p s,
+body .product__price s,
+body .catalog__crumbs { color: color-mix(in srgb, var(--color-text) 78%, var(--color-background)); opacity: 1; }
+body .catalog-card__badge:not(.catalog-card__badge--soldout) { background: color-mix(in srgb, var(--color-accent) 60%, #000); color: #fff; }
+
+/* ===== Slider dots: 24px touch target, same visible size ===== */
+.gallery__dots button, .testimonials__dots button { box-sizing: content-box; padding: 8px; border-radius: 999px; background-clip: content-box !important; }
+.gallery__dots, .testimonials__dots { gap: 0; }

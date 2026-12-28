@@ -69,7 +69,7 @@
             {%- if filter.type == 'price_range' and filter.max_value.value != blank %}<input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | divided_by: 100.0 }}">{% endif -%}
           {%- endfor -%}
           <label for="SortBy">Sort by</label>
-          <select id="SortBy" name="sort_by">
+          <select id="SortBy" name="sort_by" aria-label="Sort by">
             {%- for option in collection.sort_options -%}
               <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
             {%- endfor -%}

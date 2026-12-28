@@ -63,7 +63,7 @@
         {%- if cover != blank or yt_thumb != blank -%}
           <div class="video-section__cover" data-video-cover>
             {%- if cover == blank -%}
-              <img src="{{ yt_thumb }}" alt="{{ section.settings.cover_alt | default: video_label | escape }}" loading="{% if eager_cover %}eager{% else %}lazy{% endif %}" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
+              <img src="{{ yt_thumb }}" width="1280" height="720" alt="{{ section.settings.cover_alt | default: video_label | escape }}" loading="{% if eager_cover %}eager{% else %}lazy{% endif %}" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
             {%- elsif eager_cover -%}
               {{
                 cover

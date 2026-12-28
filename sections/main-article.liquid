@@ -31,6 +31,44 @@
     </header>
     {% if article.image %}<div class="article__image">{{ article.image | image_url: width: 1400 | image_tag: widths: '600, 900, 1400', alt: article.title }}</div>{% endif %}
     <div class="rte">{{ article.content }}</div>
+
+    {%- if blog.comments_enabled? -%}
+      <section class="comments" id="comments" aria-labelledby="CommentsHeading-{{ section.id }}">
+        <h2 id="CommentsHeading-{{ section.id }}">{{ 'blogs.comments.title' | t: count: article.comments_count }}</h2>
+
+        {%- paginate article.comments by 10 -%}
+          {%- if article.comments_count > 0 -%}
+            <ul class="comments__list">
+              {%- for comment in article.comments -%}
+                <li class="comments__item" id="{{ comment.id }}">
+                  <div class="rte">{{ comment.content }}</div>
+                  <p class="comments__meta">{{ comment.author | escape }}, {{ comment.created_at | date: format: 'date' }}</p>
+                </li>
+              {%- endfor -%}
+            </ul>
+            {%- if paginate.pages > 1 -%}<nav class="pagination">{{ paginate | default_pagination }}</nav>{%- endif -%}
+          {%- endif -%}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'comments__form' -%}
+          <h3>{{ 'blogs.comments.leave' | t }}</h3>
+          {%- if form.posted_successfully? -%}
+            <p class="comments__success" role="status">
+              {%- if blog.moderated? -%}{{ 'blogs.comments.success_moderated' | t }}{%- else -%}{{ 'blogs.comments.success' | t }}{%- endif -%}
+            </p>
+          {%- endif -%}
+          {{ form.errors | default_errors }}
+          <label for="CommentAuthor-{{ section.id }}">{{ 'blogs.comments.name' | t }}</label>
+          <input type="text" id="CommentAuthor-{{ section.id }}" name="comment[author]" value="{{ form.author | escape }}" autocomplete="name" required>
+          <label for="CommentEmail-{{ section.id }}">{{ 'blogs.comments.email' | t }}</label>
+          <input type="email" id="CommentEmail-{{ section.id }}" name="comment[email]" value="{{ form.email | escape }}" autocomplete="email" required>
+          <label for="CommentBody-{{ section.id }}">{{ 'blogs.comments.message' | t }}</label>
+          <textarea id="CommentBody-{{ section.id }}" name="comment[body]" rows="5" required>{{ form.body | escape }}</textarea>
+          {%- if blog.moderated? -%}<p>{{ 'blogs.comments.moderated' | t }}</p>{%- endif -%}
+          <button type="submit" class="luxury-button">{{ 'blogs.comments.submit' | t }}</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
   </div>
 </article>
 

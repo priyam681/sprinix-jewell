@@ -31,16 +31,18 @@
     </div>
     <div class="gallery__grid">
       {%- for block in section.blocks -%}
-        {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" class="gallery__item" {{ block.shopify_attributes }}>{%- else -%}<div class="gallery__item" {{ block.shopify_attributes }}>{%- endif -%}
+        {%- assign has_link = false -%}
+        {%- if block.settings.link != blank and block.settings.link != '#' -%}{%- assign has_link = true -%}{%- endif -%}
+        {%- if has_link -%}<a href="{{ block.settings.link }}" class="gallery__item" aria-label="{{ block.settings.alt | default: section.settings.heading | escape }} {{ forloop.index }}" {{ block.shopify_attributes }}>{%- else -%}<div class="gallery__item" {{ block.shopify_attributes }}>{%- endif -%}
           {%- if block.settings.image != blank -%}
             {{ block.settings.image | image_url: width: 700 | image_tag: widths: '300, 500, 700', sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy', alt: block.settings.alt }}
           {%- else -%}
             <div class="showcase__placeholder"></div>
           {%- endif -%}
-        {%- if block.settings.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+        {%- if has_link -%}</a>{%- else -%}</div>{%- endif -%}
       {%- endfor -%}
     </div>
-    <div class="gallery__dots" role="tablist" aria-label="Gallery slides" hidden></div>
+    <div class="gallery__dots" role="group" aria-label="Gallery slides" hidden></div>
     {%- if section.settings.follow_link != blank and section.settings.follow_label != blank -%}
       <div class="gallery__cta"><a href="{{ section.settings.follow_link }}" class="gallery__follow" target="_blank" rel="noopener">
         <span>{{ section.settings.follow_label | escape }}</span>
@@ -94,9 +96,9 @@
     { "type": "header", "content": "Custom colors" },
     { "type": "color", "id": "custom_bg", "label": "Background color", "info": "Leave empty to use the color scheme." },
     { "type": "color", "id": "custom_text", "label": "Text color", "info": "Leave empty to use the color scheme." },
-    { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "@SPRINIX" },
+    { "type": "text", "id": "eyebrow", "label": "Subheading", "default": "Gallery" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Worn & Loved" },
-    { "type": "text", "id": "follow_label", "label": "Follow button label", "default": "Follow @sprinix" },
+    { "type": "text", "id": "follow_label", "label": "Follow button label", "default": "Follow us" },
     { "type": "url", "id": "follow_link", "label": "Follow button link", "info": "Leave empty to hide the button." },
     { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this section." }
   ],

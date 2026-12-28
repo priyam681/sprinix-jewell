@@ -1,0 +1,4 @@
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Compare At Price,Status
+filigree-test-ring,Filigree test ring,<p>Test product for checking variants.</p>,Test,Ring,filigree-test,TRUE,Metal,Yellow Gold,shopify,5,deny,manual,1499,1999,active
+filigree-test-ring,,,,,,,Metal,Rose Gold,shopify,5,deny,manual,1599,,
+filigree-test-ring,,,,,,,Metal,Silver,shopify,0,deny,manual,999,,

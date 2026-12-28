@@ -1,6 +1,6 @@
 <section class="customer-account">
   <div class="customer-account__panel">
-    <p class="customer-account__eyebrow">WELCOME TO SPRINIX JEWELL</p>
+    <p class="customer-account__eyebrow">WELCOME TO {{ shop.name | upcase | escape }}</p>
     <h1>Activate account</h1>
     {% form 'activate_customer_password' %}
       {{ form.errors | default_errors }}

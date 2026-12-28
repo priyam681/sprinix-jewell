@@ -1,6 +1,6 @@
 {%- comment -%}
-  Container block: renders the product form. Put variant picker, engraving, quantity,
-  gift wrap and add-to-bag blocks inside it.
+  Container block: renders the product form. Put variant picker, quantity
+  and add-to-bag blocks inside it.
 {%- endcomment -%}
 {%- assign product = closest.product -%}
 {%- assign current = product.selected_or_first_available_variant -%}
@@ -10,6 +10,8 @@
     {%- unless product.has_only_default_variant -%}
       <script type="application/json" data-variants-json>{{ product.variants | json }}</script>
     {%- endunless -%}
+    {{ form.errors | default_errors }}
+    {%- if product.gift_card? -%}{%- render 'gift-card-recipient', uid: block.id -%}{%- endif -%}
     {% content_for 'blocks' %}
     {%- if block.settings.show_dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
     {%- if block.settings.show_installments -%}{{ form | payment_terms }}{%- endif -%}

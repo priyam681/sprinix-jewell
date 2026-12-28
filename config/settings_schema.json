@@ -1,7 +1,7 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Sprinix Jewell",
+    "theme_name": "Filigree",
     "theme_version": "1.0.0",
     "theme_author": "Sprinix",
     "theme_support_email": "info@sprinix.com",
@@ -89,6 +89,8 @@
   {
     "name": "Layout",
     "settings": [
+      { "type": "header", "content": "Favicon" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon image", "info": "Shown in the browser tab. Use a square .png, 180 x 180px or larger." },
       {
         "type": "header",
         "content": "Page width"
@@ -1190,9 +1192,7 @@
   {
     "name": "Store features",
     "settings": [
-      { "type": "checkbox", "id": "enable_wishlist", "label": "Wishlist (hearts on products)", "info": "Hearts appear on product cards. Opens the wishlist at /collections/all?view=wishlist (no page needed).", "default": true },
-      { "type": "checkbox", "id": "enable_back_to_top", "label": "Back-to-top button", "info": "Shows a floating button at the bottom right that scrolls to the top once the visitor scrolls down.", "default": true },
-      { "type": "checkbox", "id": "enable_compare", "label": "Compare products", "info": "Adds a compare button to product cards. Opens at /collections/all?view=compare (no page needed).", "default": true }
+      { "type": "checkbox", "id": "enable_back_to_top", "label": "Back-to-top button", "info": "Shows a floating button at the bottom right that scrolls to the top once the visitor scrolls down.", "default": true }
     ]
   },
   {

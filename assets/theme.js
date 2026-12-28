@@ -1,3 +1,5 @@
+const shopRoot = () => window.Shopify?.routes?.root || '/';
+
 document.addEventListener('DOMContentLoaded', () => {
   const accountToggle = document.querySelector('[data-account-toggle]');
   const accountPopover = document.querySelector('[data-account-popover]');
@@ -422,7 +424,7 @@ document.addEventListener('click', (e) => {
       }
       drawer.classList.add('is-busy');
       try {
-        const res = await fetch('/cart/change.js', {
+        const res = await fetch(`${shopRoot()}cart/change.js`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ line: Number(line), quantity: Number(qtyBtn.dataset.qtyChange) })
@@ -456,7 +458,7 @@ document.addEventListener('click', (e) => {
     button?.classList.add('is-loading');
 
     try {
-      const response = await fetch(body.dataset.cartAddUrl || '/cart/add.js', {
+      const response = await fetch(body.dataset.cartAddUrl || `${shopRoot()}cart/add.js`, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: new FormData(form)
@@ -464,7 +466,7 @@ document.addEventListener('click', (e) => {
       const data = await response.json();
       if (!response.ok || data.status) throw new Error(data.description || data.message || 'Could not add to bag.');
 
-      const cart = await (await fetch('/cart.js', { headers: { Accept: 'application/json' } })).json();
+      const cart = await (await fetch(`${shopRoot()}cart.js`, { headers: { Accept: 'application/json' } })).json();
       const source = findSourceImage(form);
       await flyToCart(source);
       updateCartCount(cart.item_count);
@@ -572,7 +574,7 @@ document.addEventListener('click', (e) => {
         <div class="quick-view__info">
           <h2 class="product__title">${esc(p.title)}</h2>
           <p class="product__price" data-quick-price>${money(v.price)}${v.compare_at_price > v.price ? `<s>${money(v.compare_at_price)}</s>` : ''}</p>
-          <form method="post" action="/cart/add" class="product__form">${options}
+          <form method="post" action="${shopRoot()}cart/add" class="product__form">${options}
             <label for="qv-qty" class="product__label">Quantity</label>
             <div class="qty-stepper" data-qty>
               <button type="button" class="qty-stepper__btn" data-qty-minus aria-label="Decrease quantity"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></button>
@@ -827,3 +829,23 @@ document.addEventListener('click', (e) => {
   document.addEventListener('DOMContentLoaded', init);
   document.addEventListener('shopify:section:load', init);
 })();
+
+/* Gift card recipient fields (delegated, so it also works inside quick view) */
+document.addEventListener('change', (event) => {
+  if (!event.target.matches('[data-recipient-toggle]')) return;
+  const box = event.target.closest('[data-recipient]');
+  const fields = box.querySelector('[data-recipient-fields]');
+  const on = event.target.checked;
+  fields.disabled = !on;
+  fields.hidden = !on;
+  if (on) {
+    const day = (offset) => new Date(Date.now() + offset * 864e5 - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    const date = fields.querySelector('[data-recipient-date]');
+    date.min = day(0);
+    date.max = day(90);
+    fields.querySelector('[data-recipient-offset]').value = new Date().getTimezoneOffset();
+  }
+  // Accelerated checkout buttons do not send recipient details.
+  const dynamic = box.closest('form')?.querySelector('.shopify-payment-button');
+  if (dynamic) dynamic.hidden = on;
+});

@@ -103,18 +103,11 @@
     <div class="site-footer__bottom">
       {%- if section.settings.show_localization -%}{%- render 'localization-selector' -%}{%- endif -%}
       {%- for block in section.blocks -%}
-        {%- if block.type == 'payment' -%}
-        <ul class="pay-icons pay-icons--{{ block.settings.style }}{% if block.settings.hover_color %} pay-icons--hover-color{% endif %}{% if block.settings.custom_class != blank %} {{ block.settings.custom_class | escape }}{% endif %}" style="--pay-w: {{ block.settings.icon_width }}px; --pay-h: {{ block.settings.icon_width | times: 30 | divided_by: 48 }}px; --pay-gap: {{ block.settings.gap }}px; --pay-radius: {{ block.settings.radius }}px; justify-content: {{ block.settings.alignment }};" aria-label="Accepted payment methods" {{ block.shopify_attributes }}>
-          {%- if block.settings.pay_amex -%}<li class="pay-icons__item"><img src="{{ 'pay-amex.svg' | asset_url }}" alt="American Express" title="American Express" width="48" height="30" loading="lazy"></li>{%- endif -%}
-          {%- if block.settings.pay_apple_pay -%}<li class="pay-icons__item"><img src="{{ 'pay-apple-pay.png' | asset_url }}" alt="Apple Pay" title="Apple Pay" width="48" height="30" loading="lazy"></li>{%- endif -%}
-          {%- if block.settings.pay_diners -%}<li class="pay-icons__item"><img src="{{ 'pay-diners.png' | asset_url }}" alt="Diners Club" title="Diners Club" width="48" height="30" loading="lazy"></li>{%- endif -%}
-          {%- if block.settings.pay_discover -%}<li class="pay-icons__item"><img src="{{ 'pay-discover.png' | asset_url }}" alt="Discover" title="Discover" width="48" height="30" loading="lazy"></li>{%- endif -%}
-          {%- if block.settings.pay_google_pay -%}<li class="pay-icons__item"><img src="{{ 'pay-google-pay.png' | asset_url }}" alt="Google Pay" title="Google Pay" width="48" height="30" loading="lazy"></li>{%- endif -%}
-          {%- if block.settings.pay_maestro -%}<li class="pay-icons__item"><img src="{{ 'pay-maestro.png' | asset_url }}" alt="Maestro" title="Maestro" width="48" height="30" loading="lazy"></li>{%- endif -%}
-          {%- if block.settings.pay_mastercard -%}<li class="pay-icons__item"><img src="{{ 'pay-mastercard.png' | asset_url }}" alt="Mastercard" title="Mastercard" width="48" height="30" loading="lazy"></li>{%- endif -%}
-          {%- if block.settings.pay_shop_pay -%}<li class="pay-icons__item"><img src="{{ 'pay-shop-pay.png' | asset_url }}" alt="Shop Pay" title="Shop Pay" width="48" height="30" loading="lazy"></li>{%- endif -%}
-          {%- if block.settings.pay_unionpay -%}<li class="pay-icons__item"><img src="{{ 'pay-unionpay.png' | asset_url }}" alt="UnionPay" title="UnionPay" width="48" height="30" loading="lazy"></li>{%- endif -%}
-          {%- if block.settings.pay_visa -%}<li class="pay-icons__item"><img src="{{ 'pay-visa.png' | asset_url }}" alt="Visa" title="Visa" width="48" height="30" loading="lazy"></li>{%- endif -%}
+        {%- if block.type == 'payment' and shop.enabled_payment_types.size > 0 -%}
+        <ul class="pay-icons pay-icons--{{ block.settings.style }}{% if block.settings.custom_class != blank %} {{ block.settings.custom_class | escape }}{% endif %}" style="--pay-w: {{ block.settings.icon_width }}px; --pay-h: {{ block.settings.icon_width | times: 30 | divided_by: 48 }}px; --pay-gap: {{ block.settings.gap }}px; --pay-radius: {{ block.settings.radius }}px; justify-content: {{ block.settings.alignment }};" aria-label="Accepted payment methods" {{ block.shopify_attributes }}>
+          {%- for type in shop.enabled_payment_types -%}
+            <li class="pay-icons__item">{{ type | payment_type_svg_tag: class: 'pay-icons__svg' }}</li>
+          {%- endfor -%}
         </ul>
         {%- endif -%}
       {%- endfor -%}
@@ -164,7 +157,7 @@
         { "type": "text", "id": "title", "label": "Heading", "default": "Contact" },
         { "type": "textarea", "id": "address", "label": "Address", "default": "3rd Floor, M-1/64 Sector-B\nAliganj, Lucknow, India" },
         { "type": "text", "id": "phone", "label": "Phone", "default": "+91 8188889168" },
-        { "type": "text", "id": "email", "label": "Email", "default": "info@sprinix.com" }
+        { "type": "text", "id": "email", "label": "Email" }
       ]
     },
     {
@@ -180,24 +173,12 @@
       "type": "payment", "name": "Payment icons",
       "settings": [
         { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Optional. Extra class name(s) for this block." },
-        { "type": "header", "content": "Icons to show" },
-        { "type": "checkbox", "id": "pay_amex", "label": "American Express", "default": true },
-        { "type": "checkbox", "id": "pay_apple_pay", "label": "Apple Pay", "default": true },
-        { "type": "checkbox", "id": "pay_diners", "label": "Diners Club", "default": true },
-        { "type": "checkbox", "id": "pay_discover", "label": "Discover", "default": true },
-        { "type": "checkbox", "id": "pay_google_pay", "label": "Google Pay", "default": true },
-        { "type": "checkbox", "id": "pay_maestro", "label": "Maestro", "default": true },
-        { "type": "checkbox", "id": "pay_mastercard", "label": "Mastercard", "default": true },
-        { "type": "checkbox", "id": "pay_shop_pay", "label": "Shop Pay", "default": true },
-        { "type": "checkbox", "id": "pay_unionpay", "label": "UnionPay", "default": true },
-        { "type": "checkbox", "id": "pay_visa", "label": "Visa", "default": true },
         { "type": "header", "content": "Appearance" },
         { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "flex-start", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "flex-end", "label": "Right" }], "default": "flex-start" },
         { "type": "range", "id": "icon_width", "label": "Icon size", "min": 32, "max": 72, "step": 4, "unit": "px", "default": 48 },
         { "type": "range", "id": "gap", "label": "Gap between icons", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 8 },
         { "type": "range", "id": "radius", "label": "Icon corner radius", "min": 0, "max": 16, "step": 1, "unit": "px", "default": 5 },
-        { "type": "select", "id": "style", "label": "Icon style", "options": [{ "value": "default", "label": "Default" }, { "value": "outline", "label": "Outlined" }, { "value": "shadow", "label": "Soft shadow" }, { "value": "grayscale", "label": "Grayscale" }, { "value": "faded", "label": "Faded" }], "default": "default" },
-        { "type": "checkbox", "id": "hover_color", "label": "Color on hover (grayscale / faded)", "default": true }
+        { "type": "select", "id": "style", "label": "Icon style", "options": [{ "value": "default", "label": "Default" }, { "value": "outline", "label": "Outlined" }, { "value": "shadow", "label": "Soft shadow" }], "default": "default" }
       ]
     },
     {

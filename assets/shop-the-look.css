@@ -22,7 +22,7 @@
 .look__info { flex: 1; min-width: 0; }
 .look__title { margin: 0; font-size: var(--fs-sm); }
 .look__title a { color: inherit; text-decoration: none; }
-.look__price { margin: 4px 0 10px; font-size: var(--fs-sm); color: var(--color-accent); }
+.look .look__price { margin: 10px 0; font-size: var(--fs-sm); color: var(--color-accent); }
 /* Per-item button is a small outline pill, so "Add the look" stays the main action. */
 .look .look__action .catalog-card__cart { position: static; width: auto; min-height: 36px; margin: 0; padding: 8px 20px; background: transparent; color: var(--color-text); border: 1px solid currentColor; border-radius: 999px; font-size: var(--fs-xs); opacity: 1; visibility: visible; transform: none; }
 .look .look__action .catalog-card__cart:disabled { opacity: .55; }

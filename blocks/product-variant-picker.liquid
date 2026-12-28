@@ -6,14 +6,17 @@
       {%- assign oname = option.name | downcase -%}
       {%- assign is_swatch = false -%}
       {%- if oname contains 'metal' or oname contains 'colo' or oname contains 'plating' or oname contains 'finish' -%}{%- assign is_swatch = true -%}{%- endif -%}
-      {%- assign opos = forloop.index0 -%}
+      {%- for value in option.values -%}
+        {%- if value.swatch.color or value.swatch.image -%}{%- assign is_swatch = true -%}{%- endif -%}
+      {%- endfor -%}
+      {%- assign opos = option.position | minus: 1 -%}
       <fieldset class="options" data-option-index="{{ opos }}">
         <legend class="product__label">{{ option.name | escape }}: <span data-option-label>{{ option.selected_value | escape }}</span></legend>
         <div class="options__list">
           {%- for value in option.values -%}
             <label class="option{% if is_swatch %} option--swatch swatch--{{ value | handleize }}{% endif %}" title="{{ value | escape }}">
               <input type="radio" name="option-{{ opos }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
-              <span>{% unless is_swatch %}{{ value | escape }}{% else %}<i class="visually-hidden">{{ value | escape }}</i>{% endunless %}</span>
+              <span{% if value.swatch.image %} style="--swatch: url({{ value.swatch.image | image_url: width: 80 }}) center / cover;"{% elsif value.swatch.color %} style="--swatch: rgb({{ value.swatch.color.rgb }});"{% endif %}>{% unless is_swatch %}{{ value | escape }}{% else %}<i class="visually-hidden">{{ value | escape }}</i>{% endunless %}</span>
             </label>
           {%- endfor -%}
         </div>

@@ -1,0 +1,23 @@
+{%- comment -%}
+  Gift card recipient fields. Must be rendered inside a product form.
+  Params: uid (unique ID suffix)
+{%- endcomment -%}
+<div class="recipient" data-recipient>
+  <label class="recipient__toggle" for="Recipient-{{ uid }}">
+    <input type="checkbox" id="Recipient-{{ uid }}" data-recipient-toggle aria-controls="RecipientFields-{{ uid }}">
+    {{ 'products.recipient.toggle' | t }}
+  </label>
+  <fieldset class="recipient__fields" id="RecipientFields-{{ uid }}" data-recipient-fields disabled hidden>
+    <legend class="visually-hidden">{{ 'products.recipient.toggle' | t }}</legend>
+    <label for="RecipientEmail-{{ uid }}">{{ 'products.recipient.email' | t }}</label>
+    <input type="email" id="RecipientEmail-{{ uid }}" name="properties[Recipient email]" autocomplete="email" required>
+    <label for="RecipientName-{{ uid }}">{{ 'products.recipient.name' | t }}</label>
+    <input type="text" id="RecipientName-{{ uid }}" name="properties[Recipient name]" maxlength="255">
+    <label for="RecipientMessage-{{ uid }}">{{ 'products.recipient.message' | t }}</label>
+    <textarea id="RecipientMessage-{{ uid }}" name="properties[Message]" rows="3" maxlength="200"></textarea>
+    <label for="RecipientSendOn-{{ uid }}">{{ 'products.recipient.send_on' | t }}</label>
+    <input type="date" id="RecipientSendOn-{{ uid }}" name="properties[Send on]" data-recipient-date>
+    <input type="hidden" name="properties[__shopify_send_gift_card_to_recipient]" value="true">
+    <input type="hidden" name="properties[__shopify_offset]" value="" data-recipient-offset>
+  </fieldset>
+</div>

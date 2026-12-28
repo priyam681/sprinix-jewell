@@ -1,6 +1,6 @@
 <section class="customer-account">
   <div class="customer-account__panel">
-    <p class="customer-account__eyebrow">JOIN SPRINIX JEWELL</p>
+    <p class="customer-account__eyebrow">JOIN {{ shop.name | upcase | escape }}</p>
     <h1>Create account</h1>
 
     {% form 'create_customer' %}

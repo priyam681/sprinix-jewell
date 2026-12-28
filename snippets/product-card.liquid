@@ -34,8 +34,6 @@
       <span class="catalog-card__badge">-{{ pct }}%</span>
     {%- endif -%}
     <div class="catalog-card__actions">
-      {% render 'wishlist-button', product: product, class: 'wishlist-btn--card' %}
-      {% render 'compare-button', product: product, class: 'compare-btn--card' %}
     </div>
     <div class="catalog-card__actions catalog-card__actions--bottom">
       {%- if settings.enable_quick_view and product.available -%}
@@ -59,7 +57,20 @@
   <a href="{{ product.url }}" class="catalog-card__info">
     {%- if product.type != blank and settings.card_show_type != false -%}<span class="catalog-card__eyebrow">{{ product.type | escape }}</span>{%- endif -%}
     <{{ tag }}>{{ product.title | escape }}</{{ tag }}>
-    {%- if show_price != false and settings.card_show_price != false -%}<p>{%- if product.compare_at_price > product.price and settings.card_show_compare_price != false -%}<s>{{ product.compare_at_price | money }}</s> {% endif -%}<span class="{% if product.compare_at_price > product.price %}is-sale{% endif %}">{{ product.price | money }}</span></p>{%- endif -%}
+    {%- if show_price != false and settings.card_show_price != false -%}
+      <p>
+        {%- if product.price_varies -%}
+          {{ product.price_min | money }} &ndash; {{ product.price_max | money }}
+        {%- else -%}
+          {%- if product.compare_at_price > product.price and settings.card_show_compare_price != false -%}<s>{{ product.compare_at_price | money }}</s> {% endif -%}
+          <span class="{% if product.compare_at_price > product.price %}is-sale{% endif %}">{{ product.price | money }}</span>
+        {%- endif -%}
+      </p>
+      {%- assign card_variant = product.selected_or_first_available_variant -%}
+      {%- if card_variant.unit_price_measurement -%}
+        <p class="catalog-card__unit-price">{{ card_variant.unit_price | unit_price_with_measurement: card_variant.unit_price_measurement }}</p>
+      {%- endif -%}
+    {%- endif -%}
   </a>
   {%- if settings.enable_card_add_to_cart and settings.card_add_to_cart_style == 'below' -%}
     {% render 'card-add-to-cart', product: product, below: true %}
