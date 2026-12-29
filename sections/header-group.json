@@ -22,12 +22,27 @@
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "promo_hmk8A3": {
+          "type": "promo",
+          "settings": {
+            "caption": "",
+            "link": "",
+            "menu_item": ""
+          }
+        }
+      },
+      "block_order": [
+        "promo_hmk8A3"
+      ],
       "settings": {
         "custom_class": "",
         "color_scheme": "",
         "custom_bg": "",
         "custom_text": "",
+        "customer_account_menu": "customer-account-main-menu",
         "enable_mega_menu": true,
+        "mega_style": "photos",
         "mega_footer_label": "Shop all",
         "mega_dim": true,
         "logo": "shopify://shop_images/jewell-logo.png",
