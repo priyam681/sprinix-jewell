@@ -12,6 +12,10 @@
     "default_color_scheme": "scheme-1",
     "button_radius": 8,
     "card_text_align": "left",
+    "social_instagram": "#",
+    "social_facebook": "#",
+    "social_pinterest": "#",
+    "social_youtube": "#",
     "sections": {
       "cart-drawer": {
         "type": "cart-drawer",
