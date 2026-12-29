@@ -16,8 +16,8 @@
           "type": "_slide",
           "settings": {
             "image": "shopify://shop_images/jewell-banner.png",
-            "eyebrow": "THE ART OF FINE JEWELRY",
-            "heading": "Jewelry That Tells Your Story",
+            "eyebrow": "THE ART OF FINE JEWELLERY",
+            "heading": "Jewellery That Tells Your Story",
             "description": "Discover timeless pieces crafted to celebrate your most precious moments.",
             "button_label": "Explore Collection",
             "button_link": ""
@@ -477,7 +477,7 @@
           "type": "question",
           "settings": {
             "question": "How do I find my ring size?",
-            "answer": "<p>Use the size guide on any product page, or visit a local jeweler for a free measurement.</p>"
+            "answer": "<p>Use the size guide on any product page, or visit a local jeweller for a free measurement.</p>"
           }
         },
         "q2": {
@@ -518,7 +518,7 @@
         "q7": {
           "type": "question",
           "settings": {
-            "question": "How do I care for my jewelry?",
+            "question": "How do I care for my jewellery?",
             "answer": "<p>Store each piece separately in a soft pouch, avoid contact with perfume and chemicals, and clean gently with a soft cloth and mild soapy water.</p>"
           }
         },
