@@ -48,7 +48,13 @@
 
       <footer class="cart-drawer__footer">
         <p class="cart-drawer__total"><span>Subtotal</span> <strong>{{ cart.total_price | money }}</strong></p>
-        <p class="cart-drawer__note">Taxes and shipping calculated at checkout.</p>
+        <p class="cart-drawer__note">
+          {%- if cart.taxes_included -%}
+            {{ 'sections.featured_product.tax_included' | t }} {{ 'sections.featured_product.shipping_calculated' | t }}
+          {%- else -%}
+            {{ 'sections.featured_product.taxes_shipping_calculated' | t }}
+          {%- endif -%}
+        </p>
         <div class="cart-drawer__actions">
           <a href="{{ routes.cart_url }}" class="luxury-button cart-drawer__view-cart">View cart</a>
           <form action="{{ routes.cart_url }}" method="post">

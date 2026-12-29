@@ -41,7 +41,8 @@
       "placeholder_title": "Product name",
       "unit_price": "Unit price",
       "tax_included": "Tax included.",
-      "shipping_calculated": "Shipping calculated at checkout."
+      "shipping_calculated": "Shipping calculated at checkout.",
+      "taxes_shipping_calculated": "Taxes and shipping calculated at checkout."
     },
     "blog_posts": {
       "read_more": "Read more",
