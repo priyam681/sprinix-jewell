@@ -202,7 +202,7 @@
         "eyebrow": "STYLED FOR YOU",
         "heading": "Shop the Look",
         "text": "A teardrop pairing made for evenings that matter.",
-        "image": "shopify://shop_images/pexels-photo-13081070_6a864558-5a92-4af1-8e84-a5158f7e47ba.jpg",
+        "image": "shopify://shop_images/pexels-photo-37485307_b985f4d5-368d-4b5f-b13c-9a5e5eeeb60a.jpg",
         "image_focus": 5,
         "color_scheme": "",
         "custom_bg": "",
@@ -216,6 +216,7 @@
         "p1": {
           "type": "banner",
           "settings": {
+            "image": "shopify://shop_images/pexels-photo-13081070_150861ad-cbe0-479b-b820-3694d009dc07.jpg",
             "eyebrow": "NEW SEASON",
             "heading": "The Bridal Edit",
             "button_label": "Shop now",
