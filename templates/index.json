@@ -183,17 +183,26 @@
             "x": 82,
             "y": 64
           }
+        },
+        "hotspot_qJ4tGr": {
+          "type": "hotspot",
+          "settings": {
+            "product": "filigree-test-chain-bracelet",
+            "x": 50,
+            "y": 50
+          }
         }
       },
       "block_order": [
         "h1",
-        "h2"
+        "h2",
+        "hotspot_qJ4tGr"
       ],
       "settings": {
         "eyebrow": "STYLED FOR YOU",
         "heading": "Shop the Look",
         "text": "A teardrop pairing made for evenings that matter.",
-        "image": "shopify://shop_images/pexels-photo-13081070_bf194fa5-4b60-49e8-8d6d-5527f0d99199.jpg",
+        "image": "shopify://shop_images/pexels-photo-13081070_6a864558-5a92-4af1-8e84-a5158f7e47ba.jpg",
         "image_focus": 5,
         "color_scheme": "",
         "custom_bg": "",
