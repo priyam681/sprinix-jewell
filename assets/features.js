@@ -1,5 +1,17 @@
 /* Jewellery premium features: recently viewed, zoom/lightbox, size guide modal,
    sticky add-to-bag, share, back-to-top. */
+/* Prices rebuilt in the browser follow the store's money format, like the Liquid `money` filter. */
+const themeMoney = (cents) => {
+  const format = window.themeMoneyFormat || '{{amount}}';
+  return format.replace(/\{\{\s*(\w+)\s*\}\}/, (all, style) => {
+    const decimals = style.includes('no_decimals') ? 0 : 2;
+    const [whole, fraction] = (cents / 100).toFixed(decimals).split('.');
+    const thousands = style.includes('space') ? ' ' : style.includes('apostrophe') ? "'" : style.includes('with_comma') ? '.' : ',';
+    const point = style.includes('with_comma') ? ',' : '.';
+    return whole.replace(/\B(?=(\d{3})+(?!\d))/g, thousands) + (fraction ? point + fraction : '');
+  }).replace(/<[^>]*>/g, '');
+};
+
 (() => {
   const body = document.body;
   const store = {
@@ -7,15 +19,10 @@
     set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } }
   };
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const money = (cents) => {
-    try { return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: window.Shopify?.currency?.active || 'USD' }).format(cents / 100); }
-    catch (e) { return (cents / 100).toFixed(2); }
-  };
-
   const root = () => window.Shopify?.routes?.root || '/';
 
   const cardHtml = (p) => `<li class="catalog-card"><div class="catalog-card__media"><a href="${esc(p.url)}">${p.featured_image ? `<img src="${esc(p.featured_image)}" alt="${esc(p.title)}" loading="lazy">` : ''}</a></div>
-    <a href="${esc(p.url)}" class="catalog-card__info"><h3>${esc(p.title)}</h3><p>${money(p.price)}</p></a></li>`;
+    <a href="${esc(p.url)}" class="catalog-card__info"><h3>${esc(p.title)}</h3><p>${themeMoney(p.price)}</p></a></li>`;
 
   /* ---------- Recently viewed ---------- */
   const RV = 'sprinix_recent';
@@ -167,6 +174,8 @@
       else if (v.featured_image && v.featured_image.src) setMain(v.featured_image.src, null);
     };
     let firstRun = true;
+    // The block setting decides whether a badge is used; remember it before the price is rebuilt.
+    const saveBadge = priceEl?.dataset.saveLabel || '';
 
     const refresh = () => {
       const vals = selected();
@@ -184,14 +193,15 @@
       idInput.value = v.id;
       if (addBtn) { addBtn.disabled = !v.available; addBtn.textContent = v.available ? label : 'Sold out'; }
       if (stickyBtn) { stickyBtn.disabled = !v.available; stickyBtn.textContent = v.available ? label : 'Sold out'; }
-      const priceHtml = money(v.price) + (v.compare_at_price > v.price ? `<s>${money(v.compare_at_price)}</s>` : '');
+      const priceHtml = themeMoney(v.price) + (v.compare_at_price > v.price ? `<s>${themeMoney(v.compare_at_price)}</s>` : '')
+        + (saveBadge && v.compare_at_price > v.price ? `<span class="product__save">${saveBadge.replace(/[<>&]/g, '')} ${Math.floor((v.compare_at_price - v.price) * 100 / v.compare_at_price)}%</span>` : '');
       if (priceEl) priceEl.innerHTML = priceHtml;
-      if (stickyPrice) stickyPrice.textContent = money(v.price);
+      if (stickyPrice) stickyPrice.textContent = themeMoney(v.price);
       const unitEl = root.querySelector('[data-unit-price]');
       if (unitEl) {
         const m = v.unit_price_measurement;
         unitEl.hidden = !m;
-        if (m) unitEl.textContent = `${money(v.unit_price)} / ${m.reference_value === 1 ? '' : m.reference_value}${m.reference_unit}`;
+        if (m) unitEl.textContent = `${themeMoney(v.unit_price)} / ${m.reference_value === 1 ? '' : m.reference_value}${m.reference_unit}`;
       }
       if (!firstRun) showVariantImage(v, vals);
       firstRun = false;

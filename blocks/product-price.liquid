@@ -1,7 +1,7 @@
 {%- assign product = closest.product -%}
 {%- assign current = product.selected_or_first_available_variant -%}
 <div {{ block.shopify_attributes }}>
-  <p class="product__price" data-product-price>
+  <p class="product__price" data-product-price{% if block.settings.show_save_badge %} data-save-label="Save"{% endif %}>
     {{ current.price | money }}
     {%- if current.compare_at_price > current.price -%}
       <s>{{ current.compare_at_price | money }}</s>

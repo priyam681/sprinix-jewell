@@ -150,7 +150,7 @@
     @media (max-width: 767px) { :root { --page-padding: {{ pad_m }}; } }
   </style>
 
-  <script>document.documentElement.className = 'js';</script>
+  <script>document.documentElement.className = 'js'; window.themeMoneyFormat = {{ shop.money_format | json }};</script>
   {{ 'base.css' | asset_url | stylesheet_tag }}
   {{ 'features.css' | asset_url | stylesheet_tag }}
   {{ 'premium.css' | asset_url | stylesheet_tag }}
