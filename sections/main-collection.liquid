@@ -217,7 +217,8 @@
       <ul class="catalog__grid" data-catalog-grid>
         {% for product in collection.products %}
           {%- assign eager = false -%}{%- if forloop.index <= 4 and paginate.current_page == 1 -%}{%- assign eager = true -%}{%- endif -%}
-          {% render 'product-card', product: product, heading_tag: 'h2', eager: eager %}
+          {%- assign priority = false -%}{%- if forloop.first and paginate.current_page == 1 -%}{%- assign priority = true -%}{%- endif -%}
+          {% render 'product-card', product: product, heading_tag: 'h2', eager: eager, priority: priority %}
         {% endfor %}
       </ul>
       {%- if ptype == 'numbered' or paginate.pages <= 1 -%}

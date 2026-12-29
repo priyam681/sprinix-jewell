@@ -13,7 +13,7 @@
 .product__specs dt { font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
 .product__specs dd { margin: 4px 0 0; font-size: var(--fs-sm); }
 .product__label-row { display: flex; justify-content: space-between; align-items: center; max-width: 320px; }
-.product__link-btn { padding: 0; border: 0; background: none; color: var(--color-accent); font: inherit; font-size: var(--fs-xs); letter-spacing: .06em; text-decoration: underline; text-transform: uppercase; cursor: pointer; }
+.product__link-btn { padding: 0; border: 0; background: none; color: color-mix(in srgb, var(--color-accent) 55%, var(--color-text)); font: inherit; font-size: var(--fs-xs); letter-spacing: .06em; text-decoration: underline; text-transform: uppercase; cursor: pointer; }
 
 .product__check { display: flex; gap: 10px; align-items: center; font-size: var(--fs-sm); cursor: pointer; }
 

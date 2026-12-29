@@ -904,7 +904,7 @@ img {
 
 /* Shared section header */
 .section-header { margin-bottom: 20px; text-align: center; }
-.section-header__eyebrow { margin: 0 0 12px; color: var(--color-accent); font-size: var(--fs-xs); letter-spacing: .18em; text-transform: uppercase; }
+.section-header__eyebrow { margin: 0 0 12px; color: color-mix(in srgb, var(--color-accent) 55%, var(--color-text)); font-size: var(--fs-xs); letter-spacing: .18em; text-transform: uppercase; }
 .section-header__heading { margin: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -1313,8 +1313,8 @@ main { animation: fadeIn .6s ease both; }
 .social-icons a { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; transition: all .3s ease; }
 .social-icons a:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-text); transform: translateY(-3px); }
 
-.site-footer__col h3 { position: relative; margin: 0 0 26px; padding-bottom: 14px; color: var(--color-accent); font-size: var(--fs-md); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-.site-footer__col h3::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; height: 1px; background: var(--color-accent); }
+.site-footer__col h2 { position: relative; margin: 0 0 26px; padding-bottom: 14px; color: var(--color-accent); font-size: var(--fs-md); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.site-footer__col h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; height: 1px; background: var(--color-accent); }
 .site-footer__col ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .site-footer__col li, .site-footer__col p { font-size: var(--fs-sm); line-height: 1.7; margin: 0; }
 .site-footer__col a { position: relative; transition: color .3s ease, opacity .3s ease, padding .3s ease; }

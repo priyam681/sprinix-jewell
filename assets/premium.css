@@ -376,7 +376,7 @@ body .search-overlay .search-overlay__submit {
 /* Scroll-reveal (progressive enhancement; ignored where unsupported) */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .section-header, .trust-badges__item, .showcase__card, .promo-banners__tile, .craft__step, .gallery__item, .faq__item, .featured-collection__header {
+    .trust-badges__item, .showcase__card, .promo-banners__tile, .craft__step, .gallery__item, .faq__item {
       animation: home-reveal both cubic-bezier(.22,1,.36,1); animation-timeline: view(); animation-range: entry 0% entry 35%;
     }
   }
@@ -1317,7 +1317,7 @@ body .image-slider__content > p.image-slider__eyebrow::before { margin-right: 10
   /* Footer: compact two-column link lists instead of one long stack */
   .site-footer__top { gap: 32px 20px; padding: 40px 0 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer__brand, .site-footer__col--news, .site-footer__col:has(.footer-news), .site-footer__col:has(.social-icons) { grid-column: 1 / -1; }
-  .site-footer__col h3 { margin-bottom: 18px; }
+  .site-footer__col h2 { margin-bottom: 18px; }
   .site-footer__col ul { gap: 10px; }
   .site-footer__trust { padding: 28px 0; gap: 22px 14px; }
   .site-footer__bottom { padding-top: 18px; }
