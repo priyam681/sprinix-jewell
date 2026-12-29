@@ -148,19 +148,6 @@
     </form>
   {%- endif -%}
 </section>
-<script>
-  document.querySelectorAll('[data-cart-page-section="{{ section.id }}"] .cart__step').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var i = b.parentNode.querySelector('.cart__qty');
-      i.value = Math.max(0, (parseInt(i.value, 10) || 0) + parseInt(b.dataset.step, 10));
-      i.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-  });
-  document.querySelectorAll('[data-cart-page-section="{{ section.id }}"] .cart__qty').forEach(function (i) {
-    i.addEventListener('change', function () { i.form.submit(); });
-  });
-</script>
-
 {% schema %}
 {
   "name": "Cart",

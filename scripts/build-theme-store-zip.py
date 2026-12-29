@@ -26,6 +26,10 @@ def neutral(key, value):
     return 'Our materials'
 
 
+# Text that already tells the merchant what to write is left as it is.
+INSTRUCTION = re.compile(r'^(<p>)?(Describe|Add|Announce|List|Share)\b|\binformation$')
+
+
 CONTACT_KEYS = {'email', 'phone', 'address'}
 NEUTRAL = {'eyebrow': 'Our story', 'follow_label': 'Follow us'}
 
@@ -65,7 +69,7 @@ def clean(node, types):
                 settings[key] = NEUTRAL[key]
             else:
                 del settings[key]
-        elif isinstance(value, str) and CLAIMS.search(value):
+        elif isinstance(value, str) and CLAIMS.search(value) and not INSTRUCTION.search(value):
             settings[key] = neutral(key, value)
         elif isinstance(value, str) and 'engraving' in value.lower():
             settings[key] = '<p>Contact us and our team will be happy to help with your question.</p>'
@@ -90,7 +94,7 @@ with tempfile.TemporaryDirectory() as tmp:
     data_file = theme / 'config' / 'settings_data.json'
     data = load(data_file)
     for key, value in list(data['current'].items()):
-        if isinstance(value, str) and (BRAND.search(value) or value.startswith('http')):
+        if isinstance(value, str) and (BRAND.search(value) or value.startswith('http') or value == '#'):
             del data['current'][key]
     name = load(theme / 'config' / 'settings_schema.json')[0]['theme_name']
     data['presets'] = {name: data['current']}

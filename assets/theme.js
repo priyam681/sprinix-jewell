@@ -872,3 +872,15 @@ document.addEventListener('change', (event) => {
   const dynamic = box.closest('form')?.querySelector('.shopify-payment-button');
   if (dynamic) dynamic.hidden = on;
 });
+
+/* Cart page quantity (delegated, so it still works after the section is refreshed) */
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-cart-page-section] .cart__step');
+  if (!button) return;
+  const input = button.parentNode.querySelector('.cart__qty');
+  input.value = Math.max(0, (parseInt(input.value, 10) || 0) + parseInt(button.dataset.step, 10));
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+});
+document.addEventListener('change', (event) => {
+  if (event.target.matches('[data-cart-page-section] .cart__qty')) event.target.form.submit();
+});
