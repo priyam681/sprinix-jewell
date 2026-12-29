@@ -1,3 +1,61 @@
+/* Theme blocks: shared by every section that accepts them. Kept at the top so later rules can override. */
+.group { display: flex; flex-direction: column; gap: var(--group-gap, 20px); min-width: 0; }
+.group--column.group--align-start { align-items: flex-start; }
+.group--column.group--align-center { align-items: center; text-align: center; }
+.group--column.group--align-end { align-items: flex-end; text-align: right; }
+.group--column.group--justify-center { justify-content: center; }
+.group--column.group--justify-end { justify-content: flex-end; }
+.group > * { min-width: 0; }
+@media (min-width: 750px) {
+  .group--row { display: grid; grid-template-columns: repeat(var(--group-cols, 2), minmax(0, 1fr)); }
+  .group--row.group--align-start { align-items: start; }
+  .group--row.group--align-center { align-items: center; }
+  .group--row.group--align-end { align-items: end; }
+  .group--row.group--align-stretch { align-items: stretch; }
+  .group--row.group--justify-center { justify-items: center; }
+  .group--row.group--justify-end { justify-items: end; }
+}
+.rich-text__subheading {
+  margin: 0 0 12px;
+}
+.rich-text__heading {
+  margin: 0;
+}
+.rich-text__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.rich-text__inner--center .rich-text__buttons {
+  justify-content: center;
+}
+.rich-text__inner--right .rich-text__buttons {
+  justify-content: flex-end;
+}
+.rich-text__button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 749px) {
+  .rich-text__buttons {
+    flex-direction: column;
+    align-self: stretch;
+  }
+}
+.rich-text__inner .group-text__body {
+  margin-top: 20px;
+  line-height: 1.9;
+  opacity: 0.9;
+}
+.rich-text__inner > :not(p, h2, .group-text, .group-button, .rich-text__text, .rich-text__buttons) {
+  align-self: stretch;
+}
+.rich-text__inner > * + :is(.group, .group-image, .group-button) {
+  margin-top: 20px;
+}
+.section-blocks > :is(.group, .group-image) { align-self: stretch; }
+
 /* ---- Responsive type scale (mobile -> tablet -> desktop) ---- */
 :root {
   --fs-xs: 12px; --fs-sm: 13px; --fs-md: 15px; --fs-lg: 17px; --fs-xl: 20px; --fs-xxl: 26px;
