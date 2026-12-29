@@ -171,7 +171,7 @@
         "h1": {
           "type": "hotspot",
           "settings": {
-            "product": "serene-teardrop-drop-earrings",
+            "product": "filigree-test-huggie-earring-set",
             "x": 37,
             "y": 66
           }
@@ -179,7 +179,7 @@
         "h2": {
           "type": "hotspot",
           "settings": {
-            "product": "solitaire-halo-necklace",
+            "product": "filigree-test-chandbali-earring-set",
             "x": 82,
             "y": 64
           }
@@ -193,6 +193,7 @@
         "eyebrow": "STYLED FOR YOU",
         "heading": "Shop the Look",
         "text": "A teardrop pairing made for evenings that matter.",
+        "image": "shopify://shop_images/pexels-photo-13081070_bf194fa5-4b60-49e8-8d6d-5527f0d99199.jpg",
         "image_focus": 5,
         "color_scheme": "",
         "custom_bg": "",
