@@ -43,7 +43,7 @@
       {%- else -%}
         <input type="hidden" name="id" value="{{ current.id }}">
       {%- endif -%}
-      {%- if product.gift_card? -%}{%- render 'gift-card-recipient', uid: 'quick-view' -%}{%- endif -%}
+      {%- if product.gift_card? -%}{%- render 'gift-card-recipient', uid: 'quick-view', form: form -%}{%- endif -%}
       <label for="qv-qty" class="product__label">{{ 'products.product.quantity' | t }}</label>
       <div class="qty-stepper" data-qty>
         <button type="button" class="qty-stepper__btn" data-qty-minus aria-label="Decrease quantity"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></button>

@@ -15,7 +15,7 @@
       "type": "announcement-bar",
       "settings": {
         "custom_class": "",
-        "message": "Complimentary shipping on all orders",
+        "message": "Announce your shipping offer",
         "background": "#0e3b2e",
         "text_color": "#ffffff"
       }

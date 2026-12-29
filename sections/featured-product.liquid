@@ -197,7 +197,7 @@
               <div class="featured-product__block featured-product__buy" {{ block.shopify_attributes }}>
                 {%- form 'product', product, id: form_id, class: 'featured-product__form' -%}
                   <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
-                  {%- if product.gift_card? -%}{%- render 'gift-card-recipient', uid: section.id -%}{%- endif -%}
+                  {%- if product.gift_card? -%}{%- render 'gift-card-recipient', uid: section.id, form: form -%}{%- endif -%}
                   {%- if block.settings.show_quantity -%}
                     <div class="featured-product__quantity">
                       <label for="FeaturedQuantity-{{ section.id }}" class="featured-product__label">{{ 'products.product.quantity' | t }}</label>

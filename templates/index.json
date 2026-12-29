@@ -16,8 +16,8 @@
           "type": "_slide",
           "settings": {
             "image": "shopify://shop_images/jewell-banner.png",
-            "eyebrow": "THE ART OF FINE JEWELLERY",
-            "heading": "Jewellery That Tells Your Story",
+            "eyebrow": "THE ART OF FINE JEWELRY",
+            "heading": "Jewelry That Tells Your Story",
             "description": "Discover timeless pieces crafted to celebrate your most precious moments.",
             "button_label": "Explore Collection",
             "button_link": ""
@@ -59,25 +59,25 @@
         "m1": {
           "type": "item",
           "settings": {
-            "text": "Handcrafted Jewellery"
+            "text": "Add a store highlight"
           }
         },
         "m2": {
           "type": "item",
           "settings": {
-            "text": "Certified Diamonds"
+            "text": "Add a store highlight"
           }
         },
         "m3": {
           "type": "item",
           "settings": {
-            "text": "Free Insured Shipping"
+            "text": "Add your shipping offer"
           }
         },
         "m4": {
           "type": "item",
           "settings": {
-            "text": "Lifetime Warranty"
+            "text": "Warranty information"
           }
         }
       },
@@ -206,22 +206,22 @@
         "p1": {
           "type": "_point",
           "settings": {
-            "title": "Ethically sourced",
-            "text": "Traceable gold & gemstones"
+            "title": "Our materials",
+            "text": "Describe your materials"
           }
         },
         "p2": {
           "type": "_point",
           "settings": {
-            "title": "Hand finished",
-            "text": "By master artisans"
+            "title": "Our process",
+            "text": "Describe how your products are finished"
           }
         },
         "p3": {
           "type": "_point",
           "settings": {
-            "title": "Lifetime care",
-            "text": "Free cleaning & resizing"
+            "title": "Care service",
+            "text": "Describe your care service"
           }
         }
       },
@@ -237,8 +237,8 @@
         "image": "shopify://shop_images/pexels-photo-12194387.jpg",
         "image_position": "right",
         "eyebrow": "OUR CRAFT",
-        "heading": "Handcrafted With Devotion",
-        "text": "<p>Every piece begins with ethically sourced materials and is finished by hand by master artisans, so it can be treasured for generations.</p>",
+        "heading": "How we make our pieces",
+        "text": "<p>Share how your products are made and what makes your brand different.</p>",
         "button_label": "Discover Our Story",
         "button_link": "/pages/about",
         "badge": "",
@@ -252,28 +252,28 @@
           "type": "step",
           "settings": {
             "title": "Design",
-            "text": "Every piece begins as a hand-drawn sketch by our designers."
+            "text": "Describe your design step."
           }
         },
         "s2": {
           "type": "step",
           "settings": {
             "title": "Source",
-            "text": "Ethically sourced gems and recycled precious metals."
+            "text": "Describe where your materials come from."
           }
         },
         "s3": {
           "type": "step",
           "settings": {
             "title": "Craft",
-            "text": "Master artisans set and finish each piece by hand."
+            "text": "Describe how your pieces are made."
           }
         },
         "s4": {
           "type": "step",
           "settings": {
-            "title": "Certify",
-            "text": "Quality-checked and delivered with authenticity papers."
+            "title": "Check",
+            "text": "Describe your quality checks."
           }
         }
       },
@@ -299,32 +299,32 @@
           "type": "badge",
           "settings": {
             "icon": "package",
-            "title": "Free Shipping",
-            "text": "Insured delivery on every order"
+            "title": "Shipping information",
+            "text": "Describe your shipping offer"
           }
         },
         "b2": {
           "type": "badge",
           "settings": {
             "icon": "infinity",
-            "title": "Lifetime Warranty",
-            "text": "Crafted to last a lifetime"
+            "title": "Warranty information",
+            "text": "Describe your warranty"
           }
         },
         "b3": {
           "type": "badge",
           "settings": {
             "icon": "returns",
-            "title": "Easy Returns",
-            "text": "30-day hassle-free returns"
+            "title": "Return information",
+            "text": "Describe your return policy"
           }
         },
         "b4": {
           "type": "badge",
           "settings": {
             "icon": "award",
-            "title": "Certified Materials",
-            "text": "Ethically sourced gems and metals"
+            "title": "Badge heading",
+            "text": "Describe a promise your store offers"
           }
         }
       },
@@ -347,50 +347,50 @@
         "t1": {
           "type": "testimonial",
           "settings": {
-            "quote": "Absolutely stunning craftsmanship. It arrived beautifully packaged.",
-            "author": "Ananya R."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         },
         "t2": {
           "type": "testimonial",
           "settings": {
-            "quote": "The ring is even more beautiful in person. Perfect for our engagement.",
-            "author": "Michael T."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         },
         "t3": {
           "type": "testimonial",
           "settings": {
-            "quote": "Elegant, timeless and wonderful service from start to finish.",
-            "author": "Sofia L."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         },
         "t4": {
           "type": "testimonial",
           "settings": {
-            "quote": "Beautiful necklace, gets compliments every time I wear it. Fast delivery too.",
-            "author": "Priya S."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         },
         "t5": {
           "type": "testimonial",
           "settings": {
-            "quote": "Exceptional quality and a finish that feels truly luxurious. Highly recommend.",
-            "author": "James W."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         },
         "t6": {
           "type": "testimonial",
           "settings": {
-            "quote": "Bought a gift for my wife and she loved it. The packaging was gorgeous.",
-            "author": "Rahul M."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         },
         "t7": {
           "type": "testimonial",
           "settings": {
-            "quote": "Lovely designs and very responsive support. I will definitely order again.",
-            "author": "Emily C."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         }
       },
@@ -408,7 +408,7 @@
         "custom_bg": "",
         "custom_text": "",
         "eyebrow": "KIND WORDS",
-        "heading": "Loved by Our Customers",
+        "heading": "Customer testimonials",
         "loop": true,
         "show_arrows": true,
         "show_dots": true,
@@ -483,42 +483,42 @@
         "q2": {
           "type": "question",
           "settings": {
-            "question": "Do you offer free shipping?",
-            "answer": "<p>Yes, all orders ship free with full insurance.</p>"
+            "question": "What are your shipping options?",
+            "answer": "<p>Describe your shipping rates and options.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
             "question": "What is your return policy?",
-            "answer": "<p>Returns are accepted within 30 days in original condition.</p>"
+            "answer": "<p>Describe your return policy.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
             "question": "Are your diamonds and gemstones certified?",
-            "answer": "<p>Yes. Every diamond over 0.30ct comes with an independent grading certificate, and all gemstones are ethically sourced and authenticated.</p>"
+            "answer": "<p>Describe the certificates you provide.</p>"
           }
         },
         "q5": {
           "type": "question",
           "settings": {
             "question": "What metals do you use?",
-            "answer": "<p>Our pieces are crafted in 18k and 14k gold (yellow, white and rose), platinum and sterling silver. The metal and purity are listed on each product page.</p>"
+            "answer": "<p>List the metals and purities you offer.</p>"
           }
         },
         "q6": {
           "type": "question",
           "settings": {
             "question": "Can I customize or engrave a piece?",
-            "answer": "<p>Absolutely. We offer engraving, custom sizing and bespoke designs. Contact us and our team will guide you from sketch to finished piece.</p>"
+            "answer": "<p>Describe your customization services.</p>"
           }
         },
         "q7": {
           "type": "question",
           "settings": {
-            "question": "How do I care for my jewellery?",
+            "question": "How do I care for my jewelry?",
             "answer": "<p>Store each piece separately in a soft pouch, avoid contact with perfume and chemicals, and clean gently with a soft cloth and mild soapy water.</p>"
           }
         },
@@ -526,14 +526,14 @@
           "type": "question",
           "settings": {
             "question": "How long does delivery take?",
-            "answer": "<p>Ready-to-ship pieces arrive within 3–5 business days. Made-to-order and custom pieces take 2–4 weeks, and you'll receive tracking once dispatched.</p>"
+            "answer": "<p>Describe your processing and delivery times.</p>"
           }
         },
         "q9": {
           "type": "question",
           "settings": {
             "question": "Do you offer warranty or repairs?",
-            "answer": "<p>Every piece includes a one-year warranty against manufacturing defects, plus complimentary cleaning and inspection for life.</p>"
+            "answer": "<p>Describe your warranty and repair services.</p>"
           }
         }
       },

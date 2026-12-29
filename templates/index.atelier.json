@@ -88,22 +88,22 @@
         "p1": {
           "type": "_point",
           "settings": {
-            "title": "Ethically sourced",
-            "text": "Traceable gold & gemstones"
+            "title": "Our materials",
+            "text": "Describe your materials"
           }
         },
         "p2": {
           "type": "_point",
           "settings": {
-            "title": "Hand finished",
-            "text": "By master artisans"
+            "title": "Our process",
+            "text": "Describe how your products are finished"
           }
         },
         "p3": {
           "type": "_point",
           "settings": {
-            "title": "Lifetime care",
-            "text": "Free cleaning & resizing"
+            "title": "Care service",
+            "text": "Describe your care service"
           }
         }
       },
@@ -119,8 +119,8 @@
         "image": "shopify://shop_images/pexels-photo-12194387.jpg",
         "image_position": "right",
         "eyebrow": "OUR CRAFT",
-        "heading": "Handcrafted With Devotion",
-        "text": "<p>Every piece begins with ethically sourced materials and is finished by hand by master artisans, so it can be treasured for generations.</p>",
+        "heading": "How we make our pieces",
+        "text": "<p>Share how your products are made and what makes your brand different.</p>",
         "button_label": "Discover Our Story",
         "button_link": "/pages/about",
         "badge": "",
@@ -133,50 +133,50 @@
         "t1": {
           "type": "testimonial",
           "settings": {
-            "quote": "Absolutely stunning craftsmanship. It arrived beautifully packaged.",
-            "author": "Ananya R."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         },
         "t2": {
           "type": "testimonial",
           "settings": {
-            "quote": "The ring is even more beautiful in person. Perfect for our engagement.",
-            "author": "Michael T."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         },
         "t3": {
           "type": "testimonial",
           "settings": {
-            "quote": "Elegant, timeless and wonderful service from start to finish.",
-            "author": "Sofia L."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         },
         "t4": {
           "type": "testimonial",
           "settings": {
-            "quote": "Beautiful necklace, gets compliments every time I wear it. Fast delivery too.",
-            "author": "Priya S."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         },
         "t5": {
           "type": "testimonial",
           "settings": {
-            "quote": "Exceptional quality and a finish that feels truly luxurious. Highly recommend.",
-            "author": "James W."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         },
         "t6": {
           "type": "testimonial",
           "settings": {
-            "quote": "Bought a gift for my wife and she loved it. The packaging was gorgeous.",
-            "author": "Rahul M."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         },
         "t7": {
           "type": "testimonial",
           "settings": {
-            "quote": "Lovely designs and very responsive support. I will definitely order again.",
-            "author": "Emily C."
+            "quote": "Add a quote from one of your customers.",
+            "author": "Customer name"
           }
         }
       },
@@ -194,7 +194,7 @@
         "custom_bg": "",
         "custom_text": "",
         "eyebrow": "KIND WORDS",
-        "heading": "Loved by Our Customers",
+        "heading": "Customer testimonials",
         "loop": true,
         "show_arrows": true,
         "show_dots": true,

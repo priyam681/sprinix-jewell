@@ -1051,7 +1051,7 @@
       {
         "type": "text",
         "id": "card_cart_label",
-        "label": "Button text",
+        "label": "Button label",
         "info": "Leave empty to use the default translation."
       },
       {
@@ -1068,7 +1068,7 @@
       {
         "type": "range",
         "id": "card_cart_size",
-        "label": "Button text size",
+        "label": "Button label size",
         "min": 9,
         "max": 16,
         "step": 1,
@@ -1078,7 +1078,7 @@
       {
         "type": "checkbox",
         "id": "card_cart_uppercase",
-        "label": "Uppercase button text",
+        "label": "Uppercase button label",
         "default": true
       },
       {
@@ -1090,7 +1090,7 @@
       {
         "type": "color",
         "id": "card_cart_text",
-        "label": "Button text color",
+        "label": "Button label color",
         "info": "Leave empty to use the theme button text color."
       },
       {
@@ -1216,7 +1216,7 @@
       {
         "type": "url",
         "id": "social_youtube",
-        "label": "Youtube"
+        "label": "YouTube"
       }
     ]
   }

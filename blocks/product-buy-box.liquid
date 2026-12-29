@@ -11,7 +11,7 @@
       <script type="application/json" data-variants-json>{{ product.variants | json }}</script>
     {%- endunless -%}
     {{ form.errors | default_errors }}
-    {%- if product.gift_card? -%}{%- render 'gift-card-recipient', uid: block.id -%}{%- endif -%}
+    {%- if product.gift_card? -%}{%- render 'gift-card-recipient', uid: block.id, form: form -%}{%- endif -%}
     {% content_for 'blocks' %}
     {%- if block.settings.show_dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
     {%- if block.settings.show_installments -%}{{ form | payment_terms }}{%- endif -%}

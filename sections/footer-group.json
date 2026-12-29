@@ -19,8 +19,8 @@
           "settings": {
             "custom_class": "",
             "icon": "truck",
-            "title": "Free Shipping",
-            "text": "On all prepaid orders"
+            "title": "Shipping information",
+            "text": "Describe your shipping offer"
           }
         },
         "badge_2": {
@@ -28,8 +28,8 @@
           "settings": {
             "custom_class": "",
             "icon": "shield",
-            "title": "Certified Jewellery",
-            "text": "Hallmarked & authentic"
+            "title": "Badge heading",
+            "text": "Describe a promise your store offers"
           }
         },
         "badge_3": {
@@ -37,8 +37,8 @@
           "settings": {
             "custom_class": "",
             "icon": "return",
-            "title": "Easy Returns",
-            "text": "Hassle-free exchange"
+            "title": "Return information",
+            "text": "Describe your exchange policy"
           }
         },
         "badge_4": {
@@ -46,8 +46,8 @@
           "settings": {
             "custom_class": "",
             "icon": "lock",
-            "title": "Secure Payment",
-            "text": "100% protected checkout"
+            "title": "Payment information",
+            "text": "Describe your payment options"
           }
         }
       },
@@ -73,7 +73,7 @@
           "settings": {
             "custom_class": "",
             "logo": "shopify://shop_images/sprinix-jewell-logo.png",
-            "description": "Timeless jewellery, thoughtfully crafted for life's most beautiful moments."
+            "description": "Timeless jewelry, thoughtfully crafted for life's most beautiful moments."
           }
         },
         "menu": {

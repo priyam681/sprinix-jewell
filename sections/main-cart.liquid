@@ -153,7 +153,11 @@
     b.addEventListener('click', function () {
       var i = b.parentNode.querySelector('.cart__qty');
       i.value = Math.max(0, (parseInt(i.value, 10) || 0) + parseInt(b.dataset.step, 10));
+      i.dispatchEvent(new Event('change', { bubbles: true }));
     });
+  });
+  document.querySelectorAll('[data-cart-page-section="{{ section.id }}"] .cart__qty').forEach(function (i) {
+    i.addEventListener('change', function () { i.form.submit(); });
   });
 </script>
 
@@ -204,7 +208,7 @@
       "type": "text",
       "id": "tax_note",
       "label": "Note under subtotal",
-      "default": "Tax included. Shipping and discount codes are calculated at checkout."
+      "default": "Shipping and discount codes are calculated at checkout."
     },
     {
       "type": "checkbox",
@@ -215,13 +219,13 @@
     {
       "type": "text",
       "id": "update_label",
-      "label": "Update button text",
+      "label": "Update button label",
       "default": "Update bag"
     },
     {
       "type": "text",
       "id": "checkout_label",
-      "label": "Checkout button text",
+      "label": "Checkout button label",
       "info": "Leave empty for the default."
     },
     {
@@ -243,7 +247,7 @@
     {
       "type": "text",
       "id": "empty_button",
-      "label": "Button text",
+      "label": "Button label",
       "default": "Continue shopping"
     },
     {
@@ -313,13 +317,13 @@
           "type": "text",
           "id": "heading",
           "label": "Heading",
-          "default": "Secure payment"
+          "default": "Payment information"
         },
         {
           "type": "text",
           "id": "text",
           "label": "Text",
-          "default": "Your details are always protected."
+          "default": "Describe your payment options"
         }
       ]
     },

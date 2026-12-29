@@ -31,7 +31,7 @@
     <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
       <label for="search-q" class="visually-hidden">Search</label>
       <svg class="search-form__icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search our jewellery" autocomplete="off">
+      <input id="search-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search our jewelry" autocomplete="off">
       <button type="submit" class="search-form__submit">Search</button>
     </form>
     {% if search.performed and search.results_count > 0 %}
@@ -220,7 +220,7 @@
         <div class="catalog__empty search-empty">
           <p class="search-empty__title">No results for “{{ search.terms | escape }}”</p>
           <p class="search-empty__text">Check the spelling or try a broader term like “ring”, “necklace” or “diamond”.</p>
-          <a href="{{ routes.all_products_collection_url }}" class="search-form__submit search-empty__btn">Browse all jewellery</a>
+          <a href="{{ routes.all_products_collection_url }}" class="search-form__submit search-empty__btn">Browse all jewelry</a>
         </div>
       {% else %}
         <ul class="catalog__grid" data-catalog-grid>
