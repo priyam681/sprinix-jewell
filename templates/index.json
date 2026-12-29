@@ -111,7 +111,7 @@
         "c2": {
           "type": "category",
           "settings": {
-            "collection": "earrings"
+            "collection": "earring"
           }
         },
         "c3": {
@@ -126,10 +126,10 @@
             "collection": "necklace"
           }
         },
-        "category_LqwPWz": {
+        "category_Mdi74m": {
           "type": "category",
           "settings": {
-            "collection": "anklet"
+            "collection": "bangle"
           }
         }
       },
@@ -138,7 +138,7 @@
         "c2",
         "c3",
         "c4",
-        "category_LqwPWz"
+        "category_Mdi74m"
       ],
       "settings": {
         "color_scheme": "",
