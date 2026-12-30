@@ -22,19 +22,6 @@
     },
     "header": {
       "type": "header",
-      "blocks": {
-        "promo_hmk8A3": {
-          "type": "promo",
-          "settings": {
-            "caption": "",
-            "link": "",
-            "menu_item": ""
-          }
-        }
-      },
-      "block_order": [
-        "promo_hmk8A3"
-      ],
       "settings": {
         "custom_class": "",
         "color_scheme": "",
