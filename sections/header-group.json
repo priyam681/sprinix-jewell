@@ -22,6 +22,20 @@
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "promo_D86qrg": {
+          "type": "promo",
+          "settings": {
+            "image": "shopify://shop_images/ear-close-up-with-a-light-brown-statement-earring.jpg",
+            "caption": "",
+            "link": "",
+            "menu_item": ""
+          }
+        }
+      },
+      "block_order": [
+        "promo_D86qrg"
+      ],
       "settings": {
         "custom_class": "",
         "color_scheme": "",
